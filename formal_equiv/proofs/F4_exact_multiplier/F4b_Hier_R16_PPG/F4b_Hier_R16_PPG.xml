@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+<testsuite timestamp="2026-12-26T14:31:16" hostname="Vishwateja" package="F4b_Hier_R16_PPG" id="0" name="default" tests="5" errors="0" failures="3" time="0" skipped="3">
+<properties>
+<property name="os" value="Windows"/>
+<property name="expect" value="PASS"/>
+<property name="status" value="FAIL"/>
+</properties>
+<testcase classname="default" name="build execution" time="0">
+<failure type="FAIL" message="Task returned status FAIL." />
+</testcase>
+<testcase classname="default" name="Property ASSERT in prop_harness at F4b_Hier_R16_PPG_prop.v:14.9-14.27" time="0" type="ASSERT" location="F4b_Hier_R16_PPG_prop.v:14.9-14.27" id="_witness_.check_F4b_Hier_R16_PPG_prop_v_14_assert_142">
+<skipped />
+</testcase>
+<testcase classname="default" name="Property ASSERT in prop_harness at F4b_Hier_R16_PPG_prop.v:15.9-15.64" time="0" type="ASSERT" location="F4b_Hier_R16_PPG_prop.v:15.9-15.64" id="_witness_.check_F4b_Hier_R16_PPG_prop_v_15_assert_144" tracefile="engine_0\trace.vcd">
+<failure type="ASSERT" message="Property ASSERT in prop_harness at F4b_Hier_R16_PPG_prop.v:15.9-15.64 failed. Trace file: engine_0\trace.vcd" />
+</testcase>
+<testcase classname="default" name="Property ASSERT in prop_harness at F4b_Hier_R16_PPG_prop.v:16.9-16.64" time="0" type="ASSERT" location="F4b_Hier_R16_PPG_prop.v:16.9-16.64" id="_witness_.check_F4b_Hier_R16_PPG_prop_v_16_assert_149" tracefile="engine_0\trace.vcd">
+<failure type="ASSERT" message="Property ASSERT in prop_harness at F4b_Hier_R16_PPG_prop.v:16.9-16.64 failed. Trace file: engine_0\trace.vcd" />
+</testcase>
+<testcase classname="default" name="Property ASSERT in prop_harness at F4b_Hier_R16_PPG_prop.v:17.9-17.64" time="0" type="ASSERT" location="F4b_Hier_R16_PPG_prop.v:17.9-17.64" id="_witness_.check_F4b_Hier_R16_PPG_prop_v_17_assert_154">
+<skipped />
+</testcase>
+<testcase classname="default" name="Property ASSERT in prop_harness at F4b_Hier_R16_PPG_prop.v:18.9-18.76" time="0" type="ASSERT" location="F4b_Hier_R16_PPG_prop.v:18.9-18.76" id="_witness_.check_F4b_Hier_R16_PPG_prop_v_18_assert_159">
+<skipped />
+</testcase>
+<system-out>SBY 14:31:15 [F4b_Hier_R16_PPG] Removing directory 'C:\Users\palli\Music\ABM_Vivado_Projects\formal_equiv\proofs\F4_exact_multiplier\F4b_Hier_R16_PPG'.
+SBY 14:31:15 [F4b_Hier_R16_PPG] Copy 'C:\Users\palli\Music\ABM_Vivado_Projects\formal_equiv\proofs\F4_exact_multiplier\F4b_Hier_R16_PPG_prop.v' to 'C:\Users\palli\Music\ABM_Vivado_Projects\formal_equiv\proofs\F4_exact_multiplier\F4b_Hier_R16_PPG\src\F4b_Hier_R16_PPG_prop.v'.
+SBY 14:31:15 [F4b_Hier_R16_PPG] engine_0: smtbmc bitwuzla
+SBY 14:31:15 [F4b_Hier_R16_PPG] base: starting process &quot;cd F4b_Hier_R16_PPG/src&amp; yosys -ql ../model/design.log ../model/design.ys&quot;
+SBY 14:31:15 [F4b_Hier_R16_PPG] base: F4b_Hier_R16_PPG_prop.v:15: Warning: Identifier `\dut.s0' is implicitly declared.
+SBY 14:31:15 [F4b_Hier_R16_PPG] base: F4b_Hier_R16_PPG_prop.v:15: Warning: Identifier `\dut.c0' is implicitly declared.
+SBY 14:31:15 [F4b_Hier_R16_PPG] base: F4b_Hier_R16_PPG_prop.v:15: Warning: Identifier `\dut.r0' is implicitly declared.
+SBY 14:31:15 [F4b_Hier_R16_PPG] base: F4b_Hier_R16_PPG_prop.v:15: Warning: Identifier `\dut.r1' is implicitly declared.
+SBY 14:31:15 [F4b_Hier_R16_PPG] base: F4b_Hier_R16_PPG_prop.v:15: Warning: Identifier `\dut.r2' is implicitly declared.
+SBY 14:31:15 [F4b_Hier_R16_PPG] base: F4b_Hier_R16_PPG_prop.v:16: Warning: Identifier `\dut.s1' is implicitly declared.
+SBY 14:31:15 [F4b_Hier_R16_PPG] base: F4b_Hier_R16_PPG_prop.v:16: Warning: Identifier `\dut.c1' is implicitly declared.
+SBY 14:31:15 [F4b_Hier_R16_PPG] base: F4b_Hier_R16_PPG_prop.v:16: Warning: Identifier `\dut.r3' is implicitly declared.
+SBY 14:31:15 [F4b_Hier_R16_PPG] base: F4b_Hier_R16_PPG_prop.v:17: Warning: Identifier `\dut.s2' is implicitly declared.
+SBY 14:31:15 [F4b_Hier_R16_PPG] base: F4b_Hier_R16_PPG_prop.v:17: Warning: Identifier `\dut.c2' is implicitly declared.
+SBY 14:31:15 [F4b_Hier_R16_PPG] base: F4b_Hier_R16_PPG_prop.v:17: Warning: Identifier `\dut.r4' is implicitly declared.
+SBY 14:31:15 [F4b_Hier_R16_PPG] base: F4b_Hier_R16_PPG_prop.v:18: Warning: Identifier `\dut.product' is implicitly declared.
+SBY 14:31:15 [F4b_Hier_R16_PPG] base: Warning: Wire prop_harness.\dut.product is used but has no driver.
+SBY 14:31:15 [F4b_Hier_R16_PPG] base: Warning: Wire prop_harness.\dut.s0 is used but has no driver.
+SBY 14:31:15 [F4b_Hier_R16_PPG] base: Warning: Wire prop_harness.\dut.c0 is used but has no driver.
+SBY 14:31:15 [F4b_Hier_R16_PPG] base: Warning: Wire prop_harness.\dut.r3 is used but has no driver.
+SBY 14:31:15 [F4b_Hier_R16_PPG] base: Warning: Wire prop_harness.\dut.s2 is used but has no driver.
+SBY 14:31:15 [F4b_Hier_R16_PPG] base: Warning: Wire prop_harness.\dut.c2 is used but has no driver.
+SBY 14:31:15 [F4b_Hier_R16_PPG] base: Warning: Wire prop_harness.\dut.s1 is used but has no driver.
+SBY 14:31:15 [F4b_Hier_R16_PPG] base: Warning: Wire prop_harness.\dut.c1 is used but has no driver.
+SBY 14:31:15 [F4b_Hier_R16_PPG] base: Warning: Wire prop_harness.\dut.r4 is used but has no driver.
+SBY 14:31:15 [F4b_Hier_R16_PPG] base: Warning: Wire prop_harness.\dut.r0 is used but has no driver.
+SBY 14:31:15 [F4b_Hier_R16_PPG] base: Warning: Wire prop_harness.\dut.r1 is used but has no driver.
+SBY 14:31:15 [F4b_Hier_R16_PPG] base: Warning: Wire prop_harness.\dut.r2 is used but has no driver.
+SBY 14:31:16 [F4b_Hier_R16_PPG] base: finished (returncode=0)
+SBY 14:31:16 [F4b_Hier_R16_PPG] prep: starting process &quot;cd F4b_Hier_R16_PPG/model&amp; yosys -ql design_prep.log design_prep.ys&quot;
+SBY 14:31:16 [F4b_Hier_R16_PPG] prep: Warning: Wire prop_harness.\dut.product is used but has no driver.
+SBY 14:31:16 [F4b_Hier_R16_PPG] prep: Warning: Wire prop_harness.\dut.r1 is used but has no driver.
+SBY 14:31:16 [F4b_Hier_R16_PPG] prep: Warning: Wire prop_harness.\dut.r0 is used but has no driver.
+SBY 14:31:16 [F4b_Hier_R16_PPG] prep: Warning: Wire prop_harness.\dut.r4 is used but has no driver.
+SBY 14:31:16 [F4b_Hier_R16_PPG] prep: Warning: Wire prop_harness.\dut.c1 is used but has no driver.
+SBY 14:31:16 [F4b_Hier_R16_PPG] prep: Warning: Wire prop_harness.\dut.s1 is used but has no driver.
+SBY 14:31:16 [F4b_Hier_R16_PPG] prep: Warning: Wire prop_harness.\dut.c2 is used but has no driver.
+SBY 14:31:16 [F4b_Hier_R16_PPG] prep: Warning: Wire prop_harness.\dut.s2 is used but has no driver.
+SBY 14:31:16 [F4b_Hier_R16_PPG] prep: Warning: Wire prop_harness.\dut.r3 is used but has no driver.
+SBY 14:31:16 [F4b_Hier_R16_PPG] prep: Warning: Wire prop_harness.\dut.c0 is used but has no driver.
+SBY 14:31:16 [F4b_Hier_R16_PPG] prep: Warning: Wire prop_harness.\dut.s0 is used but has no driver.
+SBY 14:31:16 [F4b_Hier_R16_PPG] prep: Warning: Wire prop_harness.\dut.r2 is used but has no driver.
+SBY 14:31:16 [F4b_Hier_R16_PPG] prep: finished (returncode=0)
+SBY 14:31:16 [F4b_Hier_R16_PPG] smt2: starting process &quot;cd F4b_Hier_R16_PPG/model&amp; yosys -ql design_smt2.log design_smt2.ys&quot;
+SBY 14:31:16 [F4b_Hier_R16_PPG] smt2: finished (returncode=0)
+SBY 14:31:16 [F4b_Hier_R16_PPG] engine_0: starting process &quot;cd F4b_Hier_R16_PPG&amp; yosys-smtbmc -s bitwuzla --presat --unroll --noprogress -t 1  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2&quot;
+SBY 14:31:16 [F4b_Hier_R16_PPG] engine_0: ##   0:00:00  Solver: bitwuzla
+SBY 14:31:16 [F4b_Hier_R16_PPG] engine_0: ##   0:00:00  Checking assumptions in step 0..
+SBY 14:31:16 [F4b_Hier_R16_PPG] engine_0: ##   0:00:00  Checking assertions in step 0..
+SBY 14:31:16 [F4b_Hier_R16_PPG] engine_0: ##   0:00:00  BMC failed!
+SBY 14:31:16 [F4b_Hier_R16_PPG] engine_0: ##   0:00:00  Assert failed in prop_harness: F4b_Hier_R16_PPG_prop.v:15.9-15.64 (_witness_.check_F4b_Hier_R16_PPG_prop_v_15_assert_144)
+SBY 14:31:16 [F4b_Hier_R16_PPG] engine_0: ##   0:00:00  Assert failed in prop_harness: F4b_Hier_R16_PPG_prop.v:16.9-16.64 (_witness_.check_F4b_Hier_R16_PPG_prop_v_16_assert_149)
+SBY 14:31:16 [F4b_Hier_R16_PPG] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace.vcd
+SBY 14:31:16 [F4b_Hier_R16_PPG] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace_tb.v
+SBY 14:31:16 [F4b_Hier_R16_PPG] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace.smtc
+SBY 14:31:16 [F4b_Hier_R16_PPG] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace.yw
+SBY 14:31:16 [F4b_Hier_R16_PPG] engine_0: ##   0:00:00  Status: failed
+SBY 14:31:16 [F4b_Hier_R16_PPG] engine_0: finished (returncode=1)
+SBY 14:31:16 [F4b_Hier_R16_PPG] engine_0: Status returned by engine: FAIL
+SBY 14:31:16 [F4b_Hier_R16_PPG] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:01 (1)
+SBY 14:31:16 [F4b_Hier_R16_PPG] summary: Elapsed process time unvailable on Windows
+SBY 14:31:16 [F4b_Hier_R16_PPG] summary: engine_0 (smtbmc bitwuzla) returned FAIL
+SBY 14:31:16 [F4b_Hier_R16_PPG] summary: counterexample trace: F4b_Hier_R16_PPG\engine_0\trace.vcd
+SBY 14:31:16 [F4b_Hier_R16_PPG] summary:   failed assertion prop_harness._witness_.check_F4b_Hier_R16_PPG_prop_v_15_assert_144 at F4b_Hier_R16_PPG_prop.v:15.9-15.64
+SBY 14:31:16 [F4b_Hier_R16_PPG] summary:   failed assertion prop_harness._witness_.check_F4b_Hier_R16_PPG_prop_v_16_assert_149 at F4b_Hier_R16_PPG_prop.v:16.9-16.64
+SBY 14:31:16 [F4b_Hier_R16_PPG] DONE (FAIL, rc=2)
+</system-out>
+<system-err>
+</system-err>
+</testsuite>
+</testsuites>

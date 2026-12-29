@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+<testsuite timestamp="2026-12-26T14:16:37" hostname="Vishwateja" package="F1_LUT6" id="0" name="default" tests="3" errors="0" failures="0" time="0" skipped="0">
+<properties>
+<property name="os" value="Windows"/>
+<property name="expect" value="PASS"/>
+<property name="status" value="PASS"/>
+</properties>
+<testcase classname="default" name="build execution" time="0">
+</testcase>
+<testcase classname="default" name="Property ASSERT in prop_harness at F1_LUT6_prop.v:10.9-10.28" time="0" type="ASSERT" location="F1_LUT6_prop.v:10.9-10.28" id="_witness_.check_F1_LUT6_prop_v_10_assert_1782">
+</testcase>
+<testcase classname="default" name="Property ASSERT in prop_harness at F1_LUT6_prop.v:11.9-11.28" time="0" type="ASSERT" location="F1_LUT6_prop.v:11.9-11.28" id="_witness_.check_F1_LUT6_prop_v_11_assert_1785">
+</testcase>
+<testcase classname="default" name="Property ASSERT in prop_harness at F1_LUT6_prop.v:12.9-12.28" time="0" type="ASSERT" location="F1_LUT6_prop.v:12.9-12.28" id="_witness_.check_F1_LUT6_prop_v_12_assert_1788">
+</testcase>
+<system-out>SBY 14:16:35 [F1_LUT6] Removing directory 'C:\Users\palli\Music\ABM_Vivado_Projects\formal_equiv\proofs\F1_primitives\F1_LUT6'.
+SBY 14:16:35 [F1_LUT6] Copy 'C:\Users\palli\Music\ABM_Vivado_Projects\formal_equiv\proofs\F1_primitives\F1_LUT6_prop.v' to 'C:\Users\palli\Music\ABM_Vivado_Projects\formal_equiv\proofs\F1_primitives\F1_LUT6\src\F1_LUT6_prop.v'.
+SBY 14:16:35 [F1_LUT6] engine_0: smtbmc z3
+SBY 14:16:35 [F1_LUT6] base: starting process &quot;cd F1_LUT6/src&amp; yosys -ql ../model/design.log ../model/design.ys&quot;
+SBY 14:16:36 [F1_LUT6] base: C:/Users/palli/oss-cad-suite/share/yosys/xilinx/cells_sim.v:88: Warning: Yosys has only limited support for tri-state logic at the moment.
+SBY 14:16:36 [F1_LUT6] base: finished (returncode=0)
+SBY 14:16:36 [F1_LUT6] prep: starting process &quot;cd F1_LUT6/model&amp; yosys -ql design_prep.log design_prep.ys&quot;
+SBY 14:16:36 [F1_LUT6] prep: finished (returncode=0)
+SBY 14:16:36 [F1_LUT6] smt2: starting process &quot;cd F1_LUT6/model&amp; yosys -ql design_smt2.log design_smt2.ys&quot;
+SBY 14:16:36 [F1_LUT6] smt2: finished (returncode=0)
+SBY 14:16:36 [F1_LUT6] engine_0: starting process &quot;cd F1_LUT6&amp; yosys-smtbmc -s z3 --presat --noprogress -t 1  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2&quot;
+SBY 14:16:37 [F1_LUT6] engine_0: ##   0:00:00  Solver: z3
+SBY 14:16:37 [F1_LUT6] engine_0: ##   0:00:00  Checking assumptions in step 0..
+SBY 14:16:37 [F1_LUT6] engine_0: ##   0:00:00  Checking assertions in step 0..
+SBY 14:16:37 [F1_LUT6] engine_0: ##   0:00:00  Status: passed
+SBY 14:16:37 [F1_LUT6] engine_0: finished (returncode=0)
+SBY 14:16:37 [F1_LUT6] engine_0: Status returned by engine: pass
+SBY 14:16:37 [F1_LUT6] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:02 (2)
+SBY 14:16:37 [F1_LUT6] summary: Elapsed process time unvailable on Windows
+SBY 14:16:37 [F1_LUT6] summary: engine_0 (smtbmc z3) returned pass
+SBY 14:16:37 [F1_LUT6] summary: engine_0 did not produce any traces
+SBY 14:16:37 [F1_LUT6] DONE (PASS, rc=0)
+</system-out>
+<system-err>
+</system-err>
+</testsuite>
+</testsuites>

@@ -1,0 +1,22 @@
+SBY 14:29:00 [F4a_TriA_32_C4_signed] Removing directory 'C:\Users\palli\Music\ABM_Vivado_Projects\formal_equiv\proofs\F4_exact_multiplier\F4a_TriA_32_C4_signed'.
+SBY 14:29:00 [F4a_TriA_32_C4_signed] Copy 'C:\Users\palli\Music\ABM_Vivado_Projects\formal_equiv\proofs\F4_exact_multiplier\F4a_TriA_32_C4_signed_prop.v' to 'C:\Users\palli\Music\ABM_Vivado_Projects\formal_equiv\proofs\F4_exact_multiplier\F4a_TriA_32_C4_signed\src\F4a_TriA_32_C4_signed_prop.v'.
+SBY 14:29:00 [F4a_TriA_32_C4_signed] engine_0: smtbmc bitwuzla
+SBY 14:29:00 [F4a_TriA_32_C4_signed] base: starting process "cd F4a_TriA_32_C4_signed/src& yosys -ql ../model/design.log ../model/design.ys"
+SBY 14:29:00 [F4a_TriA_32_C4_signed] base: C:/Users/palli/oss-cad-suite/share/yosys/xilinx/cells_sim.v:88: Warning: Yosys has only limited support for tri-state logic at the moment.
+SBY 14:29:00 [F4a_TriA_32_C4_signed] base: finished (returncode=0)
+SBY 14:29:00 [F4a_TriA_32_C4_signed] prep: starting process "cd F4a_TriA_32_C4_signed/model& yosys -ql design_prep.log design_prep.ys"
+SBY 14:29:01 [F4a_TriA_32_C4_signed] prep: finished (returncode=0)
+SBY 14:29:01 [F4a_TriA_32_C4_signed] smt2: starting process "cd F4a_TriA_32_C4_signed/model& yosys -ql design_smt2.log design_smt2.ys"
+SBY 14:29:01 [F4a_TriA_32_C4_signed] smt2: finished (returncode=0)
+SBY 14:29:01 [F4a_TriA_32_C4_signed] engine_0: starting process "cd F4a_TriA_32_C4_signed& yosys-smtbmc -s bitwuzla --presat --unroll --noprogress -t 1  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2"
+SBY 14:29:01 [F4a_TriA_32_C4_signed] engine_0: ##   0:00:00  Solver: bitwuzla
+SBY 14:29:01 [F4a_TriA_32_C4_signed] engine_0: ##   0:00:00  Checking assumptions in step 0..
+SBY 14:29:01 [F4a_TriA_32_C4_signed] engine_0: ##   0:00:00  Checking assertions in step 0..
+SBY 14:29:01 [F4a_TriA_32_C4_signed] engine_0: ##   0:00:00  Status: passed
+SBY 14:29:01 [F4a_TriA_32_C4_signed] engine_0: finished (returncode=0)
+SBY 14:29:01 [F4a_TriA_32_C4_signed] engine_0: Status returned by engine: pass
+SBY 14:29:01 [F4a_TriA_32_C4_signed] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:01 (1)
+SBY 14:29:01 [F4a_TriA_32_C4_signed] summary: Elapsed process time unvailable on Windows
+SBY 14:29:01 [F4a_TriA_32_C4_signed] summary: engine_0 (smtbmc bitwuzla) returned pass
+SBY 14:29:01 [F4a_TriA_32_C4_signed] summary: engine_0 did not produce any traces
+SBY 14:29:01 [F4a_TriA_32_C4_signed] DONE (PASS, rc=0)

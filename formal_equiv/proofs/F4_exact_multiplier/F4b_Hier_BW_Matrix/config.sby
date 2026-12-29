@@ -1,0 +1,15 @@
+[options]
+mode bmc
+depth 1
+timeout 60
+
+[engines]
+smtbmc bitwuzla
+
+[script]
+read_verilog -sv "C:/Users/palli/Music/ABM_Vivado_Projects/COMPARATIVE_MULTIPLIERS/EXACT/ACC_MULT/rtl/top.v" 
+read_verilog -formal -sv F4b_Hier_BW_Matrix_prop.v
+prep -top prop_harness
+
+[files]
+C:/Users/palli/Music/ABM_Vivado_Projects/formal_equiv/proofs/F4_exact_multiplier/F4b_Hier_BW_Matrix_prop.v

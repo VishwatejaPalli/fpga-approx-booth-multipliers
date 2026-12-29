@@ -1,0 +1,40 @@
+SBY 14:27:58 [F2_A2_vs_A4_PIPE2_3cyc] Removing directory 'C:\Users\palli\Music\ABM_Vivado_Projects\formal_equiv\proofs\F2_v1_architectures\F2_A2_vs_A4_PIPE2_3cyc'.
+SBY 14:27:58 [F2_A2_vs_A4_PIPE2_3cyc] Copy 'C:\Users\palli\Music\ABM_Vivado_Projects\formal_equiv\proofs\F2_v1_architectures\F2_A2_vs_A4_PIPE2_3cyc_miter.v' to 'C:\Users\palli\Music\ABM_Vivado_Projects\formal_equiv\proofs\F2_v1_architectures\F2_A2_vs_A4_PIPE2_3cyc\src\F2_A2_vs_A4_PIPE2_3cyc_miter.v'.
+SBY 14:27:58 [F2_A2_vs_A4_PIPE2_3cyc] engine_0: smtbmc bitwuzla
+SBY 14:27:58 [F2_A2_vs_A4_PIPE2_3cyc] base: starting process "cd F2_A2_vs_A4_PIPE2_3cyc/src& yosys -ql ../model/design.log ../model/design.ys"
+SBY 14:27:58 [F2_A2_vs_A4_PIPE2_3cyc] base: C:/Users/palli/oss-cad-suite/share/yosys/xilinx/cells_sim.v:88: Warning: Yosys has only limited support for tri-state logic at the moment.
+SBY 14:28:01 [F2_A2_vs_A4_PIPE2_3cyc] base: finished (returncode=0)
+SBY 14:28:01 [F2_A2_vs_A4_PIPE2_3cyc] prep: starting process "cd F2_A2_vs_A4_PIPE2_3cyc/model& yosys -ql design_prep.log design_prep.ys"
+SBY 14:28:02 [F2_A2_vs_A4_PIPE2_3cyc] prep: finished (returncode=0)
+SBY 14:28:02 [F2_A2_vs_A4_PIPE2_3cyc] smt2: starting process "cd F2_A2_vs_A4_PIPE2_3cyc/model& yosys -ql design_smt2.log design_smt2.ys"
+SBY 14:28:03 [F2_A2_vs_A4_PIPE2_3cyc] smt2: finished (returncode=0)
+SBY 14:28:03 [F2_A2_vs_A4_PIPE2_3cyc] engine_0: starting process "cd F2_A2_vs_A4_PIPE2_3cyc& yosys-smtbmc -s bitwuzla --presat --unroll --noprogress -t 10  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2"
+SBY 14:28:03 [F2_A2_vs_A4_PIPE2_3cyc] engine_0: ##   0:00:00  Solver: bitwuzla
+SBY 14:28:03 [F2_A2_vs_A4_PIPE2_3cyc] engine_0: ##   0:00:00  Checking assumptions in step 0..
+SBY 14:28:03 [F2_A2_vs_A4_PIPE2_3cyc] engine_0: ##   0:00:00  Checking assertions in step 0..
+SBY 14:28:04 [F2_A2_vs_A4_PIPE2_3cyc] engine_0: ##   0:00:00  Checking assumptions in step 1..
+SBY 14:28:04 [F2_A2_vs_A4_PIPE2_3cyc] engine_0: ##   0:00:00  Checking assertions in step 1..
+SBY 14:28:04 [F2_A2_vs_A4_PIPE2_3cyc] engine_0: ##   0:00:01  Checking assumptions in step 2..
+SBY 14:28:04 [F2_A2_vs_A4_PIPE2_3cyc] engine_0: ##   0:00:01  Checking assertions in step 2..
+SBY 14:28:04 [F2_A2_vs_A4_PIPE2_3cyc] engine_0: ##   0:00:01  Checking assumptions in step 3..
+SBY 14:28:04 [F2_A2_vs_A4_PIPE2_3cyc] engine_0: ##   0:00:01  Checking assertions in step 3..
+SBY 14:28:04 [F2_A2_vs_A4_PIPE2_3cyc] engine_0: ##   0:00:01  Checking assumptions in step 4..
+SBY 14:28:05 [F2_A2_vs_A4_PIPE2_3cyc] engine_0: ##   0:00:01  Checking assertions in step 4..
+SBY 14:28:11 [F2_A2_vs_A4_PIPE2_3cyc] engine_0: ##   0:00:08  Checking assumptions in step 5..
+SBY 14:28:11 [F2_A2_vs_A4_PIPE2_3cyc] engine_0: ##   0:00:08  Checking assertions in step 5..
+SBY 14:28:20 [F2_A2_vs_A4_PIPE2_3cyc] engine_0: ##   0:00:16  Checking assumptions in step 6..
+SBY 14:28:20 [F2_A2_vs_A4_PIPE2_3cyc] engine_0: ##   0:00:17  Checking assertions in step 6..
+SBY 14:28:27 [F2_A2_vs_A4_PIPE2_3cyc] engine_0: ##   0:00:24  Checking assumptions in step 7..
+SBY 14:28:27 [F2_A2_vs_A4_PIPE2_3cyc] engine_0: ##   0:00:24  Checking assertions in step 7..
+SBY 14:28:36 [F2_A2_vs_A4_PIPE2_3cyc] engine_0: ##   0:00:33  Checking assumptions in step 8..
+SBY 14:28:37 [F2_A2_vs_A4_PIPE2_3cyc] engine_0: ##   0:00:33  Checking assertions in step 8..
+SBY 14:28:45 [F2_A2_vs_A4_PIPE2_3cyc] engine_0: ##   0:00:42  Checking assumptions in step 9..
+SBY 14:28:45 [F2_A2_vs_A4_PIPE2_3cyc] engine_0: ##   0:00:42  Checking assertions in step 9..
+SBY 14:28:55 [F2_A2_vs_A4_PIPE2_3cyc] engine_0: ##   0:00:51  Status: passed
+SBY 14:28:55 [F2_A2_vs_A4_PIPE2_3cyc] engine_0: finished (returncode=0)
+SBY 14:28:55 [F2_A2_vs_A4_PIPE2_3cyc] engine_0: Status returned by engine: pass
+SBY 14:28:55 [F2_A2_vs_A4_PIPE2_3cyc] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:56 (56)
+SBY 14:28:55 [F2_A2_vs_A4_PIPE2_3cyc] summary: Elapsed process time unvailable on Windows
+SBY 14:28:55 [F2_A2_vs_A4_PIPE2_3cyc] summary: engine_0 (smtbmc bitwuzla) returned pass
+SBY 14:28:55 [F2_A2_vs_A4_PIPE2_3cyc] summary: engine_0 did not produce any traces
+SBY 14:28:55 [F2_A2_vs_A4_PIPE2_3cyc] DONE (PASS, rc=0)

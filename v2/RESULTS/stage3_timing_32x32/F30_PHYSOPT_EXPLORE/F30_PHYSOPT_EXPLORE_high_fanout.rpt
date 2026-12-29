@@ -1,0 +1,37 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2026.1 (win64) Build 6511674 Tue Jun 16 11:02:23 MDT 2026
+| Date         : Wed Dec 23 15:25:59 2026
+| Host         : Vishwateja running 64-bit major release  (build 9200)
+| Command      : report_high_fanout_nets -max_nets 15 -file C:/Users/palli/Music/ABM_Vivado_Projects/v2/RESULTS/stage3_timing_32x32/F30_PHYSOPT_EXPLORE/F30_PHYSOPT_EXPLORE_high_fanout.rpt
+| Design       : top
+| Device       : xcvu065
+| Design State : Routed
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+High Fan-out Nets Information
+
+1. Summary
+----------
+
++----------+--------+-------------+
+| Net Name | Fanout | Driver Type |
++----------+--------+-------------+
+| b[28]    |    100 | PORT        |
+| b[25]    |     94 | PORT        |
+| b[22]    |     88 | PORT        |
+| b[19]    |     82 | PORT        |
+| b[16]    |     76 | PORT        |
+| b[13]    |     70 | PORT        |
+| b[31]    |     68 | PORT        |
+| b[10]    |     64 | PORT        |
+| b[7]     |     49 | PORT        |
+| b[2]     |     36 | PORT        |
+| b[3]     |     36 | PORT        |
+| b[9]     |     36 | PORT        |
+| b[30]    |     36 | PORT        |
+| b[26]    |     36 | PORT        |
+| b[12]    |     36 | PORT        |
++----------+--------+-------------+
+
+

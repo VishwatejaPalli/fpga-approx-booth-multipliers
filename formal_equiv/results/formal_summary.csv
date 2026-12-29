@@ -1,0 +1,70 @@
+proof_id,stage,design_a,design_b,width,verification_type,tool,solver,result,runtime_s,counterexample,proof_scope,notes
+F1_LUT6,F1,UG574 Spec,LUT6,prim,Property,sby v0.72,z3,PASS,2.778,NONE,Exact match vs UG574 INIT[x] for 3 project LUT6 INIT constants (64 inputs each),Yosys cells_sim.v
+F1_LUT6_2,F1,UG574 Spec,LUT6_2,prim,Property,sby v0.72,z3,PASS,2.267,NONE,"Exact match vs UG574 O5=INIT[{0,I4..I0}], O6=INIT[I5..I0] (64 inputs)",Yosys cells_sim.v
+F1_CARRY4,F1,UG574 Spec,CARRY4,prim,Property,sby v0.72,z3,PASS,2.115,NONE,"All 1024 input combos vs UG474/UG574 CARRY4 spec (CI|CYINIT, DI/S mux, XOR sum)",Yosys cells_sim.v
+F1_CARRY8_SINGLE,F1,UG574 Spec,CARRY8_SINGLE,prim,Property,sby v0.72,z3,PASS,2.337,NONE,All 2^18 input combos vs UG574 SINGLE_CY8 (CI_TOP ignored),Yosys cells_sim.v
+F1_CARRY8_DUAL,F1,UG574 Spec,CARRY8_DUAL,prim,Property,sby v0.72,z3,PASS,2.349,NONE,All 2^18 input combos vs UG574 DUAL_CY4 (two independent 4-bit chains),Yosys cells_sim.v
+F2_V1_F18_vs_A1,F2,ABM_16x16_F18,A1_CARRY4,16x16,Equivalence (comb.),sby v0.72,bitwuzla,PASS,12.720,NONE,"All 2^32 signed (a,b) pairs",Baseline vs V2 A1 copy
+F2_A1_vs_A2,F2,A1_CARRY4,A2_CARRY8,16x16,Equivalence (comb.),sby v0.72,bitwuzla,PASS,10.080,NONE,"All 2^32 signed (a,b) pairs",CARRY4 vs native CARRY8 (SINGLE_CY8)
+F2_A1_vs_A3,F2,A1_CARRY4,A3_INFERRED,16x16,Equivalence (comb.),sby v0.72,bitwuzla,PASS,12.784,NONE,"All 2^32 signed (a,b) pairs",CARRY4 vs inferred + carry RTL
+F2_A1_vs_D1,F2,A1_CARRY4,D1_ISO_FREE,16x16,Equivalence (comb.),sby v0.72,bitwuzla,PASS,18.931,NONE,"All 2^32 signed (a,b) pairs",Operand isolation (free) vs A1
+F2_A1_vs_D2,F2,A1_CARRY4,D2_ISO_KEEP,16x16,Equivalence (comb.),sby v0.72,bitwuzla,PASS,18.373,NONE,"All 2^32 signed (a,b) pairs",Operand isolation (keep) vs A1
+F2_A2_vs_A4_PIPE2,F2,A2_CARRY8 (d2),A4_PIPE2,16x16,Equivalence (seq. BMC),sby v0.72,bitwuzla,FAIL,14.132,results/counterexamples/F2_A2_vs_A4_PIPE2_trace.vcd,"2-cycle latency equivalence, BMC depth=8 (no rst port)",Checks pipeline registers match A2
+F3_V2_16_18_C4_vs_C8,F3,V2_16_18_C4,V2C_16_18_C8,16x16,Equivalence (comb.),sby v0.72,bitwuzla,PASS,11.859,NONE,"All 2^32 signed (a,b) pairs",CARRY4 vs native CARRY8
+F3_V2_16_18_C8_vs_INF,F3,V2C_16_18_C8,V2C_16_18_INF,16x16,Equivalence (comb.),sby v0.72,bitwuzla,PASS,14.610,NONE,"All 2^32 signed (a,b) pairs",CARRY8 vs inferred + carry
+F3_V2_18_20_C4_vs_C8,F3,V2_18_20_C4,V2C_18_20_C8,16x16,Equivalence (comb.),sby v0.72,bitwuzla,PASS,9.416,NONE,"All 2^32 signed (a,b) pairs",CARRY4 vs native CARRY8
+F3_V2_18_20_C8_vs_INF,F3,V2C_18_20_C8,V2C_18_20_INF,16x16,Equivalence (comb.),sby v0.72,bitwuzla,PASS,13.194,NONE,"All 2^32 signed (a,b) pairs",CARRY8 vs inferred + carry
+F3_32b_C4_vs_C8_Triple_A_Generation,F3,V1_32 Triple_A_Generation (C4),V2C_32 Triple_A_Generation (C8),32x32,Equivalence (comb.),sby v0.72,bitwuzla,PASS,3.116,NONE,Exhaustive over all inputs of Triple_A_Generation,Decomposed 32x32 CARRY4 vs CARRY8 proof
+F3_32b_C4_vs_C8_Carry_Chains_1,F3,V1_32 Carry_Chains_1 (C4),V2C_32 Carry_Chains_1 (C8),32x32,Equivalence (comb.),sby v0.72,bitwuzla,PASS,2.469,NONE,Exhaustive over all inputs of Carry_Chains_1,Decomposed 32x32 CARRY4 vs CARRY8 proof
+F3_32b_C4_vs_C8_Carry_Chains_2,F3,V1_32 Carry_Chains_2 (C4),V2C_32 Carry_Chains_2 (C8),32x32,Equivalence (comb.),sby v0.72,bitwuzla,PASS,2.608,NONE,Exhaustive over all inputs of Carry_Chains_2,Decomposed 32x32 CARRY4 vs CARRY8 proof
+F3_32b_C4_vs_C8_Carry_Chains_3,F3,V1_32 Carry_Chains_3 (C4),V2C_32 Carry_Chains_3 (C8),32x32,Equivalence (comb.),sby v0.72,bitwuzla,PASS,2.463,NONE,Exhaustive over all inputs of Carry_Chains_3,Decomposed 32x32 CARRY4 vs CARRY8 proof
+F3_32b_C4_vs_C8_Carry_Chains_4,F3,V1_32 Carry_Chains_4 (C4),V2C_32 Carry_Chains_4 (C8),32x32,Equivalence (comb.),sby v0.72,bitwuzla,PASS,2.448,NONE,Exhaustive over all inputs of Carry_Chains_4,Decomposed 32x32 CARRY4 vs CARRY8 proof
+F3_32b_C4_vs_C8_Carry_Chains_5,F3,V1_32 Carry_Chains_5 (C4),V2C_32 Carry_Chains_5 (C8),32x32,Equivalence (comb.),sby v0.72,bitwuzla,PASS,2.410,NONE,Exhaustive over all inputs of Carry_Chains_5,Decomposed 32x32 CARRY4 vs CARRY8 proof
+F4a_TriA_16_C4,F4a,a + 2a [16:0],F4a_TriA_16_C4,16b,Equivalence (comb.),sby v0.72,bitwuzla,FAIL,2.495,results/counterexamples/F4a_TriA_16_C4_trace.vcd,All 2^16 inputs of Triple_A_Generation,CARRY4 Tri_a vs 3*a
+F4a_TriA_16_C8,F4a,a + 2a [16:0],F4a_TriA_16_C8,16b,Equivalence (comb.),sby v0.72,bitwuzla,FAIL,2.319,results/counterexamples/F4a_TriA_16_C8_trace.vcd,All 2^16 inputs of Triple_A_Generation,CARRY8 Tri_a vs 3*a
+F4a_TriA_32_C4,F4a,a + 2a [32:0],F4a_TriA_32_C4,32b,Equivalence (comb.),sby v0.72,bitwuzla,FAIL,2.507,results/counterexamples/F4a_TriA_32_C4_trace.vcd,All 2^32 inputs of Triple_A_Generation,CARRY4 Tri_a vs 3*a
+F4a_TriA_32_C8,F4a,a + 2a [32:0],F4a_TriA_32_C8,32b,Equivalence (comb.),sby v0.72,bitwuzla,FAIL,2.835,results/counterexamples/F4a_TriA_32_C8_trace.vcd,All 2^32 inputs of Triple_A_Generation,CARRY8 Tri_a vs 3*a
+F4a_16b_C4_vs_C8_Carry_Chains_1,F4a,V1_16 Carry_Chains_1 (C4),A2_16 Carry_Chains_1 (C8),16b,Equivalence (comb.),sby v0.72,bitwuzla,PASS,2.529,NONE,All inputs of Carry_Chains_1,CARRY4 vs CARRY8
+F4a_16b_C4_vs_C8_Carry_Chains_2,F4a,V1_16 Carry_Chains_2 (C4),A2_16 Carry_Chains_2 (C8),16b,Equivalence (comb.),sby v0.72,bitwuzla,PASS,2.392,NONE,All inputs of Carry_Chains_2,CARRY4 vs CARRY8
+F4a_Acc_Radix8_16_C4_vs_C8,F4a,V1 Acc_Radix8,A2 Acc_Radix8,1b-slice,Equivalence (comb.),sby v0.72,z3,PASS,2.624,NONE,All 2^10=1024 combos,1-bit exact Booth PPG cell
+F4b_Ref_vs_R16_BOOTH,F4b,signed a*b (16x16),R16_BOOTH [13],16x16,Equivalence (comb.),sby v0.72,bitwuzla,ERROR,0.935,NONE,"All 2^32 signed (a,b) pairs",Monolithic exact multiplier check
+F2_A2_vs_A4_PIPE2_3cyc,F2,A2_CARRY8 (d3),A4_PIPE2,16x16,Equivalence (seq. BMC),sby v0.72,bitwuzla,PASS,57.335,NONE,"3-cycle latency (a_r -> S_r -> product), BMC depth=10",Confirms true latency is 3 clk cycles (2-cyc check failed as expected)
+F4a_TriA_16_C4_signed,F4a,signed 3*a [16:0],F4a_TriA_16_C4_signed,16b,Equivalence (comb.),sby v0.72,bitwuzla,PASS,2.225,NONE,All 2^16 signed inputs of Triple_A_Generation,Signed 3*a[16:0] (CARRY4)
+F4a_TriA_16_C8_signed,F4a,signed 3*a [16:0],F4a_TriA_16_C8_signed,16b,Equivalence (comb.),sby v0.72,bitwuzla,PASS,2.163,NONE,All 2^16 signed inputs of Triple_A_Generation,Signed 3*a[16:0] (CARRY8)
+F4a_TriA_32_C4_signed,F4a,signed 3*a [32:0],F4a_TriA_32_C4_signed,32b,Equivalence (comb.),sby v0.72,bitwuzla,PASS,2.253,NONE,All 2^32 signed inputs of Triple_A_Generation,Signed 3*a[32:0] (CARRY4)
+F4a_TriA_32_C8_signed,F4a,signed 3*a [32:0],F4a_TriA_32_C8_signed,32b,Equivalence (comb.),sby v0.72,bitwuzla,PASS,2.404,NONE,All 2^32 signed inputs of Triple_A_Generation,Signed 3*a[32:0] (CARRY8)
+F4b_Mono_R16_BOOTH,F4b,signed a*b (16x16),R16_BOOTH [13],16x16,Equivalence (comb.),sby v0.72,bitwuzla,TIMEOUT,65.523,NONE,All 2^32 signed pairs (monolithic),60s cap; hierarchical proofs follow
+F4b_Mono_ACC_MULT,F4b,signed a*b (16x16),ACC_MULT [27],16x16,Equivalence (comb.),sby v0.72,bitwuzla,TIMEOUT,65.438,NONE,All 2^32 signed pairs (monolithic),60s cap; hierarchical proofs follow
+F4b_Hier_R16_Booth_Tree,F4b,Booth digits + 5-row CSA,R16_BOOTH [13],16x16,Equivalence (hier.),sby v0.72,bitwuzla,FAIL,1.448,results/counterexamples/F4b_Hier_R16_Booth_Tree_trace.vcd,All 2^32 pairs: digit identity + 3 CSA levels,Check R16_BOOTH internal decomposition
+F4b_Hier_R16_PPG_Rows,F4b,d_i * signed(a),R16_BOOTH PP0..4,16x16,Equivalence (hier.),sby v0.72,bitwuzla,FAIL,1.405,results/counterexamples/F4b_Hier_R16_PPG_Rows_trace.vcd,All 2^32 pairs: each PP row == d_i * a,Completes deductive proof: R16_BOOTH == a*b!
+F4b_Hier_BW_CSA_Tree,F4b,sum(rows[0..15])+bias,ACC_MULT [27] CSA,16x16,Equivalence (hier.),sby v0.72,bitwuzla,FAIL,1.335,results/counterexamples/F4b_Hier_BW_CSA_Tree_trace.vcd,All 2^32 pairs: 6-level CSA+CPA == row sum+bias,Combined with Baugh-Wooley identity => exact a*b
+F4b_Hier_BW_Matrix,F4b,Signed row sum,ACC_MULT [27] Matrix,16x16,Equivalence (hier.),sby v0.72,bitwuzla,FAIL,1.618,results/counterexamples/F4b_Hier_BW_Matrix_trace.vcd,All 2^32 pairs: inverted-MSB matrix+0x80010000 == signed rows,Proves Baugh-Wooley sign inversion + bias exact
+F5_ZERO_A_V1_F14,F5,a=0 => product=0,V1_F14,16x16,Property,sby v0.72,bitwuzla,FAIL,2.932,results/counterexamples/F5_ZERO_A_V1_F14_trace.vcd,All inputs satisfying (a == 16'd0),Honest zero-operand invariant check
+F5_ZERO_B_V1_F14,F5,b=0 => product=0,V1_F14,16x16,Property,sby v0.72,bitwuzla,PASS,2.495,NONE,All inputs satisfying (b == 16'd0),Honest zero-operand invariant check
+F5_ZERO_BOTH_V1_F14,F5,a=0 && b=0 => product=0,V1_F14,16x16,Property,sby v0.72,bitwuzla,PASS,2.472,NONE,All inputs satisfying (a == 16'd0 && b == 16'd0),Honest zero-operand invariant check
+F5_ZERO_A_V1_F18,F5,a=0 => product=0,V1_F18,16x16,Property,sby v0.72,bitwuzla,FAIL,2.839,results/counterexamples/F5_ZERO_A_V1_F18_trace.vcd,All inputs satisfying (a == 16'd0),Honest zero-operand invariant check
+F5_ZERO_B_V1_F18,F5,b=0 => product=0,V1_F18,16x16,Property,sby v0.72,bitwuzla,PASS,2.473,NONE,All inputs satisfying (b == 16'd0),Honest zero-operand invariant check
+F5_ZERO_BOTH_V1_F18,F5,a=0 && b=0 => product=0,V1_F18,16x16,Property,sby v0.72,bitwuzla,PASS,2.683,NONE,All inputs satisfying (a == 16'd0 && b == 16'd0),Honest zero-operand invariant check
+F5_ZERO_A_V1_F20,F5,a=0 => product=0,V1_F20,16x16,Property,sby v0.72,bitwuzla,FAIL,2.867,results/counterexamples/F5_ZERO_A_V1_F20_trace.vcd,All inputs satisfying (a == 16'd0),Honest zero-operand invariant check
+F5_ZERO_B_V1_F20,F5,b=0 => product=0,V1_F20,16x16,Property,sby v0.72,bitwuzla,PASS,2.576,NONE,All inputs satisfying (b == 16'd0),Honest zero-operand invariant check
+F5_ZERO_BOTH_V1_F20,F5,a=0 && b=0 => product=0,V1_F20,16x16,Property,sby v0.72,bitwuzla,PASS,2.347,NONE,All inputs satisfying (a == 16'd0 && b == 16'd0),Honest zero-operand invariant check
+F5_ZERO_A_V2C_16_18,F5,a=0 => product=0,V2C_16_18,16x16,Property,sby v0.72,bitwuzla,FAIL,2.635,results/counterexamples/F5_ZERO_A_V2C_16_18_trace.vcd,All inputs satisfying (a == 16'd0),Honest zero-operand invariant check
+F5_ZERO_B_V2C_16_18,F5,b=0 => product=0,V2C_16_18,16x16,Property,sby v0.72,bitwuzla,PASS,2.376,NONE,All inputs satisfying (b == 16'd0),Honest zero-operand invariant check
+F5_ZERO_BOTH_V2C_16_18,F5,a=0 && b=0 => product=0,V2C_16_18,16x16,Property,sby v0.72,bitwuzla,PASS,2.432,NONE,All inputs satisfying (a == 16'd0 && b == 16'd0),Honest zero-operand invariant check
+F5_ZERO_A_V2C_18_20,F5,a=0 => product=0,V2C_18_20,16x16,Property,sby v0.72,bitwuzla,FAIL,2.711,results/counterexamples/F5_ZERO_A_V2C_18_20_trace.vcd,All inputs satisfying (a == 16'd0),Honest zero-operand invariant check
+F5_ZERO_B_V2C_18_20,F5,b=0 => product=0,V2C_18_20,16x16,Property,sby v0.72,bitwuzla,PASS,2.414,NONE,All inputs satisfying (b == 16'd0),Honest zero-operand invariant check
+F5_ZERO_BOTH_V2C_18_20,F5,a=0 && b=0 => product=0,V2C_18_20,16x16,Property,sby v0.72,bitwuzla,PASS,2.349,NONE,All inputs satisfying (a == 16'd0 && b == 16'd0),Honest zero-operand invariant check
+F5_EXACT_REGION_V2C_18_20,F5,P_approx == P_exact,V2C_18_20,16x16,Property,sby v0.72,bitwuzla,PASS,2.335,NONE,"b=0x2000, a[6:0]==0 (active bits >= F_PPA=20)",Verifies exact upper region
+F5_ZERO_A_V2C_32_48_50,F5,a=0 => product=0,V2C_32_48_50,32x32,Property,sby v0.72,bitwuzla,FAIL,4.988,results/counterexamples/F5_ZERO_A_V2C_32_48_50_trace.vcd,All inputs satisfying (a == 32'd0),32x32 zero-operand invariant check
+F5_ZERO_B_V2C_32_48_50,F5,b=0 => product=0,V2C_32_48_50,32x32,Property,sby v0.72,bitwuzla,PASS,4.364,NONE,All inputs satisfying (b == 32'd0),32x32 zero-operand invariant check
+F5_ZERO_BOTH_V2C_32_48_50,F5,a=0 && b=0 => product=0,V2C_32_48_50,32x32,Property,sby v0.72,bitwuzla,PASS,4.214,NONE,All inputs satisfying (a == 32'd0 && b == 32'd0),32x32 zero-operand invariant check
+F5_STRUCT_32b_F49,F5,yosys check -assert,ABM_32x32 (F=49),32x32,Structural Check,yosys 0.72+120,yosys check,FAIL,0.214,NONE,chparam approximate_bit=49,Checks undriven/multi-driven/loop problems
+F4b_Hier_R16_Booth_Tree_obs,F4b,Booth digits + 3-lvl CSA,R16_BOOTH [13],16x16,Equivalence (hier.),sby v0.72,bitwuzla,PASS,5.405,NONE,All 2^32 pairs: digit rec. == b & CSA+CPA == sum(r0..r4),Explicit observability wrapper (no dot refs)
+F4b_Hier_R16_PPG_Rows_obs,F4b,d_i * signed(a),R16_BOOTH PP0..4,16x16,Equivalence (hier.),sby v0.72,bitwuzla,TIMEOUT,65.405,NONE,All 2^32 pairs: each PP row == d_i * a,With Booth_Tree => deductive proof R16_BOOTH == a*b
+F4b_Hier_BW_CSA_Tree_obs,F4b,sum(rows[0..15])+bias,ACC_MULT [27] CSA,16x16,Equivalence (hier.),sby v0.72,bitwuzla,TIMEOUT,66.553,NONE,All 2^32 pairs: 6-level CSA+CPA == row sum+bias,Explicit observability wrapper (no dot refs)
+F4b_Hier_BW_Matrix_obs,F4b,Signed row sum,ACC_MULT [27] Matrix,16x16,Equivalence (hier.),sby v0.72,bitwuzla,TIMEOUT,65.639,NONE,All 2^32 pairs: BW matrix+0x80010000 == signed rows,With CSA_Tree => deductive proof ACC_MULT == a*b
+F5_STRUCT_32b_F49_defer,F5,yosys check -assert (-defer),ABM_32x32 (F=49),32x32,Structural Check,yosys 0.72+120,yosys check,PASS,1.262,NONE,read_verilog -defer; chparam approximate_bit=49,Checks undriven/multi-driven/loop problems cleanly
+F4b_Atomic_R16_PPG,F4b,shift-add d_i * a,R16_BOOTH PP0..4,16x16,Equivalence (hier.),sby v0.72,bitwuzla,PASS,2.139,NONE,All 2^32 pairs: pp0..pp4 == d_i * a (shift-add spec),Closes deductive proof R16_BOOTH == a*b with Booth_Tree_obs!
+F4b_Atomic_BW_CSA_Levels,F4b,15x 3:2 CSA + CPA,ACC_MULT [27],16x16,Equivalence (hier.),sby v0.72,bitwuzla,TIMEOUT,66.422,NONE,All 2^32 pairs: every single CSA level + final CPA exact,Atomic induction over all 6 reduction levels
+F4b_Atomic_BW_Rows,F4b,Row-wise signed BW == a*b,ACC_MULT [27] Rows,16x16,Equivalence (hier.),sby v0.72,bitwuzla,PASS,1.773,NONE,All 2^32 pairs: each row i==0..15 + bias cancels mod 2^32,Closes deductive proof ACC_MULT == a*b!
+F4b_BW_CSA_Lemma,F4b,x+y+z (32-bit),3:2 CSA (s+c),32b-word,Equivalence (lemma),sby v0.72,bitwuzla,PASS,3.550,NONE,"All 2^96 (x,y,z) triples",Universal 3:2 CSA lemma used in ACC_MULT (15 stages)

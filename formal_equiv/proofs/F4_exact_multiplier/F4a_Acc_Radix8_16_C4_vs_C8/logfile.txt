@@ -1,0 +1,22 @@
+SBY 14:20:44 [F4a_Acc_Radix8_16_C4_vs_C8] Removing directory 'C:\Users\palli\Music\ABM_Vivado_Projects\formal_equiv\proofs\F4_exact_multiplier\F4a_Acc_Radix8_16_C4_vs_C8'.
+SBY 14:20:44 [F4a_Acc_Radix8_16_C4_vs_C8] Copy 'C:\Users\palli\Music\ABM_Vivado_Projects\formal_equiv\proofs\F4_exact_multiplier\F4a_Acc_Radix8_16_C4_vs_C8_miter.v' to 'C:\Users\palli\Music\ABM_Vivado_Projects\formal_equiv\proofs\F4_exact_multiplier\F4a_Acc_Radix8_16_C4_vs_C8\src\F4a_Acc_Radix8_16_C4_vs_C8_miter.v'.
+SBY 14:20:44 [F4a_Acc_Radix8_16_C4_vs_C8] engine_0: smtbmc z3
+SBY 14:20:44 [F4a_Acc_Radix8_16_C4_vs_C8] base: starting process "cd F4a_Acc_Radix8_16_C4_vs_C8/src& yosys -ql ../model/design.log ../model/design.ys"
+SBY 14:20:45 [F4a_Acc_Radix8_16_C4_vs_C8] base: C:/Users/palli/oss-cad-suite/share/yosys/xilinx/cells_sim.v:88: Warning: Yosys has only limited support for tri-state logic at the moment.
+SBY 14:20:45 [F4a_Acc_Radix8_16_C4_vs_C8] base: finished (returncode=0)
+SBY 14:20:45 [F4a_Acc_Radix8_16_C4_vs_C8] prep: starting process "cd F4a_Acc_Radix8_16_C4_vs_C8/model& yosys -ql design_prep.log design_prep.ys"
+SBY 14:20:46 [F4a_Acc_Radix8_16_C4_vs_C8] prep: finished (returncode=0)
+SBY 14:20:46 [F4a_Acc_Radix8_16_C4_vs_C8] smt2: starting process "cd F4a_Acc_Radix8_16_C4_vs_C8/model& yosys -ql design_smt2.log design_smt2.ys"
+SBY 14:20:46 [F4a_Acc_Radix8_16_C4_vs_C8] smt2: finished (returncode=0)
+SBY 14:20:46 [F4a_Acc_Radix8_16_C4_vs_C8] engine_0: starting process "cd F4a_Acc_Radix8_16_C4_vs_C8& yosys-smtbmc -s z3 --presat --noprogress -t 1  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2"
+SBY 14:20:46 [F4a_Acc_Radix8_16_C4_vs_C8] engine_0: ##   0:00:00  Solver: z3
+SBY 14:20:46 [F4a_Acc_Radix8_16_C4_vs_C8] engine_0: ##   0:00:00  Checking assumptions in step 0..
+SBY 14:20:46 [F4a_Acc_Radix8_16_C4_vs_C8] engine_0: ##   0:00:00  Checking assertions in step 0..
+SBY 14:20:46 [F4a_Acc_Radix8_16_C4_vs_C8] engine_0: ##   0:00:00  Status: passed
+SBY 14:20:46 [F4a_Acc_Radix8_16_C4_vs_C8] engine_0: finished (returncode=0)
+SBY 14:20:46 [F4a_Acc_Radix8_16_C4_vs_C8] engine_0: Status returned by engine: pass
+SBY 14:20:46 [F4a_Acc_Radix8_16_C4_vs_C8] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:01 (1)
+SBY 14:20:46 [F4a_Acc_Radix8_16_C4_vs_C8] summary: Elapsed process time unvailable on Windows
+SBY 14:20:46 [F4a_Acc_Radix8_16_C4_vs_C8] summary: engine_0 (smtbmc z3) returned pass
+SBY 14:20:46 [F4a_Acc_Radix8_16_C4_vs_C8] summary: engine_0 did not produce any traces
+SBY 14:20:46 [F4a_Acc_Radix8_16_C4_vs_C8] DONE (PASS, rc=0)

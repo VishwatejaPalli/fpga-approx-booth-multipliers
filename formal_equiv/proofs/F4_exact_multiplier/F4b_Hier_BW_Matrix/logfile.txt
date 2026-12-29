@@ -1,0 +1,31 @@
+SBY 14:31:19 [F4b_Hier_BW_Matrix] Removing directory 'C:\Users\palli\Music\ABM_Vivado_Projects\formal_equiv\proofs\F4_exact_multiplier\F4b_Hier_BW_Matrix'.
+SBY 14:31:19 [F4b_Hier_BW_Matrix] Copy 'C:\Users\palli\Music\ABM_Vivado_Projects\formal_equiv\proofs\F4_exact_multiplier\F4b_Hier_BW_Matrix_prop.v' to 'C:\Users\palli\Music\ABM_Vivado_Projects\formal_equiv\proofs\F4_exact_multiplier\F4b_Hier_BW_Matrix\src\F4b_Hier_BW_Matrix_prop.v'.
+SBY 14:31:20 [F4b_Hier_BW_Matrix] engine_0: smtbmc bitwuzla
+SBY 14:31:20 [F4b_Hier_BW_Matrix] base: starting process "cd F4b_Hier_BW_Matrix/src& yosys -ql ../model/design.log ../model/design.ys"
+SBY 14:31:20 [F4b_Hier_BW_Matrix] base: F4b_Hier_BW_Matrix_prop.v:16: Warning: Identifier `\dut.rows' is implicitly declared.
+SBY 14:31:20 [F4b_Hier_BW_Matrix] base: F4b_Hier_BW_Matrix_prop.v:16: Warning: Range select out of bounds on signal `\dut.rows': Setting result bit to undef.
+SBY 14:31:20 [F4b_Hier_BW_Matrix] base: F4b_Hier_BW_Matrix_prop.v:16: Warning: Identifier `\dut.bias' is implicitly declared.
+SBY 14:31:20 [F4b_Hier_BW_Matrix] base: finished (returncode=0)
+SBY 14:31:20 [F4b_Hier_BW_Matrix] prep: starting process "cd F4b_Hier_BW_Matrix/model& yosys -ql design_prep.log design_prep.ys"
+SBY 14:31:20 [F4b_Hier_BW_Matrix] prep: finished (returncode=0)
+SBY 14:31:20 [F4b_Hier_BW_Matrix] smt2: starting process "cd F4b_Hier_BW_Matrix/model& yosys -ql design_smt2.log design_smt2.ys"
+SBY 14:31:20 [F4b_Hier_BW_Matrix] smt2: finished (returncode=0)
+SBY 14:31:20 [F4b_Hier_BW_Matrix] engine_0: starting process "cd F4b_Hier_BW_Matrix& yosys-smtbmc -s bitwuzla --presat --unroll --noprogress -t 1  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2"
+SBY 14:31:20 [F4b_Hier_BW_Matrix] engine_0: ##   0:00:00  Solver: bitwuzla
+SBY 14:31:21 [F4b_Hier_BW_Matrix] engine_0: ##   0:00:00  Checking assumptions in step 0..
+SBY 14:31:21 [F4b_Hier_BW_Matrix] engine_0: ##   0:00:00  Checking assertions in step 0..
+SBY 14:31:21 [F4b_Hier_BW_Matrix] engine_0: ##   0:00:00  BMC failed!
+SBY 14:31:21 [F4b_Hier_BW_Matrix] engine_0: ##   0:00:00  Assert failed in prop_harness: F4b_Hier_BW_Matrix_prop.v:18.15-18.39 (_witness_.check_F4b_Hier_BW_Matrix_prop_v_18_assert_474)
+SBY 14:31:21 [F4b_Hier_BW_Matrix] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace.vcd
+SBY 14:31:21 [F4b_Hier_BW_Matrix] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace_tb.v
+SBY 14:31:21 [F4b_Hier_BW_Matrix] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace.smtc
+SBY 14:31:21 [F4b_Hier_BW_Matrix] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace.yw
+SBY 14:31:21 [F4b_Hier_BW_Matrix] engine_0: ##   0:00:00  Status: failed
+SBY 14:31:21 [F4b_Hier_BW_Matrix] engine_0: finished (returncode=1)
+SBY 14:31:21 [F4b_Hier_BW_Matrix] engine_0: Status returned by engine: FAIL
+SBY 14:31:21 [F4b_Hier_BW_Matrix] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:01 (1)
+SBY 14:31:21 [F4b_Hier_BW_Matrix] summary: Elapsed process time unvailable on Windows
+SBY 14:31:21 [F4b_Hier_BW_Matrix] summary: engine_0 (smtbmc bitwuzla) returned FAIL
+SBY 14:31:21 [F4b_Hier_BW_Matrix] summary: counterexample trace: F4b_Hier_BW_Matrix\engine_0\trace.vcd
+SBY 14:31:21 [F4b_Hier_BW_Matrix] summary:   failed assertion prop_harness._witness_.check_F4b_Hier_BW_Matrix_prop_v_18_assert_474 at F4b_Hier_BW_Matrix_prop.v:18.15-18.39
+SBY 14:31:21 [F4b_Hier_BW_Matrix] DONE (FAIL, rc=2)

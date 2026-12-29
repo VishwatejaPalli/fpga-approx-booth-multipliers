@@ -1,0 +1,32 @@
+[options]
+mode bmc
+depth 1
+timeout 60
+
+[engines]
+smtbmc bitwuzla
+
+[script]
+read_verilog -sv "C:/Users/palli/Music/ABM_Vivado_Projects/formal_equiv/rtl/exact_ref_16x16.v" 
+hierarchy -check -top exact_ref_16
+flatten
+proc; opt_expr; opt_clean
+rename exact_ref_16 gold_top
+design -stash gold_d
+
+design -reset
+read_verilog -sv "C:/Users/palli/Music/ABM_Vivado_Projects/formal_equiv/rtl/r16_booth_yosys.v" 
+hierarchy -check -top top
+flatten
+proc; opt_expr; opt_clean
+rename top gate_top
+design -stash gate_d
+
+design -reset
+design -copy-from gold_d -as gold_top gold_top
+design -copy-from gate_d -as gate_top gate_top
+read_verilog -formal F4b_Mono_R16_BOOTH_miter.v
+prep -top miter
+
+[files]
+C:/Users/palli/Music/ABM_Vivado_Projects/formal_equiv/proofs/F4_exact_multiplier/F4b_Mono_R16_BOOTH_miter.v

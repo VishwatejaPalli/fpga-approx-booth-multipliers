@@ -1,0 +1,22 @@
+SBY 14:17:52 [F2_A1_vs_A3] Removing directory 'C:\Users\palli\Music\ABM_Vivado_Projects\formal_equiv\proofs\F2_v1_architectures\F2_A1_vs_A3'.
+SBY 14:17:52 [F2_A1_vs_A3] Copy 'C:\Users\palli\Music\ABM_Vivado_Projects\formal_equiv\proofs\F2_v1_architectures\F2_A1_vs_A3_miter.v' to 'C:\Users\palli\Music\ABM_Vivado_Projects\formal_equiv\proofs\F2_v1_architectures\F2_A1_vs_A3\src\F2_A1_vs_A3_miter.v'.
+SBY 14:17:52 [F2_A1_vs_A3] engine_0: smtbmc bitwuzla
+SBY 14:17:52 [F2_A1_vs_A3] base: starting process "cd F2_A1_vs_A3/src& yosys -ql ../model/design.log ../model/design.ys"
+SBY 14:17:52 [F2_A1_vs_A3] base: C:/Users/palli/oss-cad-suite/share/yosys/xilinx/cells_sim.v:88: Warning: Yosys has only limited support for tri-state logic at the moment.
+SBY 14:17:55 [F2_A1_vs_A3] base: finished (returncode=0)
+SBY 14:17:55 [F2_A1_vs_A3] prep: starting process "cd F2_A1_vs_A3/model& yosys -ql design_prep.log design_prep.ys"
+SBY 14:17:56 [F2_A1_vs_A3] prep: finished (returncode=0)
+SBY 14:17:56 [F2_A1_vs_A3] smt2: starting process "cd F2_A1_vs_A3/model& yosys -ql design_smt2.log design_smt2.ys"
+SBY 14:17:56 [F2_A1_vs_A3] smt2: finished (returncode=0)
+SBY 14:17:56 [F2_A1_vs_A3] engine_0: starting process "cd F2_A1_vs_A3& yosys-smtbmc -s bitwuzla --presat --unroll --noprogress -t 1  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2"
+SBY 14:17:57 [F2_A1_vs_A3] engine_0: ##   0:00:00  Solver: bitwuzla
+SBY 14:17:57 [F2_A1_vs_A3] engine_0: ##   0:00:00  Checking assumptions in step 0..
+SBY 14:17:57 [F2_A1_vs_A3] engine_0: ##   0:00:00  Checking assertions in step 0..
+SBY 14:18:04 [F2_A1_vs_A3] engine_0: ##   0:00:07  Status: passed
+SBY 14:18:04 [F2_A1_vs_A3] engine_0: finished (returncode=0)
+SBY 14:18:04 [F2_A1_vs_A3] engine_0: Status returned by engine: pass
+SBY 14:18:04 [F2_A1_vs_A3] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:12 (12)
+SBY 14:18:04 [F2_A1_vs_A3] summary: Elapsed process time unvailable on Windows
+SBY 14:18:04 [F2_A1_vs_A3] summary: engine_0 (smtbmc bitwuzla) returned pass
+SBY 14:18:04 [F2_A1_vs_A3] summary: engine_0 did not produce any traces
+SBY 14:18:04 [F2_A1_vs_A3] DONE (PASS, rc=0)

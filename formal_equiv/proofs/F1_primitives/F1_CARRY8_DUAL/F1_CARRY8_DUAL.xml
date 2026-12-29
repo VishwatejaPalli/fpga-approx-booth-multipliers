@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+<testsuite timestamp="2026-12-26T14:16:46" hostname="Vishwateja" package="F1_CARRY8_DUAL" id="0" name="default" tests="2" errors="0" failures="0" time="0" skipped="0">
+<properties>
+<property name="os" value="Windows"/>
+<property name="expect" value="PASS"/>
+<property name="status" value="PASS"/>
+</properties>
+<testcase classname="default" name="build execution" time="0">
+</testcase>
+<testcase classname="default" name="Property ASSERT in prop_harness at F1_CARRY8_DUAL_prop.v:14.9-14.25" time="0" type="ASSERT" location="F1_CARRY8_DUAL_prop.v:14.9-14.25" id="_witness_.check_F1_CARRY8_DUAL_prop_v_14_assert_1790">
+</testcase>
+<testcase classname="default" name="Property ASSERT in prop_harness at F1_CARRY8_DUAL_prop.v:15.9-15.59" time="0" type="ASSERT" location="F1_CARRY8_DUAL_prop.v:15.9-15.59" id="_witness_.check_F1_CARRY8_DUAL_prop_v_15_assert_1792">
+</testcase>
+<system-out>SBY 14:16:45 [F1_CARRY8_DUAL] Removing directory 'C:\Users\palli\Music\ABM_Vivado_Projects\formal_equiv\proofs\F1_primitives\F1_CARRY8_DUAL'.
+SBY 14:16:45 [F1_CARRY8_DUAL] Copy 'C:\Users\palli\Music\ABM_Vivado_Projects\formal_equiv\proofs\F1_primitives\F1_CARRY8_DUAL_prop.v' to 'C:\Users\palli\Music\ABM_Vivado_Projects\formal_equiv\proofs\F1_primitives\F1_CARRY8_DUAL\src\F1_CARRY8_DUAL_prop.v'.
+SBY 14:16:45 [F1_CARRY8_DUAL] engine_0: smtbmc z3
+SBY 14:16:45 [F1_CARRY8_DUAL] base: starting process &quot;cd F1_CARRY8_DUAL/src&amp; yosys -ql ../model/design.log ../model/design.ys&quot;
+SBY 14:16:45 [F1_CARRY8_DUAL] base: C:/Users/palli/oss-cad-suite/share/yosys/xilinx/cells_sim.v:88: Warning: Yosys has only limited support for tri-state logic at the moment.
+SBY 14:16:45 [F1_CARRY8_DUAL] base: finished (returncode=0)
+SBY 14:16:45 [F1_CARRY8_DUAL] prep: starting process &quot;cd F1_CARRY8_DUAL/model&amp; yosys -ql design_prep.log design_prep.ys&quot;
+SBY 14:16:46 [F1_CARRY8_DUAL] prep: finished (returncode=0)
+SBY 14:16:46 [F1_CARRY8_DUAL] smt2: starting process &quot;cd F1_CARRY8_DUAL/model&amp; yosys -ql design_smt2.log design_smt2.ys&quot;
+SBY 14:16:46 [F1_CARRY8_DUAL] smt2: finished (returncode=0)
+SBY 14:16:46 [F1_CARRY8_DUAL] engine_0: starting process &quot;cd F1_CARRY8_DUAL&amp; yosys-smtbmc -s z3 --presat --noprogress -t 1  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2&quot;
+SBY 14:16:46 [F1_CARRY8_DUAL] engine_0: ##   0:00:00  Solver: z3
+SBY 14:16:46 [F1_CARRY8_DUAL] engine_0: ##   0:00:00  Checking assumptions in step 0..
+SBY 14:16:46 [F1_CARRY8_DUAL] engine_0: ##   0:00:00  Checking assertions in step 0..
+SBY 14:16:46 [F1_CARRY8_DUAL] engine_0: ##   0:00:00  Status: passed
+SBY 14:16:46 [F1_CARRY8_DUAL] engine_0: finished (returncode=0)
+SBY 14:16:46 [F1_CARRY8_DUAL] engine_0: Status returned by engine: pass
+SBY 14:16:46 [F1_CARRY8_DUAL] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:01 (1)
+SBY 14:16:46 [F1_CARRY8_DUAL] summary: Elapsed process time unvailable on Windows
+SBY 14:16:46 [F1_CARRY8_DUAL] summary: engine_0 (smtbmc z3) returned pass
+SBY 14:16:46 [F1_CARRY8_DUAL] summary: engine_0 did not produce any traces
+SBY 14:16:46 [F1_CARRY8_DUAL] DONE (PASS, rc=0)
+</system-out>
+<system-err>
+</system-err>
+</testsuite>
+</testsuites>

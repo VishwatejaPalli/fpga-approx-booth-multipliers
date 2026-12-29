@@ -1,0 +1,22 @@
+SBY 14:19:08 [F3_V2_16_18_C8_vs_INF] Removing directory 'C:\Users\palli\Music\ABM_Vivado_Projects\formal_equiv\proofs\F3_v2c_architectures\F3_V2_16_18_C8_vs_INF'.
+SBY 14:19:08 [F3_V2_16_18_C8_vs_INF] Copy 'C:\Users\palli\Music\ABM_Vivado_Projects\formal_equiv\proofs\F3_v2c_architectures\F3_V2_16_18_C8_vs_INF_miter.v' to 'C:\Users\palli\Music\ABM_Vivado_Projects\formal_equiv\proofs\F3_v2c_architectures\F3_V2_16_18_C8_vs_INF\src\F3_V2_16_18_C8_vs_INF_miter.v'.
+SBY 14:19:08 [F3_V2_16_18_C8_vs_INF] engine_0: smtbmc bitwuzla
+SBY 14:19:08 [F3_V2_16_18_C8_vs_INF] base: starting process "cd F3_V2_16_18_C8_vs_INF/src& yosys -ql ../model/design.log ../model/design.ys"
+SBY 14:19:09 [F3_V2_16_18_C8_vs_INF] base: C:/Users/palli/oss-cad-suite/share/yosys/xilinx/cells_sim.v:88: Warning: Yosys has only limited support for tri-state logic at the moment.
+SBY 14:19:11 [F3_V2_16_18_C8_vs_INF] base: finished (returncode=0)
+SBY 14:19:11 [F3_V2_16_18_C8_vs_INF] prep: starting process "cd F3_V2_16_18_C8_vs_INF/model& yosys -ql design_prep.log design_prep.ys"
+SBY 14:19:12 [F3_V2_16_18_C8_vs_INF] prep: finished (returncode=0)
+SBY 14:19:12 [F3_V2_16_18_C8_vs_INF] smt2: starting process "cd F3_V2_16_18_C8_vs_INF/model& yosys -ql design_smt2.log design_smt2.ys"
+SBY 14:19:13 [F3_V2_16_18_C8_vs_INF] smt2: finished (returncode=0)
+SBY 14:19:13 [F3_V2_16_18_C8_vs_INF] engine_0: starting process "cd F3_V2_16_18_C8_vs_INF& yosys-smtbmc -s bitwuzla --presat --unroll --noprogress -t 1  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2"
+SBY 14:19:13 [F3_V2_16_18_C8_vs_INF] engine_0: ##   0:00:00  Solver: bitwuzla
+SBY 14:19:14 [F3_V2_16_18_C8_vs_INF] engine_0: ##   0:00:00  Checking assumptions in step 0..
+SBY 14:19:14 [F3_V2_16_18_C8_vs_INF] engine_0: ##   0:00:00  Checking assertions in step 0..
+SBY 14:19:22 [F3_V2_16_18_C8_vs_INF] engine_0: ##   0:00:09  Status: passed
+SBY 14:19:22 [F3_V2_16_18_C8_vs_INF] engine_0: finished (returncode=0)
+SBY 14:19:22 [F3_V2_16_18_C8_vs_INF] engine_0: Status returned by engine: pass
+SBY 14:19:22 [F3_V2_16_18_C8_vs_INF] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:14 (14)
+SBY 14:19:22 [F3_V2_16_18_C8_vs_INF] summary: Elapsed process time unvailable on Windows
+SBY 14:19:22 [F3_V2_16_18_C8_vs_INF] summary: engine_0 (smtbmc bitwuzla) returned pass
+SBY 14:19:22 [F3_V2_16_18_C8_vs_INF] summary: engine_0 did not produce any traces
+SBY 14:19:22 [F3_V2_16_18_C8_vs_INF] DONE (PASS, rc=0)

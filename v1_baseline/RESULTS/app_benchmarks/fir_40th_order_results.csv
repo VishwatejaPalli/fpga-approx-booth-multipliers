@@ -1,0 +1,6 @@
+config,filter_spec,passband_ripple_dB_coeff,stopband_atten_dB_coeff,SNR_in_dB,SNR_out_dB,Delta_SNR_dB,G_SNR_linear,output_MSE_vs_exact,output_MAE_vs_exact,max_freq_resp_dev_dB
+Exact_16x16,"40th-order (41 taps), Kaiser beta=5.0, Q1.15",0.0306,56.31,2.978,19.95,16.971,49.789,0.0,0.0,0.0
+ABM_16x16_F14,"40th-order (41 taps), Kaiser beta=5.0, Q1.15",0.0306,56.31,2.978,19.947,16.969,49.761,19.7042,3.6762,6.9011
+ABM_16x16_F16,"40th-order (41 taps), Kaiser beta=5.0, Q1.15",0.0306,56.31,2.978,19.945,16.967,49.737,99.3663,8.3224,12.6247
+ABM_16x16_F18,"40th-order (41 taps), Kaiser beta=5.0, Q1.15",0.0306,56.31,2.978,19.934,16.956,49.609,1410.7798,31.9532,22.6297
+ABM_16x16_F20,"40th-order (41 taps), Kaiser beta=5.0, Q1.15",0.0306,56.31,2.978,19.713,16.735,47.151,32281.4976,159.7166,35.1041

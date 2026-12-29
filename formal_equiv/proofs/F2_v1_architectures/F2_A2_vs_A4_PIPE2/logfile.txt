@@ -1,0 +1,35 @@
+SBY 14:18:42 [F2_A2_vs_A4_PIPE2] Removing directory 'C:\Users\palli\Music\ABM_Vivado_Projects\formal_equiv\proofs\F2_v1_architectures\F2_A2_vs_A4_PIPE2'.
+SBY 14:18:42 [F2_A2_vs_A4_PIPE2] Copy 'C:\Users\palli\Music\ABM_Vivado_Projects\formal_equiv\proofs\F2_v1_architectures\F2_A2_vs_A4_PIPE2_miter.v' to 'C:\Users\palli\Music\ABM_Vivado_Projects\formal_equiv\proofs\F2_v1_architectures\F2_A2_vs_A4_PIPE2\src\F2_A2_vs_A4_PIPE2_miter.v'.
+SBY 14:18:42 [F2_A2_vs_A4_PIPE2] engine_0: smtbmc bitwuzla
+SBY 14:18:42 [F2_A2_vs_A4_PIPE2] base: starting process "cd F2_A2_vs_A4_PIPE2/src& yosys -ql ../model/design.log ../model/design.ys"
+SBY 14:18:43 [F2_A2_vs_A4_PIPE2] base: C:/Users/palli/oss-cad-suite/share/yosys/xilinx/cells_sim.v:88: Warning: Yosys has only limited support for tri-state logic at the moment.
+SBY 14:18:45 [F2_A2_vs_A4_PIPE2] base: finished (returncode=0)
+SBY 14:18:45 [F2_A2_vs_A4_PIPE2] prep: starting process "cd F2_A2_vs_A4_PIPE2/model& yosys -ql design_prep.log design_prep.ys"
+SBY 14:18:47 [F2_A2_vs_A4_PIPE2] prep: finished (returncode=0)
+SBY 14:18:47 [F2_A2_vs_A4_PIPE2] smt2: starting process "cd F2_A2_vs_A4_PIPE2/model& yosys -ql design_smt2.log design_smt2.ys"
+SBY 14:18:47 [F2_A2_vs_A4_PIPE2] smt2: finished (returncode=0)
+SBY 14:18:47 [F2_A2_vs_A4_PIPE2] engine_0: starting process "cd F2_A2_vs_A4_PIPE2& yosys-smtbmc -s bitwuzla --presat --unroll --noprogress -t 8  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2"
+SBY 14:18:48 [F2_A2_vs_A4_PIPE2] engine_0: ##   0:00:00  Solver: bitwuzla
+SBY 14:18:48 [F2_A2_vs_A4_PIPE2] engine_0: ##   0:00:00  Checking assumptions in step 0..
+SBY 14:18:48 [F2_A2_vs_A4_PIPE2] engine_0: ##   0:00:00  Checking assertions in step 0..
+SBY 14:18:48 [F2_A2_vs_A4_PIPE2] engine_0: ##   0:00:00  Checking assumptions in step 1..
+SBY 14:18:49 [F2_A2_vs_A4_PIPE2] engine_0: ##   0:00:01  Checking assertions in step 1..
+SBY 14:18:49 [F2_A2_vs_A4_PIPE2] engine_0: ##   0:00:01  Checking assumptions in step 2..
+SBY 14:18:49 [F2_A2_vs_A4_PIPE2] engine_0: ##   0:00:01  Checking assertions in step 2..
+SBY 14:18:49 [F2_A2_vs_A4_PIPE2] engine_0: ##   0:00:01  Checking assumptions in step 3..
+SBY 14:18:49 [F2_A2_vs_A4_PIPE2] engine_0: ##   0:00:01  Checking assertions in step 3..
+SBY 14:18:49 [F2_A2_vs_A4_PIPE2] engine_0: ##   0:00:01  BMC failed!
+SBY 14:18:49 [F2_A2_vs_A4_PIPE2] engine_0: ##   0:00:01  Assert failed in miter: F2_A2_vs_A4_PIPE2_miter.v:11.26-11.45 (_witness_.check_F2_A2_vs_A4_PIPE2_miter_v_11_assert_2072)
+SBY 14:18:49 [F2_A2_vs_A4_PIPE2] engine_0: ##   0:00:01  Writing trace to VCD file: engine_0/trace.vcd
+SBY 14:18:55 [F2_A2_vs_A4_PIPE2] engine_0: ##   0:00:07  Writing trace to Verilog testbench: engine_0/trace_tb.v
+SBY 14:18:55 [F2_A2_vs_A4_PIPE2] engine_0: ##   0:00:07  Writing trace to constraints file: engine_0/trace.smtc
+SBY 14:18:56 [F2_A2_vs_A4_PIPE2] engine_0: ##   0:00:07  Writing trace to Yosys witness file: engine_0/trace.yw
+SBY 14:18:56 [F2_A2_vs_A4_PIPE2] engine_0: ##   0:00:08  Status: failed
+SBY 14:18:56 [F2_A2_vs_A4_PIPE2] engine_0: finished (returncode=1)
+SBY 14:18:56 [F2_A2_vs_A4_PIPE2] engine_0: Status returned by engine: FAIL
+SBY 14:18:56 [F2_A2_vs_A4_PIPE2] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:13 (13)
+SBY 14:18:56 [F2_A2_vs_A4_PIPE2] summary: Elapsed process time unvailable on Windows
+SBY 14:18:56 [F2_A2_vs_A4_PIPE2] summary: engine_0 (smtbmc bitwuzla) returned FAIL
+SBY 14:18:56 [F2_A2_vs_A4_PIPE2] summary: counterexample trace: F2_A2_vs_A4_PIPE2\engine_0\trace.vcd
+SBY 14:18:56 [F2_A2_vs_A4_PIPE2] summary:   failed assertion miter._witness_.check_F2_A2_vs_A4_PIPE2_miter_v_11_assert_2072 at F2_A2_vs_A4_PIPE2_miter.v:11.26-11.45 step 3
+SBY 14:18:56 [F2_A2_vs_A4_PIPE2] DONE (FAIL, rc=2)

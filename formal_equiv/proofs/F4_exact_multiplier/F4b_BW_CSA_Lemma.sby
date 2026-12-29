@@ -1,0 +1,14 @@
+[options]
+mode bmc
+depth 1
+timeout 60
+
+[engines]
+smtbmc bitwuzla
+
+[script]
+read_verilog -formal F4b_BW_CSA_Lemma_prop.v
+prep -top prop_harness
+
+[files]
+C:/Users/palli/Music/ABM_Vivado_Projects/formal_equiv/proofs/F4_exact_multiplier/F4b_BW_CSA_Lemma_prop.v

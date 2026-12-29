@@ -1,0 +1,32 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2026.1 (win64) Build 6511674 Tue Jun 16 11:02:23 MDT 2026
+| Date         : Sat Dec 26 20:08:39 2026
+| Host         : Vishwateja running 64-bit major release  (build 9200)
+| Command      : report_design_analysis -timing -max_paths 5 -file C:/Users/palli/Music/ABM_Vivado_Projects/COMPARATIVE_MULTIPLIERS/EXACT/R4_BOOTH/ooc/R4_BOOTH_design_analysis.rpt
+| Design       : top
+| Device       : xcvu065
+| Design State : Routed
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Report Design Analysis
+
+Table of Contents
+-----------------
+1. Setup Path Characteristics 1-5
+
+1. Setup Path Characteristics 1-5
+---------------------------------
+
++---------+-------------+------------+-------------+------------+------------+-------+-------------------+--------------------+-------------------+--------------+--------+----------------------------------------------------------------------------------------+-------------------+-----------------+-----------+---------------+--------------+------------------+---------------+---------+-------------+-----------+------------+------------+---------------------------+-------------------------+-----------------+---------------+
+|  Paths  | Requirement | Path Delay | Logic Delay |  Net Delay | Clock Skew | Slack | Clock Uncertainty | Clock Relationship | Clock Delay Group | Logic Levels | Routes |                                      Logical Path                                      | Start Point Clock | End Point Clock | DSP Block | RAM Registers | IO Crossings | Config Crossings | SLR Crossings | PBlocks | High Fanout | ASYNC REG | Dont Touch | Mark Debug | Start Point Pin Primitive | End Point Pin Primitive | Start Point Pin | End Point Pin |
++---------+-------------+------------+-------------+------------+------------+-------+-------------------+--------------------+-------------------+--------------+--------+----------------------------------------------------------------------------------------+-------------------+-----------------+-----------+---------------+--------------+------------------+---------------+---------+-------------+-----------+------------+------------+---------------------------+-------------------------+-----------------+---------------+
+| Path #1 | inf         | 3.000      | 1.345(45%)  | 1.655(55%) | 0.000      | inf   | 0.000             | Safely Timed       | Different Group   | 8            | 5      | LUT5/b[3]-(2)-LUT6-(2)-LUT3-(3)-LUT5-(2)-LUT2-(1)-CARRY8-(1)-CARRY8-CARRY8/product[30] | input port clock  |                 | None      | None-None     | 0            | 0                | 0             | 0       | 3           | 0         | 0          | 0          | b[3]                      | product[30]             | b[3]            | product[30]   |
+| Path #2 | inf         | 2.971      | 1.311(45%)  | 1.660(55%) | 0.000      | inf   | 0.000             | Safely Timed       | Different Group   | 8            | 5      | LUT5/b[3]-(2)-LUT6-(2)-LUT3-(3)-LUT5-(2)-LUT2-(1)-CARRY8-(1)-CARRY8-CARRY8/product[31] | input port clock  |                 | None      | None-None     | 0            | 0                | 0             | 0       | 3           | 0         | 0          | 0          | b[3]                      | product[31]             | b[3]            | product[31]   |
+| Path #3 | inf         | 2.970      | 1.314(45%)  | 1.656(55%) | 0.000      | inf   | 0.000             | Safely Timed       | Different Group   | 8            | 5      | LUT5/b[3]-(2)-LUT6-(2)-LUT3-(3)-LUT5-(2)-LUT2-(1)-CARRY8-(1)-CARRY8-CARRY8/product[29] | input port clock  |                 | None      | None-None     | 0            | 0                | 0             | 0       | 3           | 0         | 0          | 0          | b[3]                      | product[29]             | b[3]            | product[29]   |
+| Path #4 | inf         | 2.966      | 1.310(45%)  | 1.656(55%) | 0.000      | inf   | 0.000             | Safely Timed       | Different Group   | 8            | 5      | LUT5/b[3]-(2)-LUT6-(2)-LUT3-(3)-LUT5-(2)-LUT2-(1)-CARRY8-(1)-CARRY8-CARRY8/product[28] | input port clock  |                 | None      | None-None     | 0            | 0                | 0             | 0       | 3           | 0         | 0          | 0          | b[3]                      | product[28]             | b[3]            | product[28]   |
+| Path #5 | inf         | 2.965      | 1.330(45%)  | 1.635(55%) | 0.000      | inf   | 0.000             | Safely Timed       | Different Group   | 7            | 5      | LUT5/b[3]-(2)-LUT6-(2)-LUT3-(3)-LUT5-(2)-LUT2-(1)-CARRY8-(1)-CARRY8/product[24]        | input port clock  |                 | None      | None-None     | 0            | 0                | 0             | 0       | 3           | 0         | 0          | 0          | b[3]                      | product[24]             | b[3]            | product[24]   |
++---------+-------------+------------+-------------+------------+------------+-------+-------------------+--------------------+-------------------+--------------+--------+----------------------------------------------------------------------------------------+-------------------+-----------------+-----------+---------------+--------------+------------------+---------------+---------+-------------+-----------+------------+------------+---------------------------+-------------------------+-----------------+---------------+
+* Bounding box calculated as % of dimensions for the target device (2762, 620)
+
+

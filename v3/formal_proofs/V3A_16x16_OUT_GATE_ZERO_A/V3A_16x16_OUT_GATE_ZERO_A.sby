@@ -1,0 +1,17 @@
+[options]
+mode bmc
+depth 1
+
+[engines]
+smtbmc bitwuzla
+
+[script]
+read_verilog -sv "C:/Users/palli/Music/ABM_Vivado_Projects/v3/V3A_16x16_OUT_GATE/rtl/Acc_Radix8_16.v" "C:/Users/palli/Music/ABM_Vivado_Projects/v3/V3A_16x16_OUT_GATE/rtl/Approxi_Mult_16.v" "C:/Users/palli/Music/ABM_Vivado_Projects/v3/V3A_16x16_OUT_GATE/rtl/Carry_Chains_1_16.v" "C:/Users/palli/Music/ABM_Vivado_Projects/v3/V3A_16x16_OUT_GATE/rtl/Carry_Chains_2_16.v" "C:/Users/palli/Music/ABM_Vivado_Projects/v3/V3A_16x16_OUT_GATE/rtl/top.v" "C:/Users/palli/Music/ABM_Vivado_Projects/v3/V3A_16x16_OUT_GATE/rtl/Triple_A_Generation_16.v" "C:/Users/palli/oss-cad-suite/share/yosys/xilinx/cells_sim.v"
+hierarchy -check -top top
+flatten
+proc; opt_expr; opt_clean
+read_verilog -formal miter.sv
+prep -top miter
+
+[files]
+miter.sv

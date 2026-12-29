@@ -1,0 +1,31 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2026.1 (win64) Build 6511674 Tue Jun 16 11:02:23 MDT 2026
+| Date         : Sat Dec 26 12:25:06 2026
+| Host         : Vishwateja running 64-bit major release  (build 9200)
+| Command      : report_utilization -hierarchical -hierarchical_depth 3 -file C:/Users/palli/Music/ABM_Vivado_Projects/v2/RESULTS/deep_vivado_analysis/ABM_16x16_F18/util_hier.rpt
+| Design       : top
+| Device       : xcvu065-ffvc1517-3-e
+| Speed File   : -3
+| Design State : Routed
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++-----------+---------------+------------+------------+---------+------+-----+--------+--------+------+------------+
+|  Instance |     Module    | Total LUTs | Logic LUTs | LUTRAMs | SRLs | FFs | RAMB36 | RAMB18 | URAM | DSP Blocks |
++-----------+---------------+------------+------------+---------+------+-----+--------+--------+------+------------+
+| top       |         (top) |        194 |        194 |       0 |    0 |   0 |      0 |      0 |    0 |          0 |
+|   ABM     | Approxi_Multi |        194 |        194 |       0 |    0 |   0 |      0 |      0 |    0 |          0 |
+|     (ABM) | Approxi_Multi |        119 |        119 |       0 |    0 |   0 |      0 |      0 |    0 |          0 |
++-----------+---------------+------------+------------+---------+------+-----+--------+--------+------+------------+
+* Note: The sum of lower-level cells may be larger than their parent cells total, due to cross-hierarchy LUT combining
+
+

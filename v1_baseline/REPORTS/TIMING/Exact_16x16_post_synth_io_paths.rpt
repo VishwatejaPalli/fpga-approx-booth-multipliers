@@ -1,0 +1,1006 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version      : Vivado v.2026.1 (win64) Build 6511674 Tue Jun 16 11:02:23 MDT 2026
+| Date              : Thu Dec 17 09:59:34 2026
+| Host              : Vishwateja running 64-bit major release  (build 9200)
+| Command           : report_timing -delay_type max -from [all_inputs] -to [all_outputs] -max_paths 20 -file C:/Users/palli/Music/ABM_Vivado_Projects/Exact_16x16/reports/Exact_16x16_post_synth_io_paths.rpt
+| Design            : top
+| Device            : xcvu065-ffvc1517
+| Speed File        : -3  PRODUCTION 1.27 12-04-2018
+| Design State      : Synthesized
+| Temperature Grade : E
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack:                    inf
+  Source:                 a[3]
+                            (input port)
+  Destination:            product[31]
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Max at Slow Process Corner
+  Data Path Delay:        7.010ns  (logic 3.088ns (44.053%)  route 3.922ns (55.947%))
+  Logic Levels:           14  (CARRY8=6 IBUFCTRL=1 INBUF=1 LUT2=1 LUT3=2 LUT4=1 LUT6=1 OBUF=1)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                                                      0.000     0.000 f  a[3]
+                         net (fo=0)                   0.000     0.000    a_IBUF[3]_inst/I
+                         INBUF (Prop_INBUF_PAD_O)     0.608     0.608 f  a_IBUF[3]_inst/INBUF_INST/O
+                         net (fo=1, unplaced)         0.079     0.687    a_IBUF[3]_inst/OUT
+                         IBUFCTRL (Prop_IBUFCTRL_I_O)
+                                                      0.000     0.687 f  a_IBUF[3]_inst/IBUFCTRL_INST/O
+                         net (fo=38, unplaced)        1.363     2.050    a_IBUF[3]
+                         LUT2 (Prop_LUT2_I0_O)        0.123     2.173 r  product_OBUF[3]_inst_i_22/O
+                         net (fo=1, unplaced)         0.202     2.375    product_OBUF[3]_inst_i_22_n_0
+                         LUT6 (Prop_LUT6_I1_O)        0.037     2.412 r  product_OBUF[3]_inst_i_14/O
+                         net (fo=1, unplaced)         0.008     2.420    product_OBUF[3]_inst_i_14_n_0
+                         CARRY8 (Prop_CARRY8_S[3]_CO[7])
+                                                      0.290     2.710 r  product_OBUF[3]_inst_i_2/CO[7]
+                         net (fo=1, unplaced)         0.000     2.710    product_OBUF[3]_inst_i_2_n_0
+                         CARRY8 (Prop_CARRY8_CI_O[4])
+                                                      0.128     2.838 r  product_OBUF[27]_inst_i_65/O[4]
+                         net (fo=2, unplaced)         0.268     3.106    product_OBUF[27]_inst_i_65_n_11
+                         LUT3 (Prop_LUT3_I2_O)        0.085     3.191 r  product_OBUF[27]_inst_i_27/O
+                         net (fo=2, unplaced)         0.265     3.456    product_OBUF[27]_inst_i_27_n_0
+                         CARRY8 (Prop_CARRY8_DI[1]_CO[7])
+                                                      0.300     3.756 r  product_OBUF[27]_inst_i_18/CO[7]
+                         net (fo=1, unplaced)         0.000     3.756    product_OBUF[27]_inst_i_18_n_0
+                         CARRY8 (Prop_CARRY8_CI_O[1])
+                                                      0.120     3.876 r  product_OBUF[31]_inst_i_11/O[1]
+                         net (fo=2, unplaced)         0.248     4.124    product_OBUF[31]_inst_i_11_n_14
+                         LUT3 (Prop_LUT3_I0_O)        0.084     4.208 r  product_OBUF[27]_inst_i_4/O
+                         net (fo=2, unplaced)         0.203     4.411    product_OBUF[27]_inst_i_4_n_0
+                         LUT4 (Prop_LUT4_I3_O)        0.037     4.448 r  product_OBUF[27]_inst_i_12/O
+                         net (fo=1, unplaced)         0.009     4.457    product_OBUF[27]_inst_i_12_n_0
+                         CARRY8 (Prop_CARRY8_S[5]_CO[7])
+                                                      0.229     4.686 r  product_OBUF[27]_inst_i_1/CO[7]
+                         net (fo=1, unplaced)         0.000     4.686    product_OBUF[27]_inst_i_1_n_0
+                         CARRY8 (Prop_CARRY8_CI_O[3])
+                                                      0.124     4.810 r  product_OBUF[31]_inst_i_1/O[3]
+                         net (fo=1, unplaced)         1.277     6.087    product_OBUF[31]
+                         OBUF (Prop_OBUF_I_O)         0.924     7.010 r  product_OBUF[31]_inst/O
+                         net (fo=0)                   0.000     7.010    product[31]
+                                                                      r  product[31]
+  -------------------------------------------------------------------    -------------------
+
+Slack:                    inf
+  Source:                 a[3]
+                            (input port)
+  Destination:            product[29]
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Max at Slow Process Corner
+  Data Path Delay:        6.978ns  (logic 3.084ns (44.198%)  route 3.894ns (55.802%))
+  Logic Levels:           14  (CARRY8=6 IBUFCTRL=1 INBUF=1 LUT2=1 LUT3=2 LUT4=1 LUT6=1 OBUF=1)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                                                      0.000     0.000 f  a[3]
+                         net (fo=0)                   0.000     0.000    a_IBUF[3]_inst/I
+                         INBUF (Prop_INBUF_PAD_O)     0.608     0.608 f  a_IBUF[3]_inst/INBUF_INST/O
+                         net (fo=1, unplaced)         0.079     0.687    a_IBUF[3]_inst/OUT
+                         IBUFCTRL (Prop_IBUFCTRL_I_O)
+                                                      0.000     0.687 f  a_IBUF[3]_inst/IBUFCTRL_INST/O
+                         net (fo=38, unplaced)        1.363     2.050    a_IBUF[3]
+                         LUT2 (Prop_LUT2_I0_O)        0.123     2.173 r  product_OBUF[3]_inst_i_22/O
+                         net (fo=1, unplaced)         0.202     2.375    product_OBUF[3]_inst_i_22_n_0
+                         LUT6 (Prop_LUT6_I1_O)        0.037     2.412 r  product_OBUF[3]_inst_i_14/O
+                         net (fo=1, unplaced)         0.008     2.420    product_OBUF[3]_inst_i_14_n_0
+                         CARRY8 (Prop_CARRY8_S[3]_CO[7])
+                                                      0.290     2.710 r  product_OBUF[3]_inst_i_2/CO[7]
+                         net (fo=1, unplaced)         0.000     2.710    product_OBUF[3]_inst_i_2_n_0
+                         CARRY8 (Prop_CARRY8_CI_O[4])
+                                                      0.128     2.838 r  product_OBUF[27]_inst_i_65/O[4]
+                         net (fo=2, unplaced)         0.268     3.106    product_OBUF[27]_inst_i_65_n_11
+                         LUT3 (Prop_LUT3_I2_O)        0.085     3.191 r  product_OBUF[27]_inst_i_27/O
+                         net (fo=2, unplaced)         0.265     3.456    product_OBUF[27]_inst_i_27_n_0
+                         CARRY8 (Prop_CARRY8_DI[1]_CO[7])
+                                                      0.300     3.756 r  product_OBUF[27]_inst_i_18/CO[7]
+                         net (fo=1, unplaced)         0.000     3.756    product_OBUF[27]_inst_i_18_n_0
+                         CARRY8 (Prop_CARRY8_CI_O[1])
+                                                      0.120     3.876 r  product_OBUF[31]_inst_i_11/O[1]
+                         net (fo=2, unplaced)         0.248     4.124    product_OBUF[31]_inst_i_11_n_14
+                         LUT3 (Prop_LUT3_I0_O)        0.084     4.208 r  product_OBUF[27]_inst_i_4/O
+                         net (fo=2, unplaced)         0.203     4.411    product_OBUF[27]_inst_i_4_n_0
+                         LUT4 (Prop_LUT4_I3_O)        0.037     4.448 r  product_OBUF[27]_inst_i_12/O
+                         net (fo=1, unplaced)         0.009     4.457    product_OBUF[27]_inst_i_12_n_0
+                         CARRY8 (Prop_CARRY8_S[5]_CO[7])
+                                                      0.229     4.686 r  product_OBUF[27]_inst_i_1/CO[7]
+                         net (fo=1, unplaced)         0.000     4.686    product_OBUF[27]_inst_i_1_n_0
+                         CARRY8 (Prop_CARRY8_CI_O[1])
+                                                      0.120     4.806 r  product_OBUF[31]_inst_i_1/O[1]
+                         net (fo=1, unplaced)         1.249     6.055    product_OBUF[29]
+                         OBUF (Prop_OBUF_I_O)         0.924     6.978 r  product_OBUF[29]_inst/O
+                         net (fo=0)                   0.000     6.978    product[29]
+                                                                      r  product[29]
+  -------------------------------------------------------------------    -------------------
+
+Slack:                    inf
+  Source:                 a[3]
+                            (input port)
+  Destination:            product[30]
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Max at Slow Process Corner
+  Data Path Delay:        6.965ns  (logic 3.046ns (43.735%)  route 3.919ns (56.265%))
+  Logic Levels:           14  (CARRY8=6 IBUFCTRL=1 INBUF=1 LUT2=1 LUT3=2 LUT4=1 LUT6=1 OBUF=1)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                                                      0.000     0.000 f  a[3]
+                         net (fo=0)                   0.000     0.000    a_IBUF[3]_inst/I
+                         INBUF (Prop_INBUF_PAD_O)     0.608     0.608 f  a_IBUF[3]_inst/INBUF_INST/O
+                         net (fo=1, unplaced)         0.079     0.687    a_IBUF[3]_inst/OUT
+                         IBUFCTRL (Prop_IBUFCTRL_I_O)
+                                                      0.000     0.687 f  a_IBUF[3]_inst/IBUFCTRL_INST/O
+                         net (fo=38, unplaced)        1.363     2.050    a_IBUF[3]
+                         LUT2 (Prop_LUT2_I0_O)        0.123     2.173 r  product_OBUF[3]_inst_i_22/O
+                         net (fo=1, unplaced)         0.202     2.375    product_OBUF[3]_inst_i_22_n_0
+                         LUT6 (Prop_LUT6_I1_O)        0.037     2.412 r  product_OBUF[3]_inst_i_14/O
+                         net (fo=1, unplaced)         0.008     2.420    product_OBUF[3]_inst_i_14_n_0
+                         CARRY8 (Prop_CARRY8_S[3]_CO[7])
+                                                      0.290     2.710 r  product_OBUF[3]_inst_i_2/CO[7]
+                         net (fo=1, unplaced)         0.000     2.710    product_OBUF[3]_inst_i_2_n_0
+                         CARRY8 (Prop_CARRY8_CI_O[4])
+                                                      0.128     2.838 r  product_OBUF[27]_inst_i_65/O[4]
+                         net (fo=2, unplaced)         0.268     3.106    product_OBUF[27]_inst_i_65_n_11
+                         LUT3 (Prop_LUT3_I2_O)        0.085     3.191 r  product_OBUF[27]_inst_i_27/O
+                         net (fo=2, unplaced)         0.265     3.456    product_OBUF[27]_inst_i_27_n_0
+                         CARRY8 (Prop_CARRY8_DI[1]_CO[7])
+                                                      0.300     3.756 r  product_OBUF[27]_inst_i_18/CO[7]
+                         net (fo=1, unplaced)         0.000     3.756    product_OBUF[27]_inst_i_18_n_0
+                         CARRY8 (Prop_CARRY8_CI_O[1])
+                                                      0.120     3.876 r  product_OBUF[31]_inst_i_11/O[1]
+                         net (fo=2, unplaced)         0.248     4.124    product_OBUF[31]_inst_i_11_n_14
+                         LUT3 (Prop_LUT3_I0_O)        0.084     4.208 r  product_OBUF[27]_inst_i_4/O
+                         net (fo=2, unplaced)         0.203     4.411    product_OBUF[27]_inst_i_4_n_0
+                         LUT4 (Prop_LUT4_I3_O)        0.037     4.448 r  product_OBUF[27]_inst_i_12/O
+                         net (fo=1, unplaced)         0.009     4.457    product_OBUF[27]_inst_i_12_n_0
+                         CARRY8 (Prop_CARRY8_S[5]_CO[7])
+                                                      0.229     4.686 r  product_OBUF[27]_inst_i_1/CO[7]
+                         net (fo=1, unplaced)         0.000     4.686    product_OBUF[27]_inst_i_1_n_0
+                         CARRY8 (Prop_CARRY8_CI_O[2])
+                                                      0.082     4.768 r  product_OBUF[31]_inst_i_1/O[2]
+                         net (fo=1, unplaced)         1.274     6.042    product_OBUF[30]
+                         OBUF (Prop_OBUF_I_O)         0.924     6.965 r  product_OBUF[30]_inst/O
+                         net (fo=0)                   0.000     6.965    product[30]
+                                                                      r  product[30]
+  -------------------------------------------------------------------    -------------------
+
+Slack:                    inf
+  Source:                 a[3]
+                            (input port)
+  Destination:            product[28]
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Max at Slow Process Corner
+  Data Path Delay:        6.958ns  (logic 3.055ns (43.908%)  route 3.903ns (56.092%))
+  Logic Levels:           14  (CARRY8=6 IBUFCTRL=1 INBUF=1 LUT2=1 LUT3=2 LUT4=1 LUT6=1 OBUF=1)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                                                      0.000     0.000 f  a[3]
+                         net (fo=0)                   0.000     0.000    a_IBUF[3]_inst/I
+                         INBUF (Prop_INBUF_PAD_O)     0.608     0.608 f  a_IBUF[3]_inst/INBUF_INST/O
+                         net (fo=1, unplaced)         0.079     0.687    a_IBUF[3]_inst/OUT
+                         IBUFCTRL (Prop_IBUFCTRL_I_O)
+                                                      0.000     0.687 f  a_IBUF[3]_inst/IBUFCTRL_INST/O
+                         net (fo=38, unplaced)        1.363     2.050    a_IBUF[3]
+                         LUT2 (Prop_LUT2_I0_O)        0.123     2.173 r  product_OBUF[3]_inst_i_22/O
+                         net (fo=1, unplaced)         0.202     2.375    product_OBUF[3]_inst_i_22_n_0
+                         LUT6 (Prop_LUT6_I1_O)        0.037     2.412 r  product_OBUF[3]_inst_i_14/O
+                         net (fo=1, unplaced)         0.008     2.420    product_OBUF[3]_inst_i_14_n_0
+                         CARRY8 (Prop_CARRY8_S[3]_CO[7])
+                                                      0.290     2.710 r  product_OBUF[3]_inst_i_2/CO[7]
+                         net (fo=1, unplaced)         0.000     2.710    product_OBUF[3]_inst_i_2_n_0
+                         CARRY8 (Prop_CARRY8_CI_O[4])
+                                                      0.128     2.838 r  product_OBUF[27]_inst_i_65/O[4]
+                         net (fo=2, unplaced)         0.268     3.106    product_OBUF[27]_inst_i_65_n_11
+                         LUT3 (Prop_LUT3_I2_O)        0.085     3.191 r  product_OBUF[27]_inst_i_27/O
+                         net (fo=2, unplaced)         0.265     3.456    product_OBUF[27]_inst_i_27_n_0
+                         CARRY8 (Prop_CARRY8_DI[1]_CO[7])
+                                                      0.300     3.756 r  product_OBUF[27]_inst_i_18/CO[7]
+                         net (fo=1, unplaced)         0.000     3.756    product_OBUF[27]_inst_i_18_n_0
+                         CARRY8 (Prop_CARRY8_CI_O[1])
+                                                      0.120     3.876 r  product_OBUF[31]_inst_i_11/O[1]
+                         net (fo=2, unplaced)         0.248     4.124    product_OBUF[31]_inst_i_11_n_14
+                         LUT3 (Prop_LUT3_I0_O)        0.084     4.208 r  product_OBUF[27]_inst_i_4/O
+                         net (fo=2, unplaced)         0.203     4.411    product_OBUF[27]_inst_i_4_n_0
+                         LUT4 (Prop_LUT4_I3_O)        0.037     4.448 r  product_OBUF[27]_inst_i_12/O
+                         net (fo=1, unplaced)         0.009     4.457    product_OBUF[27]_inst_i_12_n_0
+                         CARRY8 (Prop_CARRY8_S[5]_CO[7])
+                                                      0.229     4.686 r  product_OBUF[27]_inst_i_1/CO[7]
+                         net (fo=1, unplaced)         0.000     4.686    product_OBUF[27]_inst_i_1_n_0
+                         CARRY8 (Prop_CARRY8_CI_O[0])
+                                                      0.091     4.777 r  product_OBUF[31]_inst_i_1/O[0]
+                         net (fo=1, unplaced)         1.258     6.035    product_OBUF[28]
+                         OBUF (Prop_OBUF_I_O)         0.924     6.958 r  product_OBUF[28]_inst/O
+                         net (fo=0)                   0.000     6.958    product[28]
+                                                                      r  product[28]
+  -------------------------------------------------------------------    -------------------
+
+Slack:                    inf
+  Source:                 a[3]
+                            (input port)
+  Destination:            product[25]
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Max at Slow Process Corner
+  Data Path Delay:        6.830ns  (logic 3.051ns (44.673%)  route 3.779ns (55.327%))
+  Logic Levels:           15  (CARRY8=6 IBUFCTRL=1 INBUF=1 LUT2=1 LUT3=2 LUT4=2 LUT6=1 OBUF=1)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                                                      0.000     0.000 f  a[3]
+                         net (fo=0)                   0.000     0.000    a_IBUF[3]_inst/I
+                         INBUF (Prop_INBUF_PAD_O)     0.608     0.608 f  a_IBUF[3]_inst/INBUF_INST/O
+                         net (fo=1, unplaced)         0.079     0.687    a_IBUF[3]_inst/OUT
+                         IBUFCTRL (Prop_IBUFCTRL_I_O)
+                                                      0.000     0.687 f  a_IBUF[3]_inst/IBUFCTRL_INST/O
+                         net (fo=38, unplaced)        1.363     2.050    a_IBUF[3]
+                         LUT2 (Prop_LUT2_I0_O)        0.123     2.173 r  product_OBUF[3]_inst_i_22/O
+                         net (fo=1, unplaced)         0.202     2.375    product_OBUF[3]_inst_i_22_n_0
+                         LUT6 (Prop_LUT6_I1_O)        0.037     2.412 r  product_OBUF[3]_inst_i_14/O
+                         net (fo=1, unplaced)         0.008     2.420    product_OBUF[3]_inst_i_14_n_0
+                         CARRY8 (Prop_CARRY8_S[3]_CO[7])
+                                                      0.290     2.710 r  product_OBUF[3]_inst_i_2/CO[7]
+                         net (fo=1, unplaced)         0.000     2.710    product_OBUF[3]_inst_i_2_n_0
+                         CARRY8 (Prop_CARRY8_CI_O[0])
+                                                      0.091     2.801 r  product_OBUF[27]_inst_i_65/O[0]
+                         net (fo=2, unplaced)         0.202     3.003    product_OBUF[27]_inst_i_65_n_15
+                         LUT3 (Prop_LUT3_I2_O)        0.084     3.087 r  product_OBUF[19]_inst_i_22/O
+                         net (fo=2, unplaced)         0.203     3.290    product_OBUF[19]_inst_i_22_n_0
+                         LUT4 (Prop_LUT4_I3_O)        0.037     3.327 r  product_OBUF[19]_inst_i_30/O
+                         net (fo=1, unplaced)         0.009     3.336    product_OBUF[19]_inst_i_30_n_0
+                         CARRY8 (Prop_CARRY8_S[5]_CO[7])
+                                                      0.229     3.565 r  product_OBUF[19]_inst_i_18/CO[7]
+                         net (fo=1, unplaced)         0.000     3.565    product_OBUF[19]_inst_i_18_n_0
+                         CARRY8 (Prop_CARRY8_CI_O[1])
+                                                      0.120     3.685 r  product_OBUF[27]_inst_i_18/O[1]
+                         net (fo=2, unplaced)         0.248     3.933    product_OBUF[27]_inst_i_18_n_14
+                         LUT3 (Prop_LUT3_I0_O)        0.084     4.017 r  product_OBUF[19]_inst_i_4/O
+                         net (fo=2, unplaced)         0.203     4.220    product_OBUF[19]_inst_i_4_n_0
+                         LUT4 (Prop_LUT4_I3_O)        0.037     4.257 r  product_OBUF[19]_inst_i_12/O
+                         net (fo=1, unplaced)         0.009     4.266    product_OBUF[19]_inst_i_12_n_0
+                         CARRY8 (Prop_CARRY8_S[5]_CO[7])
+                                                      0.229     4.495 r  product_OBUF[19]_inst_i_1/CO[7]
+                         net (fo=1, unplaced)         0.000     4.495    product_OBUF[19]_inst_i_1_n_0
+                         CARRY8 (Prop_CARRY8_CI_O[5])
+                                                      0.159     4.654 r  product_OBUF[27]_inst_i_1/O[5]
+                         net (fo=1, unplaced)         1.253     5.907    product_OBUF[25]
+                         OBUF (Prop_OBUF_I_O)         0.924     6.830 r  product_OBUF[25]_inst/O
+                         net (fo=0)                   0.000     6.830    product[25]
+                                                                      r  product[25]
+  -------------------------------------------------------------------    -------------------
+
+Slack:                    inf
+  Source:                 a[3]
+                            (input port)
+  Destination:            product[27]
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Max at Slow Process Corner
+  Data Path Delay:        6.825ns  (logic 3.060ns (44.837%)  route 3.765ns (55.163%))
+  Logic Levels:           15  (CARRY8=6 IBUFCTRL=1 INBUF=1 LUT2=1 LUT3=2 LUT4=2 LUT6=1 OBUF=1)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                                                      0.000     0.000 f  a[3]
+                         net (fo=0)                   0.000     0.000    a_IBUF[3]_inst/I
+                         INBUF (Prop_INBUF_PAD_O)     0.608     0.608 f  a_IBUF[3]_inst/INBUF_INST/O
+                         net (fo=1, unplaced)         0.079     0.687    a_IBUF[3]_inst/OUT
+                         IBUFCTRL (Prop_IBUFCTRL_I_O)
+                                                      0.000     0.687 f  a_IBUF[3]_inst/IBUFCTRL_INST/O
+                         net (fo=38, unplaced)        1.363     2.050    a_IBUF[3]
+                         LUT2 (Prop_LUT2_I0_O)        0.123     2.173 r  product_OBUF[3]_inst_i_22/O
+                         net (fo=1, unplaced)         0.202     2.375    product_OBUF[3]_inst_i_22_n_0
+                         LUT6 (Prop_LUT6_I1_O)        0.037     2.412 r  product_OBUF[3]_inst_i_14/O
+                         net (fo=1, unplaced)         0.008     2.420    product_OBUF[3]_inst_i_14_n_0
+                         CARRY8 (Prop_CARRY8_S[3]_CO[7])
+                                                      0.290     2.710 r  product_OBUF[3]_inst_i_2/CO[7]
+                         net (fo=1, unplaced)         0.000     2.710    product_OBUF[3]_inst_i_2_n_0
+                         CARRY8 (Prop_CARRY8_CI_O[0])
+                                                      0.091     2.801 r  product_OBUF[27]_inst_i_65/O[0]
+                         net (fo=2, unplaced)         0.202     3.003    product_OBUF[27]_inst_i_65_n_15
+                         LUT3 (Prop_LUT3_I2_O)        0.084     3.087 r  product_OBUF[19]_inst_i_22/O
+                         net (fo=2, unplaced)         0.203     3.290    product_OBUF[19]_inst_i_22_n_0
+                         LUT4 (Prop_LUT4_I3_O)        0.037     3.327 r  product_OBUF[19]_inst_i_30/O
+                         net (fo=1, unplaced)         0.009     3.336    product_OBUF[19]_inst_i_30_n_0
+                         CARRY8 (Prop_CARRY8_S[5]_CO[7])
+                                                      0.229     3.565 r  product_OBUF[19]_inst_i_18/CO[7]
+                         net (fo=1, unplaced)         0.000     3.565    product_OBUF[19]_inst_i_18_n_0
+                         CARRY8 (Prop_CARRY8_CI_O[1])
+                                                      0.120     3.685 r  product_OBUF[27]_inst_i_18/O[1]
+                         net (fo=2, unplaced)         0.248     3.933    product_OBUF[27]_inst_i_18_n_14
+                         LUT3 (Prop_LUT3_I0_O)        0.084     4.017 r  product_OBUF[19]_inst_i_4/O
+                         net (fo=2, unplaced)         0.203     4.220    product_OBUF[19]_inst_i_4_n_0
+                         LUT4 (Prop_LUT4_I3_O)        0.037     4.257 r  product_OBUF[19]_inst_i_12/O
+                         net (fo=1, unplaced)         0.009     4.266    product_OBUF[19]_inst_i_12_n_0
+                         CARRY8 (Prop_CARRY8_S[5]_CO[7])
+                                                      0.229     4.495 r  product_OBUF[19]_inst_i_1/CO[7]
+                         net (fo=1, unplaced)         0.000     4.495    product_OBUF[19]_inst_i_1_n_0
+                         CARRY8 (Prop_CARRY8_CI_O[7])
+                                                      0.168     4.663 r  product_OBUF[27]_inst_i_1/O[7]
+                         net (fo=1, unplaced)         1.239     5.902    product_OBUF[27]
+                         OBUF (Prop_OBUF_I_O)         0.924     6.825 r  product_OBUF[27]_inst/O
+                         net (fo=0)                   0.000     6.825    product[27]
+                                                                      r  product[27]
+  -------------------------------------------------------------------    -------------------
+
+Slack:                    inf
+  Source:                 a[3]
+                            (input port)
+  Destination:            product[23]
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Max at Slow Process Corner
+  Data Path Delay:        6.819ns  (logic 3.016ns (44.231%)  route 3.803ns (55.769%))
+  Logic Levels:           15  (CARRY8=6 IBUFCTRL=1 INBUF=1 LUT2=1 LUT3=2 LUT4=2 LUT6=1 OBUF=1)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                                                      0.000     0.000 f  a[3]
+                         net (fo=0)                   0.000     0.000    a_IBUF[3]_inst/I
+                         INBUF (Prop_INBUF_PAD_O)     0.608     0.608 f  a_IBUF[3]_inst/INBUF_INST/O
+                         net (fo=1, unplaced)         0.079     0.687    a_IBUF[3]_inst/OUT
+                         IBUFCTRL (Prop_IBUFCTRL_I_O)
+                                                      0.000     0.687 f  a_IBUF[3]_inst/IBUFCTRL_INST/O
+                         net (fo=38, unplaced)        1.363     2.050    a_IBUF[3]
+                         LUT2 (Prop_LUT2_I0_O)        0.123     2.173 r  product_OBUF[3]_inst_i_22/O
+                         net (fo=1, unplaced)         0.202     2.375    product_OBUF[3]_inst_i_22_n_0
+                         LUT6 (Prop_LUT6_I1_O)        0.037     2.412 r  product_OBUF[3]_inst_i_14/O
+                         net (fo=1, unplaced)         0.008     2.420    product_OBUF[3]_inst_i_14_n_0
+                         CARRY8 (Prop_CARRY8_S[3]_CO[7])
+                                                      0.290     2.710 r  product_OBUF[3]_inst_i_2/CO[7]
+                         net (fo=1, unplaced)         0.000     2.710    product_OBUF[3]_inst_i_2_n_0
+                         CARRY8 (Prop_CARRY8_CI_O[0])
+                                                      0.091     2.801 r  product_OBUF[27]_inst_i_65/O[0]
+                         net (fo=2, unplaced)         0.202     3.003    product_OBUF[27]_inst_i_65_n_15
+                         LUT3 (Prop_LUT3_I2_O)        0.084     3.087 r  product_OBUF[19]_inst_i_22/O
+                         net (fo=2, unplaced)         0.203     3.290    product_OBUF[19]_inst_i_22_n_0
+                         LUT4 (Prop_LUT4_I3_O)        0.037     3.327 r  product_OBUF[19]_inst_i_30/O
+                         net (fo=1, unplaced)         0.009     3.336    product_OBUF[19]_inst_i_30_n_0
+                         CARRY8 (Prop_CARRY8_S[5]_CO[7])
+                                                      0.229     3.565 r  product_OBUF[19]_inst_i_18/CO[7]
+                         net (fo=1, unplaced)         0.000     3.565    product_OBUF[19]_inst_i_18_n_0
+                         CARRY8 (Prop_CARRY8_CI_O[1])
+                                                      0.120     3.685 r  product_OBUF[27]_inst_i_18/O[1]
+                         net (fo=2, unplaced)         0.248     3.933    product_OBUF[27]_inst_i_18_n_14
+                         LUT3 (Prop_LUT3_I0_O)        0.084     4.017 r  product_OBUF[19]_inst_i_4/O
+                         net (fo=2, unplaced)         0.203     4.220    product_OBUF[19]_inst_i_4_n_0
+                         LUT4 (Prop_LUT4_I3_O)        0.037     4.257 r  product_OBUF[19]_inst_i_12/O
+                         net (fo=1, unplaced)         0.009     4.266    product_OBUF[19]_inst_i_12_n_0
+                         CARRY8 (Prop_CARRY8_S[5]_CO[7])
+                                                      0.229     4.495 r  product_OBUF[19]_inst_i_1/CO[7]
+                         net (fo=1, unplaced)         0.000     4.495    product_OBUF[19]_inst_i_1_n_0
+                         CARRY8 (Prop_CARRY8_CI_O[3])
+                                                      0.124     4.619 r  product_OBUF[27]_inst_i_1/O[3]
+                         net (fo=1, unplaced)         1.277     5.896    product_OBUF[23]
+                         OBUF (Prop_OBUF_I_O)         0.924     6.819 r  product_OBUF[23]_inst/O
+                         net (fo=0)                   0.000     6.819    product[23]
+                                                                      r  product[23]
+  -------------------------------------------------------------------    -------------------
+
+Slack:                    inf
+  Source:                 a[3]
+                            (input port)
+  Destination:            product[24]
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Max at Slow Process Corner
+  Data Path Delay:        6.801ns  (logic 3.020ns (44.407%)  route 3.781ns (55.593%))
+  Logic Levels:           15  (CARRY8=6 IBUFCTRL=1 INBUF=1 LUT2=1 LUT3=2 LUT4=2 LUT6=1 OBUF=1)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                                                      0.000     0.000 f  a[3]
+                         net (fo=0)                   0.000     0.000    a_IBUF[3]_inst/I
+                         INBUF (Prop_INBUF_PAD_O)     0.608     0.608 f  a_IBUF[3]_inst/INBUF_INST/O
+                         net (fo=1, unplaced)         0.079     0.687    a_IBUF[3]_inst/OUT
+                         IBUFCTRL (Prop_IBUFCTRL_I_O)
+                                                      0.000     0.687 f  a_IBUF[3]_inst/IBUFCTRL_INST/O
+                         net (fo=38, unplaced)        1.363     2.050    a_IBUF[3]
+                         LUT2 (Prop_LUT2_I0_O)        0.123     2.173 r  product_OBUF[3]_inst_i_22/O
+                         net (fo=1, unplaced)         0.202     2.375    product_OBUF[3]_inst_i_22_n_0
+                         LUT6 (Prop_LUT6_I1_O)        0.037     2.412 r  product_OBUF[3]_inst_i_14/O
+                         net (fo=1, unplaced)         0.008     2.420    product_OBUF[3]_inst_i_14_n_0
+                         CARRY8 (Prop_CARRY8_S[3]_CO[7])
+                                                      0.290     2.710 r  product_OBUF[3]_inst_i_2/CO[7]
+                         net (fo=1, unplaced)         0.000     2.710    product_OBUF[3]_inst_i_2_n_0
+                         CARRY8 (Prop_CARRY8_CI_O[0])
+                                                      0.091     2.801 r  product_OBUF[27]_inst_i_65/O[0]
+                         net (fo=2, unplaced)         0.202     3.003    product_OBUF[27]_inst_i_65_n_15
+                         LUT3 (Prop_LUT3_I2_O)        0.084     3.087 r  product_OBUF[19]_inst_i_22/O
+                         net (fo=2, unplaced)         0.203     3.290    product_OBUF[19]_inst_i_22_n_0
+                         LUT4 (Prop_LUT4_I3_O)        0.037     3.327 r  product_OBUF[19]_inst_i_30/O
+                         net (fo=1, unplaced)         0.009     3.336    product_OBUF[19]_inst_i_30_n_0
+                         CARRY8 (Prop_CARRY8_S[5]_CO[7])
+                                                      0.229     3.565 r  product_OBUF[19]_inst_i_18/CO[7]
+                         net (fo=1, unplaced)         0.000     3.565    product_OBUF[19]_inst_i_18_n_0
+                         CARRY8 (Prop_CARRY8_CI_O[1])
+                                                      0.120     3.685 r  product_OBUF[27]_inst_i_18/O[1]
+                         net (fo=2, unplaced)         0.248     3.933    product_OBUF[27]_inst_i_18_n_14
+                         LUT3 (Prop_LUT3_I0_O)        0.084     4.017 r  product_OBUF[19]_inst_i_4/O
+                         net (fo=2, unplaced)         0.203     4.220    product_OBUF[19]_inst_i_4_n_0
+                         LUT4 (Prop_LUT4_I3_O)        0.037     4.257 r  product_OBUF[19]_inst_i_12/O
+                         net (fo=1, unplaced)         0.009     4.266    product_OBUF[19]_inst_i_12_n_0
+                         CARRY8 (Prop_CARRY8_S[5]_CO[7])
+                                                      0.229     4.495 r  product_OBUF[19]_inst_i_1/CO[7]
+                         net (fo=1, unplaced)         0.000     4.495    product_OBUF[19]_inst_i_1_n_0
+                         CARRY8 (Prop_CARRY8_CI_O[4])
+                                                      0.128     4.623 r  product_OBUF[27]_inst_i_1/O[4]
+                         net (fo=1, unplaced)         1.255     5.878    product_OBUF[24]
+                         OBUF (Prop_OBUF_I_O)         0.924     6.801 r  product_OBUF[24]_inst/O
+                         net (fo=0)                   0.000     6.801    product[24]
+                                                                      r  product[24]
+  -------------------------------------------------------------------    -------------------
+
+Slack:                    inf
+  Source:                 a[3]
+                            (input port)
+  Destination:            product[26]
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Max at Slow Process Corner
+  Data Path Delay:        6.796ns  (logic 2.936ns (43.204%)  route 3.860ns (56.796%))
+  Logic Levels:           13  (CARRY8=5 IBUFCTRL=1 INBUF=1 LUT2=1 LUT3=2 LUT4=1 LUT6=1 OBUF=1)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                                                      0.000     0.000 f  a[3]
+                         net (fo=0)                   0.000     0.000    a_IBUF[3]_inst/I
+                         INBUF (Prop_INBUF_PAD_O)     0.608     0.608 f  a_IBUF[3]_inst/INBUF_INST/O
+                         net (fo=1, unplaced)         0.079     0.687    a_IBUF[3]_inst/OUT
+                         IBUFCTRL (Prop_IBUFCTRL_I_O)
+                                                      0.000     0.687 f  a_IBUF[3]_inst/IBUFCTRL_INST/O
+                         net (fo=38, unplaced)        1.363     2.050    a_IBUF[3]
+                         LUT2 (Prop_LUT2_I0_O)        0.123     2.173 r  product_OBUF[3]_inst_i_22/O
+                         net (fo=1, unplaced)         0.202     2.375    product_OBUF[3]_inst_i_22_n_0
+                         LUT6 (Prop_LUT6_I1_O)        0.037     2.412 r  product_OBUF[3]_inst_i_14/O
+                         net (fo=1, unplaced)         0.008     2.420    product_OBUF[3]_inst_i_14_n_0
+                         CARRY8 (Prop_CARRY8_S[3]_CO[7])
+                                                      0.290     2.710 r  product_OBUF[3]_inst_i_2/CO[7]
+                         net (fo=1, unplaced)         0.000     2.710    product_OBUF[3]_inst_i_2_n_0
+                         CARRY8 (Prop_CARRY8_CI_O[4])
+                                                      0.128     2.838 r  product_OBUF[27]_inst_i_65/O[4]
+                         net (fo=2, unplaced)         0.268     3.106    product_OBUF[27]_inst_i_65_n_11
+                         LUT3 (Prop_LUT3_I2_O)        0.085     3.191 r  product_OBUF[27]_inst_i_27/O
+                         net (fo=2, unplaced)         0.265     3.456    product_OBUF[27]_inst_i_27_n_0
+                         CARRY8 (Prop_CARRY8_DI[1]_CO[7])
+                                                      0.300     3.756 r  product_OBUF[27]_inst_i_18/CO[7]
+                         net (fo=1, unplaced)         0.000     3.756    product_OBUF[27]_inst_i_18_n_0
+                         CARRY8 (Prop_CARRY8_CI_O[0])
+                                                      0.091     3.847 r  product_OBUF[31]_inst_i_11/O[0]
+                         net (fo=2, unplaced)         0.202     4.049    product_OBUF[31]_inst_i_11_n_15
+                         LUT3 (Prop_LUT3_I0_O)        0.085     4.134 r  product_OBUF[27]_inst_i_5/O
+                         net (fo=2, unplaced)         0.225     4.359    product_OBUF[27]_inst_i_5_n_0
+                         LUT4 (Prop_LUT4_I3_O)        0.035     4.394 r  product_OBUF[27]_inst_i_13/O
+                         net (fo=1, unplaced)         0.010     4.404    product_OBUF[27]_inst_i_13_n_0
+                         CARRY8 (Prop_CARRY8_S[4]_O[6])
+                                                      0.231     4.635 r  product_OBUF[27]_inst_i_1/O[6]
+                         net (fo=1, unplaced)         1.238     5.873    product_OBUF[26]
+                         OBUF (Prop_OBUF_I_O)         0.924     6.796 r  product_OBUF[26]_inst/O
+                         net (fo=0)                   0.000     6.796    product[26]
+                                                                      r  product[26]
+  -------------------------------------------------------------------    -------------------
+
+Slack:                    inf
+  Source:                 a[3]
+                            (input port)
+  Destination:            product[21]
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Max at Slow Process Corner
+  Data Path Delay:        6.787ns  (logic 3.012ns (44.381%)  route 3.775ns (55.619%))
+  Logic Levels:           15  (CARRY8=6 IBUFCTRL=1 INBUF=1 LUT2=1 LUT3=2 LUT4=2 LUT6=1 OBUF=1)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                                                      0.000     0.000 f  a[3]
+                         net (fo=0)                   0.000     0.000    a_IBUF[3]_inst/I
+                         INBUF (Prop_INBUF_PAD_O)     0.608     0.608 f  a_IBUF[3]_inst/INBUF_INST/O
+                         net (fo=1, unplaced)         0.079     0.687    a_IBUF[3]_inst/OUT
+                         IBUFCTRL (Prop_IBUFCTRL_I_O)
+                                                      0.000     0.687 f  a_IBUF[3]_inst/IBUFCTRL_INST/O
+                         net (fo=38, unplaced)        1.363     2.050    a_IBUF[3]
+                         LUT2 (Prop_LUT2_I0_O)        0.123     2.173 r  product_OBUF[3]_inst_i_22/O
+                         net (fo=1, unplaced)         0.202     2.375    product_OBUF[3]_inst_i_22_n_0
+                         LUT6 (Prop_LUT6_I1_O)        0.037     2.412 r  product_OBUF[3]_inst_i_14/O
+                         net (fo=1, unplaced)         0.008     2.420    product_OBUF[3]_inst_i_14_n_0
+                         CARRY8 (Prop_CARRY8_S[3]_CO[7])
+                                                      0.290     2.710 r  product_OBUF[3]_inst_i_2/CO[7]
+                         net (fo=1, unplaced)         0.000     2.710    product_OBUF[3]_inst_i_2_n_0
+                         CARRY8 (Prop_CARRY8_CI_O[0])
+                                                      0.091     2.801 r  product_OBUF[27]_inst_i_65/O[0]
+                         net (fo=2, unplaced)         0.202     3.003    product_OBUF[27]_inst_i_65_n_15
+                         LUT3 (Prop_LUT3_I2_O)        0.084     3.087 r  product_OBUF[19]_inst_i_22/O
+                         net (fo=2, unplaced)         0.203     3.290    product_OBUF[19]_inst_i_22_n_0
+                         LUT4 (Prop_LUT4_I3_O)        0.037     3.327 r  product_OBUF[19]_inst_i_30/O
+                         net (fo=1, unplaced)         0.009     3.336    product_OBUF[19]_inst_i_30_n_0
+                         CARRY8 (Prop_CARRY8_S[5]_CO[7])
+                                                      0.229     3.565 r  product_OBUF[19]_inst_i_18/CO[7]
+                         net (fo=1, unplaced)         0.000     3.565    product_OBUF[19]_inst_i_18_n_0
+                         CARRY8 (Prop_CARRY8_CI_O[1])
+                                                      0.120     3.685 r  product_OBUF[27]_inst_i_18/O[1]
+                         net (fo=2, unplaced)         0.248     3.933    product_OBUF[27]_inst_i_18_n_14
+                         LUT3 (Prop_LUT3_I0_O)        0.084     4.017 r  product_OBUF[19]_inst_i_4/O
+                         net (fo=2, unplaced)         0.203     4.220    product_OBUF[19]_inst_i_4_n_0
+                         LUT4 (Prop_LUT4_I3_O)        0.037     4.257 r  product_OBUF[19]_inst_i_12/O
+                         net (fo=1, unplaced)         0.009     4.266    product_OBUF[19]_inst_i_12_n_0
+                         CARRY8 (Prop_CARRY8_S[5]_CO[7])
+                                                      0.229     4.495 r  product_OBUF[19]_inst_i_1/CO[7]
+                         net (fo=1, unplaced)         0.000     4.495    product_OBUF[19]_inst_i_1_n_0
+                         CARRY8 (Prop_CARRY8_CI_O[1])
+                                                      0.120     4.615 r  product_OBUF[27]_inst_i_1/O[1]
+                         net (fo=1, unplaced)         1.249     5.864    product_OBUF[21]
+                         OBUF (Prop_OBUF_I_O)         0.924     6.787 r  product_OBUF[21]_inst/O
+                         net (fo=0)                   0.000     6.787    product[21]
+                                                                      r  product[21]
+  -------------------------------------------------------------------    -------------------
+
+Slack:                    inf
+  Source:                 a[3]
+                            (input port)
+  Destination:            product[22]
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Max at Slow Process Corner
+  Data Path Delay:        6.774ns  (logic 2.974ns (43.905%)  route 3.800ns (56.095%))
+  Logic Levels:           15  (CARRY8=6 IBUFCTRL=1 INBUF=1 LUT2=1 LUT3=2 LUT4=2 LUT6=1 OBUF=1)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                                                      0.000     0.000 f  a[3]
+                         net (fo=0)                   0.000     0.000    a_IBUF[3]_inst/I
+                         INBUF (Prop_INBUF_PAD_O)     0.608     0.608 f  a_IBUF[3]_inst/INBUF_INST/O
+                         net (fo=1, unplaced)         0.079     0.687    a_IBUF[3]_inst/OUT
+                         IBUFCTRL (Prop_IBUFCTRL_I_O)
+                                                      0.000     0.687 f  a_IBUF[3]_inst/IBUFCTRL_INST/O
+                         net (fo=38, unplaced)        1.363     2.050    a_IBUF[3]
+                         LUT2 (Prop_LUT2_I0_O)        0.123     2.173 r  product_OBUF[3]_inst_i_22/O
+                         net (fo=1, unplaced)         0.202     2.375    product_OBUF[3]_inst_i_22_n_0
+                         LUT6 (Prop_LUT6_I1_O)        0.037     2.412 r  product_OBUF[3]_inst_i_14/O
+                         net (fo=1, unplaced)         0.008     2.420    product_OBUF[3]_inst_i_14_n_0
+                         CARRY8 (Prop_CARRY8_S[3]_CO[7])
+                                                      0.290     2.710 r  product_OBUF[3]_inst_i_2/CO[7]
+                         net (fo=1, unplaced)         0.000     2.710    product_OBUF[3]_inst_i_2_n_0
+                         CARRY8 (Prop_CARRY8_CI_O[0])
+                                                      0.091     2.801 r  product_OBUF[27]_inst_i_65/O[0]
+                         net (fo=2, unplaced)         0.202     3.003    product_OBUF[27]_inst_i_65_n_15
+                         LUT3 (Prop_LUT3_I2_O)        0.084     3.087 r  product_OBUF[19]_inst_i_22/O
+                         net (fo=2, unplaced)         0.203     3.290    product_OBUF[19]_inst_i_22_n_0
+                         LUT4 (Prop_LUT4_I3_O)        0.037     3.327 r  product_OBUF[19]_inst_i_30/O
+                         net (fo=1, unplaced)         0.009     3.336    product_OBUF[19]_inst_i_30_n_0
+                         CARRY8 (Prop_CARRY8_S[5]_CO[7])
+                                                      0.229     3.565 r  product_OBUF[19]_inst_i_18/CO[7]
+                         net (fo=1, unplaced)         0.000     3.565    product_OBUF[19]_inst_i_18_n_0
+                         CARRY8 (Prop_CARRY8_CI_O[1])
+                                                      0.120     3.685 r  product_OBUF[27]_inst_i_18/O[1]
+                         net (fo=2, unplaced)         0.248     3.933    product_OBUF[27]_inst_i_18_n_14
+                         LUT3 (Prop_LUT3_I0_O)        0.084     4.017 r  product_OBUF[19]_inst_i_4/O
+                         net (fo=2, unplaced)         0.203     4.220    product_OBUF[19]_inst_i_4_n_0
+                         LUT4 (Prop_LUT4_I3_O)        0.037     4.257 r  product_OBUF[19]_inst_i_12/O
+                         net (fo=1, unplaced)         0.009     4.266    product_OBUF[19]_inst_i_12_n_0
+                         CARRY8 (Prop_CARRY8_S[5]_CO[7])
+                                                      0.229     4.495 r  product_OBUF[19]_inst_i_1/CO[7]
+                         net (fo=1, unplaced)         0.000     4.495    product_OBUF[19]_inst_i_1_n_0
+                         CARRY8 (Prop_CARRY8_CI_O[2])
+                                                      0.082     4.577 r  product_OBUF[27]_inst_i_1/O[2]
+                         net (fo=1, unplaced)         1.274     5.851    product_OBUF[22]
+                         OBUF (Prop_OBUF_I_O)         0.924     6.774 r  product_OBUF[22]_inst/O
+                         net (fo=0)                   0.000     6.774    product[22]
+                                                                      r  product[22]
+  -------------------------------------------------------------------    -------------------
+
+Slack:                    inf
+  Source:                 a[3]
+                            (input port)
+  Destination:            product[20]
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Max at Slow Process Corner
+  Data Path Delay:        6.767ns  (logic 2.983ns (44.084%)  route 3.784ns (55.916%))
+  Logic Levels:           15  (CARRY8=6 IBUFCTRL=1 INBUF=1 LUT2=1 LUT3=2 LUT4=2 LUT6=1 OBUF=1)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                                                      0.000     0.000 f  a[3]
+                         net (fo=0)                   0.000     0.000    a_IBUF[3]_inst/I
+                         INBUF (Prop_INBUF_PAD_O)     0.608     0.608 f  a_IBUF[3]_inst/INBUF_INST/O
+                         net (fo=1, unplaced)         0.079     0.687    a_IBUF[3]_inst/OUT
+                         IBUFCTRL (Prop_IBUFCTRL_I_O)
+                                                      0.000     0.687 f  a_IBUF[3]_inst/IBUFCTRL_INST/O
+                         net (fo=38, unplaced)        1.363     2.050    a_IBUF[3]
+                         LUT2 (Prop_LUT2_I0_O)        0.123     2.173 r  product_OBUF[3]_inst_i_22/O
+                         net (fo=1, unplaced)         0.202     2.375    product_OBUF[3]_inst_i_22_n_0
+                         LUT6 (Prop_LUT6_I1_O)        0.037     2.412 r  product_OBUF[3]_inst_i_14/O
+                         net (fo=1, unplaced)         0.008     2.420    product_OBUF[3]_inst_i_14_n_0
+                         CARRY8 (Prop_CARRY8_S[3]_CO[7])
+                                                      0.290     2.710 r  product_OBUF[3]_inst_i_2/CO[7]
+                         net (fo=1, unplaced)         0.000     2.710    product_OBUF[3]_inst_i_2_n_0
+                         CARRY8 (Prop_CARRY8_CI_O[0])
+                                                      0.091     2.801 r  product_OBUF[27]_inst_i_65/O[0]
+                         net (fo=2, unplaced)         0.202     3.003    product_OBUF[27]_inst_i_65_n_15
+                         LUT3 (Prop_LUT3_I2_O)        0.084     3.087 r  product_OBUF[19]_inst_i_22/O
+                         net (fo=2, unplaced)         0.203     3.290    product_OBUF[19]_inst_i_22_n_0
+                         LUT4 (Prop_LUT4_I3_O)        0.037     3.327 r  product_OBUF[19]_inst_i_30/O
+                         net (fo=1, unplaced)         0.009     3.336    product_OBUF[19]_inst_i_30_n_0
+                         CARRY8 (Prop_CARRY8_S[5]_CO[7])
+                                                      0.229     3.565 r  product_OBUF[19]_inst_i_18/CO[7]
+                         net (fo=1, unplaced)         0.000     3.565    product_OBUF[19]_inst_i_18_n_0
+                         CARRY8 (Prop_CARRY8_CI_O[1])
+                                                      0.120     3.685 r  product_OBUF[27]_inst_i_18/O[1]
+                         net (fo=2, unplaced)         0.248     3.933    product_OBUF[27]_inst_i_18_n_14
+                         LUT3 (Prop_LUT3_I0_O)        0.084     4.017 r  product_OBUF[19]_inst_i_4/O
+                         net (fo=2, unplaced)         0.203     4.220    product_OBUF[19]_inst_i_4_n_0
+                         LUT4 (Prop_LUT4_I3_O)        0.037     4.257 r  product_OBUF[19]_inst_i_12/O
+                         net (fo=1, unplaced)         0.009     4.266    product_OBUF[19]_inst_i_12_n_0
+                         CARRY8 (Prop_CARRY8_S[5]_CO[7])
+                                                      0.229     4.495 r  product_OBUF[19]_inst_i_1/CO[7]
+                         net (fo=1, unplaced)         0.000     4.495    product_OBUF[19]_inst_i_1_n_0
+                         CARRY8 (Prop_CARRY8_CI_O[0])
+                                                      0.091     4.586 r  product_OBUF[27]_inst_i_1/O[0]
+                         net (fo=1, unplaced)         1.258     5.844    product_OBUF[20]
+                         OBUF (Prop_OBUF_I_O)         0.924     6.767 r  product_OBUF[20]_inst/O
+                         net (fo=0)                   0.000     6.767    product[20]
+                                                                      r  product[20]
+  -------------------------------------------------------------------    -------------------
+
+Slack:                    inf
+  Source:                 a[3]
+                            (input port)
+  Destination:            product[19]
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Max at Slow Process Corner
+  Data Path Delay:        6.626ns  (logic 2.884ns (43.528%)  route 3.742ns (56.472%))
+  Logic Levels:           14  (CARRY8=5 IBUFCTRL=1 INBUF=1 LUT2=1 LUT3=2 LUT4=2 LUT6=1 OBUF=1)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                                                      0.000     0.000 f  a[3]
+                         net (fo=0)                   0.000     0.000    a_IBUF[3]_inst/I
+                         INBUF (Prop_INBUF_PAD_O)     0.608     0.608 f  a_IBUF[3]_inst/INBUF_INST/O
+                         net (fo=1, unplaced)         0.079     0.687    a_IBUF[3]_inst/OUT
+                         IBUFCTRL (Prop_IBUFCTRL_I_O)
+                                                      0.000     0.687 f  a_IBUF[3]_inst/IBUFCTRL_INST/O
+                         net (fo=38, unplaced)        1.363     2.050    a_IBUF[3]
+                         LUT2 (Prop_LUT2_I0_O)        0.123     2.173 r  product_OBUF[3]_inst_i_22/O
+                         net (fo=1, unplaced)         0.202     2.375    product_OBUF[3]_inst_i_22_n_0
+                         LUT6 (Prop_LUT6_I1_O)        0.037     2.412 r  product_OBUF[3]_inst_i_14/O
+                         net (fo=1, unplaced)         0.008     2.420    product_OBUF[3]_inst_i_14_n_0
+                         CARRY8 (Prop_CARRY8_S[3]_CO[7])
+                                                      0.290     2.710 r  product_OBUF[3]_inst_i_2/CO[7]
+                         net (fo=1, unplaced)         0.000     2.710    product_OBUF[3]_inst_i_2_n_0
+                         CARRY8 (Prop_CARRY8_CI_O[0])
+                                                      0.091     2.801 r  product_OBUF[27]_inst_i_65/O[0]
+                         net (fo=2, unplaced)         0.202     3.003    product_OBUF[27]_inst_i_65_n_15
+                         LUT3 (Prop_LUT3_I2_O)        0.084     3.087 r  product_OBUF[19]_inst_i_22/O
+                         net (fo=2, unplaced)         0.203     3.290    product_OBUF[19]_inst_i_22_n_0
+                         LUT4 (Prop_LUT4_I3_O)        0.037     3.327 r  product_OBUF[19]_inst_i_30/O
+                         net (fo=1, unplaced)         0.009     3.336    product_OBUF[19]_inst_i_30_n_0
+                         CARRY8 (Prop_CARRY8_S[5]_CO[7])
+                                                      0.229     3.565 r  product_OBUF[19]_inst_i_18/CO[7]
+                         net (fo=1, unplaced)         0.000     3.565    product_OBUF[19]_inst_i_18_n_0
+                         CARRY8 (Prop_CARRY8_CI_O[0])
+                                                      0.091     3.656 r  product_OBUF[27]_inst_i_18/O[0]
+                         net (fo=2, unplaced)         0.202     3.858    product_OBUF[27]_inst_i_18_n_15
+                         LUT3 (Prop_LUT3_I0_O)        0.085     3.943 r  product_OBUF[19]_inst_i_5/O
+                         net (fo=2, unplaced)         0.225     4.168    product_OBUF[19]_inst_i_5_n_0
+                         LUT4 (Prop_LUT4_I3_O)        0.035     4.203 r  product_OBUF[19]_inst_i_13/O
+                         net (fo=1, unplaced)         0.010     4.213    product_OBUF[19]_inst_i_13_n_0
+                         CARRY8 (Prop_CARRY8_S[4]_O[7])
+                                                      0.251     4.464 r  product_OBUF[19]_inst_i_1/O[7]
+                         net (fo=1, unplaced)         1.239     5.703    product_OBUF[19]
+                         OBUF (Prop_OBUF_I_O)         0.924     6.626 r  product_OBUF[19]_inst/O
+                         net (fo=0)                   0.000     6.626    product[19]
+                                                                      r  product[19]
+  -------------------------------------------------------------------    -------------------
+
+Slack:                    inf
+  Source:                 a[3]
+                            (input port)
+  Destination:            product[18]
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Max at Slow Process Corner
+  Data Path Delay:        6.605ns  (logic 2.864ns (43.363%)  route 3.741ns (56.637%))
+  Logic Levels:           14  (CARRY8=5 IBUFCTRL=1 INBUF=1 LUT2=1 LUT3=2 LUT4=2 LUT6=1 OBUF=1)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                                                      0.000     0.000 f  a[3]
+                         net (fo=0)                   0.000     0.000    a_IBUF[3]_inst/I
+                         INBUF (Prop_INBUF_PAD_O)     0.608     0.608 f  a_IBUF[3]_inst/INBUF_INST/O
+                         net (fo=1, unplaced)         0.079     0.687    a_IBUF[3]_inst/OUT
+                         IBUFCTRL (Prop_IBUFCTRL_I_O)
+                                                      0.000     0.687 f  a_IBUF[3]_inst/IBUFCTRL_INST/O
+                         net (fo=38, unplaced)        1.363     2.050    a_IBUF[3]
+                         LUT2 (Prop_LUT2_I0_O)        0.123     2.173 r  product_OBUF[3]_inst_i_22/O
+                         net (fo=1, unplaced)         0.202     2.375    product_OBUF[3]_inst_i_22_n_0
+                         LUT6 (Prop_LUT6_I1_O)        0.037     2.412 r  product_OBUF[3]_inst_i_14/O
+                         net (fo=1, unplaced)         0.008     2.420    product_OBUF[3]_inst_i_14_n_0
+                         CARRY8 (Prop_CARRY8_S[3]_CO[7])
+                                                      0.290     2.710 r  product_OBUF[3]_inst_i_2/CO[7]
+                         net (fo=1, unplaced)         0.000     2.710    product_OBUF[3]_inst_i_2_n_0
+                         CARRY8 (Prop_CARRY8_CI_O[0])
+                                                      0.091     2.801 r  product_OBUF[27]_inst_i_65/O[0]
+                         net (fo=2, unplaced)         0.202     3.003    product_OBUF[27]_inst_i_65_n_15
+                         LUT3 (Prop_LUT3_I2_O)        0.084     3.087 r  product_OBUF[19]_inst_i_22/O
+                         net (fo=2, unplaced)         0.203     3.290    product_OBUF[19]_inst_i_22_n_0
+                         LUT4 (Prop_LUT4_I3_O)        0.037     3.327 r  product_OBUF[19]_inst_i_30/O
+                         net (fo=1, unplaced)         0.009     3.336    product_OBUF[19]_inst_i_30_n_0
+                         CARRY8 (Prop_CARRY8_S[5]_CO[7])
+                                                      0.229     3.565 r  product_OBUF[19]_inst_i_18/CO[7]
+                         net (fo=1, unplaced)         0.000     3.565    product_OBUF[19]_inst_i_18_n_0
+                         CARRY8 (Prop_CARRY8_CI_O[0])
+                                                      0.091     3.656 r  product_OBUF[27]_inst_i_18/O[0]
+                         net (fo=2, unplaced)         0.202     3.858    product_OBUF[27]_inst_i_18_n_15
+                         LUT3 (Prop_LUT3_I0_O)        0.085     3.943 r  product_OBUF[19]_inst_i_5/O
+                         net (fo=2, unplaced)         0.225     4.168    product_OBUF[19]_inst_i_5_n_0
+                         LUT4 (Prop_LUT4_I3_O)        0.035     4.203 r  product_OBUF[19]_inst_i_13/O
+                         net (fo=1, unplaced)         0.010     4.213    product_OBUF[19]_inst_i_13_n_0
+                         CARRY8 (Prop_CARRY8_S[4]_O[6])
+                                                      0.231     4.444 r  product_OBUF[19]_inst_i_1/O[6]
+                         net (fo=1, unplaced)         1.238     5.682    product_OBUF[18]
+                         OBUF (Prop_OBUF_I_O)         0.924     6.605 r  product_OBUF[18]_inst/O
+                         net (fo=0)                   0.000     6.605    product[18]
+                                                                      r  product[18]
+  -------------------------------------------------------------------    -------------------
+
+Slack:                    inf
+  Source:                 a[3]
+                            (input port)
+  Destination:            product[17]
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Max at Slow Process Corner
+  Data Path Delay:        6.556ns  (logic 2.699ns (41.171%)  route 3.857ns (58.829%))
+  Logic Levels:           11  (CARRY8=4 IBUFCTRL=1 INBUF=1 LUT2=1 LUT3=2 LUT6=1 OBUF=1)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                                                      0.000     0.000 f  a[3]
+                         net (fo=0)                   0.000     0.000    a_IBUF[3]_inst/I
+                         INBUF (Prop_INBUF_PAD_O)     0.608     0.608 f  a_IBUF[3]_inst/INBUF_INST/O
+                         net (fo=1, unplaced)         0.079     0.687    a_IBUF[3]_inst/OUT
+                         IBUFCTRL (Prop_IBUFCTRL_I_O)
+                                                      0.000     0.687 f  a_IBUF[3]_inst/IBUFCTRL_INST/O
+                         net (fo=38, unplaced)        1.363     2.050    a_IBUF[3]
+                         LUT2 (Prop_LUT2_I0_O)        0.123     2.173 r  product_OBUF[3]_inst_i_22/O
+                         net (fo=1, unplaced)         0.202     2.375    product_OBUF[3]_inst_i_22_n_0
+                         LUT6 (Prop_LUT6_I1_O)        0.037     2.412 r  product_OBUF[3]_inst_i_14/O
+                         net (fo=1, unplaced)         0.008     2.420    product_OBUF[3]_inst_i_14_n_0
+                         CARRY8 (Prop_CARRY8_S[3]_CO[7])
+                                                      0.290     2.710 r  product_OBUF[3]_inst_i_2/CO[7]
+                         net (fo=1, unplaced)         0.000     2.710    product_OBUF[3]_inst_i_2_n_0
+                         CARRY8 (Prop_CARRY8_CI_O[1])
+                                                      0.120     2.830 r  product_OBUF[27]_inst_i_65/O[1]
+                         net (fo=2, unplaced)         0.248     3.078    product_OBUF[27]_inst_i_65_n_14
+                         LUT3 (Prop_LUT3_I2_O)        0.096     3.174 r  product_OBUF[19]_inst_i_21/O
+                         net (fo=2, unplaced)         0.238     3.412    product_OBUF[19]_inst_i_21_n_0
+                         CARRY8 (Prop_CARRY8_DI[6]_O[7])
+                                                      0.149     3.561 r  product_OBUF[19]_inst_i_18/O[7]
+                         net (fo=2, unplaced)         0.218     3.779    product_OBUF[19]_inst_i_18_n_8
+                         LUT3 (Prop_LUT3_I0_O)        0.121     3.900 r  product_OBUF[19]_inst_i_6/O
+                         net (fo=2, unplaced)         0.248     4.148    product_OBUF[19]_inst_i_6_n_0
+                         CARRY8 (Prop_CARRY8_DI[3]_O[5])
+                                                      0.232     4.380 r  product_OBUF[19]_inst_i_1/O[5]
+                         net (fo=1, unplaced)         1.253     5.633    product_OBUF[17]
+                         OBUF (Prop_OBUF_I_O)         0.924     6.556 r  product_OBUF[17]_inst/O
+                         net (fo=0)                   0.000     6.556    product[17]
+                                                                      r  product[17]
+  -------------------------------------------------------------------    -------------------
+
+Slack:                    inf
+  Source:                 a[3]
+                            (input port)
+  Destination:            product[16]
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Max at Slow Process Corner
+  Data Path Delay:        6.527ns  (logic 2.668ns (40.879%)  route 3.859ns (59.121%))
+  Logic Levels:           11  (CARRY8=4 IBUFCTRL=1 INBUF=1 LUT2=1 LUT3=2 LUT6=1 OBUF=1)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                                                      0.000     0.000 f  a[3]
+                         net (fo=0)                   0.000     0.000    a_IBUF[3]_inst/I
+                         INBUF (Prop_INBUF_PAD_O)     0.608     0.608 f  a_IBUF[3]_inst/INBUF_INST/O
+                         net (fo=1, unplaced)         0.079     0.687    a_IBUF[3]_inst/OUT
+                         IBUFCTRL (Prop_IBUFCTRL_I_O)
+                                                      0.000     0.687 f  a_IBUF[3]_inst/IBUFCTRL_INST/O
+                         net (fo=38, unplaced)        1.363     2.050    a_IBUF[3]
+                         LUT2 (Prop_LUT2_I0_O)        0.123     2.173 r  product_OBUF[3]_inst_i_22/O
+                         net (fo=1, unplaced)         0.202     2.375    product_OBUF[3]_inst_i_22_n_0
+                         LUT6 (Prop_LUT6_I1_O)        0.037     2.412 r  product_OBUF[3]_inst_i_14/O
+                         net (fo=1, unplaced)         0.008     2.420    product_OBUF[3]_inst_i_14_n_0
+                         CARRY8 (Prop_CARRY8_S[3]_CO[7])
+                                                      0.290     2.710 r  product_OBUF[3]_inst_i_2/CO[7]
+                         net (fo=1, unplaced)         0.000     2.710    product_OBUF[3]_inst_i_2_n_0
+                         CARRY8 (Prop_CARRY8_CI_O[1])
+                                                      0.120     2.830 r  product_OBUF[27]_inst_i_65/O[1]
+                         net (fo=2, unplaced)         0.248     3.078    product_OBUF[27]_inst_i_65_n_14
+                         LUT3 (Prop_LUT3_I2_O)        0.096     3.174 r  product_OBUF[19]_inst_i_21/O
+                         net (fo=2, unplaced)         0.238     3.412    product_OBUF[19]_inst_i_21_n_0
+                         CARRY8 (Prop_CARRY8_DI[6]_O[7])
+                                                      0.149     3.561 r  product_OBUF[19]_inst_i_18/O[7]
+                         net (fo=2, unplaced)         0.218     3.779    product_OBUF[19]_inst_i_18_n_8
+                         LUT3 (Prop_LUT3_I0_O)        0.121     3.900 r  product_OBUF[19]_inst_i_6/O
+                         net (fo=2, unplaced)         0.248     4.148    product_OBUF[19]_inst_i_6_n_0
+                         CARRY8 (Prop_CARRY8_DI[3]_O[4])
+                                                      0.201     4.349 r  product_OBUF[19]_inst_i_1/O[4]
+                         net (fo=1, unplaced)         1.255     5.604    product_OBUF[16]
+                         OBUF (Prop_OBUF_I_O)         0.924     6.527 r  product_OBUF[16]_inst/O
+                         net (fo=0)                   0.000     6.527    product[16]
+                                                                      r  product[16]
+  -------------------------------------------------------------------    -------------------
+
+Slack:                    inf
+  Source:                 b[3]
+                            (input port)
+  Destination:            product[15]
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Max at Slow Process Corner
+  Data Path Delay:        6.484ns  (logic 2.576ns (39.731%)  route 3.908ns (60.269%))
+  Logic Levels:           10  (CARRY8=3 IBUFCTRL=1 INBUF=1 LUT2=3 LUT4=1 OBUF=1)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                                                      0.000     0.000 r  b[3]
+                         net (fo=0)                   0.000     0.000    b_IBUF[3]_inst/I
+                         INBUF (Prop_INBUF_PAD_O)     0.608     0.608 r  b_IBUF[3]_inst/INBUF_INST/O
+                         net (fo=1, unplaced)         0.079     0.687    b_IBUF[3]_inst/OUT
+                         IBUFCTRL (Prop_IBUFCTRL_I_O)
+                                                      0.000     0.687 r  b_IBUF[3]_inst/IBUFCTRL_INST/O
+                         net (fo=32, unplaced)        1.359     2.046    b_IBUF[3]
+                         LUT2 (Prop_LUT2_I0_O)        0.131     2.177 r  product_OBUF[3]_inst_i_9/O
+                         net (fo=1, unplaced)         0.203     2.380    product_OBUF[3]_inst_i_9_n_0
+                         CARRY8 (Prop_CARRY8_DI[1]_O[3])
+                                                      0.182     2.562 r  product_OBUF[3]_inst_i_2/O[3]
+                         net (fo=5, unplaced)         0.234     2.796    product_OBUF[3]_inst_i_2_n_12
+                         LUT2 (Prop_LUT2_I0_O)        0.123     2.919 r  product_OBUF[19]_inst_i_27/O
+                         net (fo=1, unplaced)         0.256     3.175    product_OBUF[19]_inst_i_27_n_0
+                         CARRY8 (Prop_CARRY8_DI[0]_O[4])
+                                                      0.250     3.425 r  product_OBUF[19]_inst_i_18/O[4]
+                         net (fo=2, unplaced)         0.268     3.693    product_OBUF[19]_inst_i_18_n_11
+                         LUT2 (Prop_LUT2_I0_O)        0.083     3.776 r  product_OBUF[19]_inst_i_9/O
+                         net (fo=2, unplaced)         0.223     3.999    product_OBUF[19]_inst_i_9_n_0
+                         LUT4 (Prop_LUT4_I3_O)        0.034     4.033 r  product_OBUF[19]_inst_i_17/O
+                         net (fo=1, unplaced)         0.009     4.042    product_OBUF[19]_inst_i_17_n_0
+                         CARRY8 (Prop_CARRY8_S[0]_O[3])
+                                                      0.242     4.284 r  product_OBUF[19]_inst_i_1/O[3]
+                         net (fo=1, unplaced)         1.277     5.561    product_OBUF[15]
+                         OBUF (Prop_OBUF_I_O)         0.924     6.484 r  product_OBUF[15]_inst/O
+                         net (fo=0)                   0.000     6.484    product[15]
+                                                                      r  product[15]
+  -------------------------------------------------------------------    -------------------
+
+Slack:                    inf
+  Source:                 b[3]
+                            (input port)
+  Destination:            product[14]
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Max at Slow Process Corner
+  Data Path Delay:        6.451ns  (logic 2.546ns (39.469%)  route 3.905ns (60.531%))
+  Logic Levels:           10  (CARRY8=3 IBUFCTRL=1 INBUF=1 LUT2=3 LUT4=1 OBUF=1)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                                                      0.000     0.000 r  b[3]
+                         net (fo=0)                   0.000     0.000    b_IBUF[3]_inst/I
+                         INBUF (Prop_INBUF_PAD_O)     0.608     0.608 r  b_IBUF[3]_inst/INBUF_INST/O
+                         net (fo=1, unplaced)         0.079     0.687    b_IBUF[3]_inst/OUT
+                         IBUFCTRL (Prop_IBUFCTRL_I_O)
+                                                      0.000     0.687 r  b_IBUF[3]_inst/IBUFCTRL_INST/O
+                         net (fo=32, unplaced)        1.359     2.046    b_IBUF[3]
+                         LUT2 (Prop_LUT2_I0_O)        0.131     2.177 r  product_OBUF[3]_inst_i_9/O
+                         net (fo=1, unplaced)         0.203     2.380    product_OBUF[3]_inst_i_9_n_0
+                         CARRY8 (Prop_CARRY8_DI[1]_O[3])
+                                                      0.182     2.562 r  product_OBUF[3]_inst_i_2/O[3]
+                         net (fo=5, unplaced)         0.234     2.796    product_OBUF[3]_inst_i_2_n_12
+                         LUT2 (Prop_LUT2_I0_O)        0.123     2.919 r  product_OBUF[19]_inst_i_27/O
+                         net (fo=1, unplaced)         0.256     3.175    product_OBUF[19]_inst_i_27_n_0
+                         CARRY8 (Prop_CARRY8_DI[0]_O[4])
+                                                      0.250     3.425 r  product_OBUF[19]_inst_i_18/O[4]
+                         net (fo=2, unplaced)         0.268     3.693    product_OBUF[19]_inst_i_18_n_11
+                         LUT2 (Prop_LUT2_I0_O)        0.083     3.776 r  product_OBUF[19]_inst_i_9/O
+                         net (fo=2, unplaced)         0.223     3.999    product_OBUF[19]_inst_i_9_n_0
+                         LUT4 (Prop_LUT4_I3_O)        0.034     4.033 r  product_OBUF[19]_inst_i_17/O
+                         net (fo=1, unplaced)         0.009     4.042    product_OBUF[19]_inst_i_17_n_0
+                         CARRY8 (Prop_CARRY8_S[0]_O[2])
+                                                      0.212     4.254 r  product_OBUF[19]_inst_i_1/O[2]
+                         net (fo=1, unplaced)         1.274     5.528    product_OBUF[14]
+                         OBUF (Prop_OBUF_I_O)         0.924     6.451 r  product_OBUF[14]_inst/O
+                         net (fo=0)                   0.000     6.451    product[14]
+                                                                      r  product[14]
+  -------------------------------------------------------------------    -------------------
+
+Slack:                    inf
+  Source:                 b[3]
+                            (input port)
+  Destination:            product[13]
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Max at Slow Process Corner
+  Data Path Delay:        6.355ns  (logic 2.451ns (38.570%)  route 3.904ns (61.430%))
+  Logic Levels:           9  (CARRY8=3 IBUFCTRL=1 INBUF=1 LUT2=3 OBUF=1)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                                                      0.000     0.000 r  b[3]
+                         net (fo=0)                   0.000     0.000    b_IBUF[3]_inst/I
+                         INBUF (Prop_INBUF_PAD_O)     0.608     0.608 r  b_IBUF[3]_inst/INBUF_INST/O
+                         net (fo=1, unplaced)         0.079     0.687    b_IBUF[3]_inst/OUT
+                         IBUFCTRL (Prop_IBUFCTRL_I_O)
+                                                      0.000     0.687 r  b_IBUF[3]_inst/IBUFCTRL_INST/O
+                         net (fo=32, unplaced)        1.359     2.046    b_IBUF[3]
+                         LUT2 (Prop_LUT2_I0_O)        0.131     2.177 r  product_OBUF[3]_inst_i_9/O
+                         net (fo=1, unplaced)         0.203     2.380    product_OBUF[3]_inst_i_9_n_0
+                         CARRY8 (Prop_CARRY8_DI[1]_O[3])
+                                                      0.182     2.562 r  product_OBUF[3]_inst_i_2/O[3]
+                         net (fo=5, unplaced)         0.234     2.796    product_OBUF[3]_inst_i_2_n_12
+                         LUT2 (Prop_LUT2_I0_O)        0.123     2.919 r  product_OBUF[19]_inst_i_27/O
+                         net (fo=1, unplaced)         0.256     3.175    product_OBUF[19]_inst_i_27_n_0
+                         CARRY8 (Prop_CARRY8_DI[0]_O[4])
+                                                      0.250     3.425 r  product_OBUF[19]_inst_i_18/O[4]
+                         net (fo=2, unplaced)         0.268     3.693    product_OBUF[19]_inst_i_18_n_11
+                         LUT2 (Prop_LUT2_I0_O)        0.083     3.776 r  product_OBUF[19]_inst_i_9/O
+                         net (fo=2, unplaced)         0.256     4.032    product_OBUF[19]_inst_i_9_n_0
+                         CARRY8 (Prop_CARRY8_DI[0]_O[1])
+                                                      0.151     4.183 r  product_OBUF[19]_inst_i_1/O[1]
+                         net (fo=1, unplaced)         1.249     5.432    product_OBUF[13]
+                         OBUF (Prop_OBUF_I_O)         0.924     6.355 r  product_OBUF[13]_inst/O
+                         net (fo=0)                   0.000     6.355    product[13]
+                                                                      r  product[13]
+  -------------------------------------------------------------------    -------------------
+
+Slack:                    inf
+  Source:                 b[3]
+                            (input port)
+  Destination:            product[12]
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Max at Slow Process Corner
+  Data Path Delay:        6.311ns  (logic 2.465ns (39.061%)  route 3.846ns (60.939%))
+  Logic Levels:           10  (CARRY8=4 IBUFCTRL=1 INBUF=1 LUT2=3 OBUF=1)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                                                      0.000     0.000 r  b[3]
+                         net (fo=0)                   0.000     0.000    b_IBUF[3]_inst/I
+                         INBUF (Prop_INBUF_PAD_O)     0.608     0.608 r  b_IBUF[3]_inst/INBUF_INST/O
+                         net (fo=1, unplaced)         0.079     0.687    b_IBUF[3]_inst/OUT
+                         IBUFCTRL (Prop_IBUFCTRL_I_O)
+                                                      0.000     0.687 r  b_IBUF[3]_inst/IBUFCTRL_INST/O
+                         net (fo=32, unplaced)        1.359     2.046    b_IBUF[3]
+                         LUT2 (Prop_LUT2_I0_O)        0.131     2.177 r  product_OBUF[3]_inst_i_9/O
+                         net (fo=1, unplaced)         0.203     2.380    product_OBUF[3]_inst_i_9_n_0
+                         CARRY8 (Prop_CARRY8_DI[1]_O[3])
+                                                      0.182     2.562 r  product_OBUF[3]_inst_i_2/O[3]
+                         net (fo=5, unplaced)         0.234     2.796    product_OBUF[3]_inst_i_2_n_12
+                         LUT2 (Prop_LUT2_I0_O)        0.123     2.919 r  product_OBUF[19]_inst_i_27/O
+                         net (fo=1, unplaced)         0.256     3.175    product_OBUF[19]_inst_i_27_n_0
+                         CARRY8 (Prop_CARRY8_DI[0]_O[1])
+                                                      0.151     3.326 r  product_OBUF[19]_inst_i_18/O[1]
+                         net (fo=3, unplaced)         0.254     3.580    product_OBUF[19]_inst_i_18_n_14
+                         LUT2 (Prop_LUT2_I1_O)        0.096     3.676 r  product_OBUF[11]_inst_i_4/O
+                         net (fo=1, unplaced)         0.203     3.879    product_OBUF[11]_inst_i_4_n_0
+                         CARRY8 (Prop_CARRY8_DI[5]_CO[7])
+                                                      0.160     4.039 r  product_OBUF[11]_inst_i_1/CO[7]
+                         net (fo=1, unplaced)         0.000     4.039    product_OBUF[11]_inst_i_1_n_0
+                         CARRY8 (Prop_CARRY8_CI_O[0])
+                                                      0.091     4.130 r  product_OBUF[19]_inst_i_1/O[0]
+                         net (fo=1, unplaced)         1.258     5.388    product_OBUF[12]
+                         OBUF (Prop_OBUF_I_O)         0.924     6.311 r  product_OBUF[12]_inst/O
+                         net (fo=0)                   0.000     6.311    product[12]
+                                                                      r  product[12]
+  -------------------------------------------------------------------    -------------------
+
+
+
+

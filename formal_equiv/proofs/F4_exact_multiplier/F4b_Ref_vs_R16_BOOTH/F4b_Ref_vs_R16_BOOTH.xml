@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+<testsuite timestamp="2026-12-26T14:20:47" hostname="Vishwateja" package="F4b_Ref_vs_R16_BOOTH" id="0" name="default" tests="1" errors="1" failures="0" time="0" skipped="0">
+<properties>
+<property name="os" value="Windows"/>
+<property name="expect" value="PASS"/>
+<property name="status" value="ERROR"/>
+</properties>
+<testcase classname="default" name="default" time="0">
+<error type="ERROR"/>
+</testcase>
+<system-out>SBY 14:20:47 [F4b_Ref_vs_R16_BOOTH] Removing directory 'C:\Users\palli\Music\ABM_Vivado_Projects\formal_equiv\proofs\F4_exact_multiplier\F4b_Ref_vs_R16_BOOTH'.
+SBY 14:20:47 [F4b_Ref_vs_R16_BOOTH] Copy 'C:\Users\palli\Music\ABM_Vivado_Projects\formal_equiv\proofs\F4_exact_multiplier\F4b_Ref_vs_R16_BOOTH_miter.v' to 'C:\Users\palli\Music\ABM_Vivado_Projects\formal_equiv\proofs\F4_exact_multiplier\F4b_Ref_vs_R16_BOOTH\src\F4b_Ref_vs_R16_BOOTH_miter.v'.
+SBY 14:20:47 [F4b_Ref_vs_R16_BOOTH] engine_0: smtbmc bitwuzla
+SBY 14:20:47 [F4b_Ref_vs_R16_BOOTH] base: starting process &quot;cd F4b_Ref_vs_R16_BOOTH/src&amp; yosys -ql ../model/design.log ../model/design.ys&quot;
+SBY 14:20:47 [F4b_Ref_vs_R16_BOOTH] base: C:/Users/palli/Music/ABM_Vivado_Projects/COMPARATIVE_MULTIPLIERS/EXACT/R16_BOOTH/rtl/top.v:75: ERROR: syntax error, unexpected '['
+SBY 14:20:47 [F4b_Ref_vs_R16_BOOTH] base: finished (returncode=1)
+SBY 14:20:47 [F4b_Ref_vs_R16_BOOTH] base: task failed. ERROR.
+SBY 14:20:47 [F4b_Ref_vs_R16_BOOTH] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY 14:20:47 [F4b_Ref_vs_R16_BOOTH] summary: Elapsed process time unvailable on Windows
+SBY 14:20:47 [F4b_Ref_vs_R16_BOOTH] summary: engine_0 (smtbmc bitwuzla) did not return a status
+SBY 14:20:47 [F4b_Ref_vs_R16_BOOTH] summary: engine_0 did not produce any traces
+SBY 14:20:47 [F4b_Ref_vs_R16_BOOTH] DONE (ERROR, rc=16)
+</system-out>
+<system-err>
+</system-err>
+</testsuite>
+</testsuites>

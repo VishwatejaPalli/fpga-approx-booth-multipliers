@@ -1,0 +1,6 @@
+read_verilog -sv "C:/Users/palli/Music/ABM_Vivado_Projects/v1_baseline/RTL/ABM_32x32_F30/Acc_Radix8.v" "C:/Users/palli/Music/ABM_Vivado_Projects/v1_baseline/RTL/ABM_32x32_F30/Approxi_Mult.v" "C:/Users/palli/Music/ABM_Vivado_Projects/v1_baseline/RTL/ABM_32x32_F30/Carry_Chains_1.v" "C:/Users/palli/Music/ABM_Vivado_Projects/v1_baseline/RTL/ABM_32x32_F30/Carry_Chains_2.v" "C:/Users/palli/Music/ABM_Vivado_Projects/v1_baseline/RTL/ABM_32x32_F30/Carry_Chains_3.v" "C:/Users/palli/Music/ABM_Vivado_Projects/v1_baseline/RTL/ABM_32x32_F30/Carry_Chains_4.v" "C:/Users/palli/Music/ABM_Vivado_Projects/v1_baseline/RTL/ABM_32x32_F30/Carry_Chains_5.v" "C:/Users/palli/Music/ABM_Vivado_Projects/v1_baseline/RTL/ABM_32x32_F30/top.v" "C:/Users/palli/Music/ABM_Vivado_Projects/v1_baseline/RTL/ABM_32x32_F30/Triple_A_Generation.v" "C:/Users/palli/oss-cad-suite/share/yosys/xilinx/cells_sim.v"
+chparam -set approximate_bit 49 Approxi_Multi
+hierarchy -check -top top
+flatten
+proc; opt_clean
+check -assert -noinit

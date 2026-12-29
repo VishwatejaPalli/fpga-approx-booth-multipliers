@@ -1,0 +1,614 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version      : Vivado v.2026.1 (win64) Build 6511674 Tue Jun 16 11:02:23 MDT 2026
+| Date              : Wed Dec 23 16:53:02 2026
+| Host              : Vishwateja running 64-bit major release  (build 9200)
+| Command           : report_timing -delay_type max -from [all_inputs] -to [all_outputs] -max_paths 10 -file C:/Users/palli/Music/ABM_Vivado_Projects/v2/RESULTS/stage3_timing_32x32/F30_TRUE_REPL_NOCONST/F30_TRUE_REPL_NOCONST_ooc_timing.rpt
+| Design            : top
+| Device            : xcvu065-ffvc1517
+| Speed File        : -3  PRODUCTION 1.27 12-04-2018
+| Design State      : Routed
+| Temperature Grade : E
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack:                    inf
+  Source:                 a[1]
+                            (input port)
+  Destination:            product[61]
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Max at Slow Process Corner
+  Data Path Delay:        5.687ns  (logic 2.512ns (44.171%)  route 3.175ns (55.829%))
+  Logic Levels:           14  (CARRY8=9 LUT5=2 LUT6=3)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                                                      0.000     0.000 r  a[1]
+                         net (fo=24, unset)           0.000     0.000    ABM/Tri_a/genblk1[2].Tri_A_LUT/I0
+    SLICE_X7Y218         LUT5 (Prop_B5LUT_SLICEL_I0_O)
+                                                      0.192     0.192 r  ABM/Tri_a/genblk1[2].Tri_A_LUT/LUT5/O
+                         net (fo=1, routed)           0.000     0.192    ABM/Tri_a/gen[2]
+    SLICE_X7Y218         CARRY8 (Prop_CARRY8_SLICEL_DI[1]_CO[7])
+                                                      0.293     0.485 r  ABM/Tri_a/CARRY4_inst_CARRY8/CO[7]
+                         net (fo=1, routed)           0.021     0.506    ABM/Tri_a/cout[7]
+    SLICE_X7Y219         CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.024     0.530 r  ABM/Tri_a/CARRY4_inst1_CARRY8/CO[7]
+                         net (fo=1, routed)           0.021     0.551    ABM/Tri_a/cout[15]
+    SLICE_X7Y220         CARRY8 (Prop_CARRY8_SLICEL_CI_O[4])
+                                                      0.128     0.679 r  ABM/Tri_a/CARRY4_inst3_CARRY8/O[4]
+                         net (fo=10, routed)          0.946     1.625    ABM/tri_a[21]
+    SLICE_X13Y219        LUT6 (Prop_D6LUT_SLICEL_I5_O)
+                                                      0.035     1.660 r  ABM/genblk1[22].App_radix16_inst/O
+                         net (fo=2, routed)           0.317     1.977    ABM/genblk35[22].fast_adder0/I0
+    SLICE_X12Y219        LUT5 (Prop_C5LUT_SLICEL_I0_O)
+                                                      0.183     2.160 r  ABM/genblk35[22].fast_adder0/LUT5/O
+                         net (fo=1, routed)           0.000     2.160    ABM/Carry_Chains_1/gen[18]
+    SLICE_X12Y219        CARRY8 (Prop_CARRY8_SLICEL_DI[2]_CO[7])
+                                                      0.294     2.454 r  ABM/Carry_Chains_1/CARRY4_inst3_CARRY8/CO[7]
+                         net (fo=1, routed)           0.021     2.475    ABM/Carry_Chains_1/cout[23]
+    SLICE_X12Y220        CARRY8 (Prop_CARRY8_SLICEL_CI_O[5])
+                                                      0.159     2.634 r  ABM/Carry_Chains_1/CARRY4_inst5_CARRY8/O[5]
+                         net (fo=4, routed)           0.426     3.060    ABM/s1[33]
+    SLICE_X11Y223        LUT6 (Prop_G6LUT_SLICEL_I5_O)
+                                                      0.153     3.213 r  ABM/genblk37[33].fast_adder1_gen/O
+                         net (fo=1, routed)           0.463     3.676    ABM/Carry_Chains_2/gen[24]
+    SLICE_X11Y220        CARRY8 (Prop_CARRY8_SLICEL_DI[1]_CO[7])
+                                                      0.295     3.971 r  ABM/Carry_Chains_2/CARRY4_inst6_CARRY8/CO[7]
+                         net (fo=1, routed)           0.021     3.992    ABM/Carry_Chains_2/cout[31]
+    SLICE_X11Y221        CARRY8 (Prop_CARRY8_SLICEL_CI_O[6])
+                                                      0.125     4.117 r  ABM/Carry_Chains_2/CARRY4_inst8_CARRY8/O[6]
+                         net (fo=4, routed)           0.533     4.650    ABM/s2[46]
+    SLICE_X4Y220         LUT6 (Prop_F6LUT_SLICEL_I3_O)
+                                                      0.154     4.804 r  ABM/genblk50[46].fast_adder1_gen/O
+                         net (fo=1, routed)           0.342     5.146    ABM/Carry_Chains_5/gen[31]
+    SLICE_X5Y220         CARRY8 (Prop_CARRY8_SLICEL_DI[0]_CO[7])
+                                                      0.309     5.455 r  ABM/Carry_Chains_5/CARRY4_inst8_CARRY8/CO[7]
+                         net (fo=1, routed)           0.021     5.476    ABM/Carry_Chains_5/cout[39]
+    SLICE_X5Y221         CARRY8 (Prop_CARRY8_SLICEL_CI_O[7])
+                                                      0.168     5.644 r  ABM/Carry_Chains_5/CARRY4_inst10_CARRY8/O[7]
+                         net (fo=0)                   0.043     5.687    product[61]
+                                                                      r  product[61]
+  -------------------------------------------------------------------    -------------------
+
+Slack:                    inf
+  Source:                 a[1]
+                            (input port)
+  Destination:            product[63]
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Max at Slow Process Corner
+  Data Path Delay:        5.680ns  (logic 2.488ns (43.803%)  route 3.192ns (56.197%))
+  Logic Levels:           15  (CARRY8=10 LUT5=2 LUT6=3)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                                                      0.000     0.000 r  a[1]
+                         net (fo=24, unset)           0.000     0.000    ABM/Tri_a/genblk1[2].Tri_A_LUT/I0
+    SLICE_X7Y218         LUT5 (Prop_B5LUT_SLICEL_I0_O)
+                                                      0.192     0.192 r  ABM/Tri_a/genblk1[2].Tri_A_LUT/LUT5/O
+                         net (fo=1, routed)           0.000     0.192    ABM/Tri_a/gen[2]
+    SLICE_X7Y218         CARRY8 (Prop_CARRY8_SLICEL_DI[1]_CO[7])
+                                                      0.293     0.485 r  ABM/Tri_a/CARRY4_inst_CARRY8/CO[7]
+                         net (fo=1, routed)           0.021     0.506    ABM/Tri_a/cout[7]
+    SLICE_X7Y219         CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.024     0.530 r  ABM/Tri_a/CARRY4_inst1_CARRY8/CO[7]
+                         net (fo=1, routed)           0.021     0.551    ABM/Tri_a/cout[15]
+    SLICE_X7Y220         CARRY8 (Prop_CARRY8_SLICEL_CI_O[4])
+                                                      0.128     0.679 r  ABM/Tri_a/CARRY4_inst3_CARRY8/O[4]
+                         net (fo=10, routed)          0.946     1.625    ABM/tri_a[21]
+    SLICE_X13Y219        LUT6 (Prop_D6LUT_SLICEL_I5_O)
+                                                      0.035     1.660 r  ABM/genblk1[22].App_radix16_inst/O
+                         net (fo=2, routed)           0.317     1.977    ABM/genblk35[22].fast_adder0/I0
+    SLICE_X12Y219        LUT5 (Prop_C5LUT_SLICEL_I0_O)
+                                                      0.183     2.160 r  ABM/genblk35[22].fast_adder0/LUT5/O
+                         net (fo=1, routed)           0.000     2.160    ABM/Carry_Chains_1/gen[18]
+    SLICE_X12Y219        CARRY8 (Prop_CARRY8_SLICEL_DI[2]_CO[7])
+                                                      0.294     2.454 r  ABM/Carry_Chains_1/CARRY4_inst3_CARRY8/CO[7]
+                         net (fo=1, routed)           0.021     2.475    ABM/Carry_Chains_1/cout[23]
+    SLICE_X12Y220        CARRY8 (Prop_CARRY8_SLICEL_CI_O[5])
+                                                      0.159     2.634 r  ABM/Carry_Chains_1/CARRY4_inst5_CARRY8/O[5]
+                         net (fo=4, routed)           0.426     3.060    ABM/s1[33]
+    SLICE_X11Y223        LUT6 (Prop_G6LUT_SLICEL_I5_O)
+                                                      0.153     3.213 r  ABM/genblk37[33].fast_adder1_gen/O
+                         net (fo=1, routed)           0.463     3.676    ABM/Carry_Chains_2/gen[24]
+    SLICE_X11Y220        CARRY8 (Prop_CARRY8_SLICEL_DI[1]_CO[7])
+                                                      0.295     3.971 r  ABM/Carry_Chains_2/CARRY4_inst6_CARRY8/CO[7]
+                         net (fo=1, routed)           0.021     3.992    ABM/Carry_Chains_2/cout[31]
+    SLICE_X11Y221        CARRY8 (Prop_CARRY8_SLICEL_CI_O[6])
+                                                      0.125     4.117 r  ABM/Carry_Chains_2/CARRY4_inst8_CARRY8/O[6]
+                         net (fo=4, routed)           0.533     4.650    ABM/s2[46]
+    SLICE_X4Y220         LUT6 (Prop_F6LUT_SLICEL_I3_O)
+                                                      0.154     4.804 r  ABM/genblk50[46].fast_adder1_gen/O
+                         net (fo=1, routed)           0.342     5.146    ABM/Carry_Chains_5/gen[31]
+    SLICE_X5Y220         CARRY8 (Prop_CARRY8_SLICEL_DI[0]_CO[7])
+                                                      0.309     5.455 r  ABM/Carry_Chains_5/CARRY4_inst8_CARRY8/CO[7]
+                         net (fo=1, routed)           0.021     5.476    ABM/Carry_Chains_5/cout[39]
+    SLICE_X5Y221         CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.024     5.500 r  ABM/Carry_Chains_5/CARRY4_inst10_CARRY8/CO[7]
+                         net (fo=1, routed)           0.021     5.521    ABM/Carry_Chains_5/cout[47]
+    SLICE_X5Y222         CARRY8 (Prop_CARRY8_SLICEL_CI_O[1])
+                                                      0.120     5.641 r  ABM/Carry_Chains_5/CARRY4_inst12_CARRY8/O[1]
+                         net (fo=0)                   0.039     5.680    product[63]
+                                                                      r  product[63]
+  -------------------------------------------------------------------    -------------------
+
+Slack:                    inf
+  Source:                 a[1]
+                            (input port)
+  Destination:            product[59]
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Max at Slow Process Corner
+  Data Path Delay:        5.677ns  (logic 2.503ns (44.090%)  route 3.174ns (55.910%))
+  Logic Levels:           14  (CARRY8=9 LUT5=2 LUT6=3)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                                                      0.000     0.000 r  a[1]
+                         net (fo=24, unset)           0.000     0.000    ABM/Tri_a/genblk1[2].Tri_A_LUT/I0
+    SLICE_X7Y218         LUT5 (Prop_B5LUT_SLICEL_I0_O)
+                                                      0.192     0.192 r  ABM/Tri_a/genblk1[2].Tri_A_LUT/LUT5/O
+                         net (fo=1, routed)           0.000     0.192    ABM/Tri_a/gen[2]
+    SLICE_X7Y218         CARRY8 (Prop_CARRY8_SLICEL_DI[1]_CO[7])
+                                                      0.293     0.485 r  ABM/Tri_a/CARRY4_inst_CARRY8/CO[7]
+                         net (fo=1, routed)           0.021     0.506    ABM/Tri_a/cout[7]
+    SLICE_X7Y219         CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.024     0.530 r  ABM/Tri_a/CARRY4_inst1_CARRY8/CO[7]
+                         net (fo=1, routed)           0.021     0.551    ABM/Tri_a/cout[15]
+    SLICE_X7Y220         CARRY8 (Prop_CARRY8_SLICEL_CI_O[4])
+                                                      0.128     0.679 r  ABM/Tri_a/CARRY4_inst3_CARRY8/O[4]
+                         net (fo=10, routed)          0.946     1.625    ABM/tri_a[21]
+    SLICE_X13Y219        LUT6 (Prop_D6LUT_SLICEL_I5_O)
+                                                      0.035     1.660 r  ABM/genblk1[22].App_radix16_inst/O
+                         net (fo=2, routed)           0.317     1.977    ABM/genblk35[22].fast_adder0/I0
+    SLICE_X12Y219        LUT5 (Prop_C5LUT_SLICEL_I0_O)
+                                                      0.183     2.160 r  ABM/genblk35[22].fast_adder0/LUT5/O
+                         net (fo=1, routed)           0.000     2.160    ABM/Carry_Chains_1/gen[18]
+    SLICE_X12Y219        CARRY8 (Prop_CARRY8_SLICEL_DI[2]_CO[7])
+                                                      0.294     2.454 r  ABM/Carry_Chains_1/CARRY4_inst3_CARRY8/CO[7]
+                         net (fo=1, routed)           0.021     2.475    ABM/Carry_Chains_1/cout[23]
+    SLICE_X12Y220        CARRY8 (Prop_CARRY8_SLICEL_CI_O[5])
+                                                      0.159     2.634 r  ABM/Carry_Chains_1/CARRY4_inst5_CARRY8/O[5]
+                         net (fo=4, routed)           0.426     3.060    ABM/s1[33]
+    SLICE_X11Y223        LUT6 (Prop_G6LUT_SLICEL_I5_O)
+                                                      0.153     3.213 r  ABM/genblk37[33].fast_adder1_gen/O
+                         net (fo=1, routed)           0.463     3.676    ABM/Carry_Chains_2/gen[24]
+    SLICE_X11Y220        CARRY8 (Prop_CARRY8_SLICEL_DI[1]_CO[7])
+                                                      0.295     3.971 r  ABM/Carry_Chains_2/CARRY4_inst6_CARRY8/CO[7]
+                         net (fo=1, routed)           0.021     3.992    ABM/Carry_Chains_2/cout[31]
+    SLICE_X11Y221        CARRY8 (Prop_CARRY8_SLICEL_CI_O[6])
+                                                      0.125     4.117 r  ABM/Carry_Chains_2/CARRY4_inst8_CARRY8/O[6]
+                         net (fo=4, routed)           0.533     4.650    ABM/s2[46]
+    SLICE_X4Y220         LUT6 (Prop_F6LUT_SLICEL_I3_O)
+                                                      0.154     4.804 r  ABM/genblk50[46].fast_adder1_gen/O
+                         net (fo=1, routed)           0.342     5.146    ABM/Carry_Chains_5/gen[31]
+    SLICE_X5Y220         CARRY8 (Prop_CARRY8_SLICEL_DI[0]_CO[7])
+                                                      0.309     5.455 r  ABM/Carry_Chains_5/CARRY4_inst8_CARRY8/CO[7]
+                         net (fo=1, routed)           0.021     5.476    ABM/Carry_Chains_5/cout[39]
+    SLICE_X5Y221         CARRY8 (Prop_CARRY8_SLICEL_CI_O[5])
+                                                      0.159     5.635 r  ABM/Carry_Chains_5/CARRY4_inst10_CARRY8/O[5]
+                         net (fo=0)                   0.042     5.677    product[59]
+                                                                      r  product[59]
+  -------------------------------------------------------------------    -------------------
+
+Slack:                    inf
+  Source:                 a[1]
+                            (input port)
+  Destination:            product[62]
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Max at Slow Process Corner
+  Data Path Delay:        5.649ns  (logic 2.459ns (43.530%)  route 3.190ns (56.470%))
+  Logic Levels:           15  (CARRY8=10 LUT5=2 LUT6=3)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                                                      0.000     0.000 r  a[1]
+                         net (fo=24, unset)           0.000     0.000    ABM/Tri_a/genblk1[2].Tri_A_LUT/I0
+    SLICE_X7Y218         LUT5 (Prop_B5LUT_SLICEL_I0_O)
+                                                      0.192     0.192 r  ABM/Tri_a/genblk1[2].Tri_A_LUT/LUT5/O
+                         net (fo=1, routed)           0.000     0.192    ABM/Tri_a/gen[2]
+    SLICE_X7Y218         CARRY8 (Prop_CARRY8_SLICEL_DI[1]_CO[7])
+                                                      0.293     0.485 r  ABM/Tri_a/CARRY4_inst_CARRY8/CO[7]
+                         net (fo=1, routed)           0.021     0.506    ABM/Tri_a/cout[7]
+    SLICE_X7Y219         CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.024     0.530 r  ABM/Tri_a/CARRY4_inst1_CARRY8/CO[7]
+                         net (fo=1, routed)           0.021     0.551    ABM/Tri_a/cout[15]
+    SLICE_X7Y220         CARRY8 (Prop_CARRY8_SLICEL_CI_O[4])
+                                                      0.128     0.679 r  ABM/Tri_a/CARRY4_inst3_CARRY8/O[4]
+                         net (fo=10, routed)          0.946     1.625    ABM/tri_a[21]
+    SLICE_X13Y219        LUT6 (Prop_D6LUT_SLICEL_I5_O)
+                                                      0.035     1.660 r  ABM/genblk1[22].App_radix16_inst/O
+                         net (fo=2, routed)           0.317     1.977    ABM/genblk35[22].fast_adder0/I0
+    SLICE_X12Y219        LUT5 (Prop_C5LUT_SLICEL_I0_O)
+                                                      0.183     2.160 r  ABM/genblk35[22].fast_adder0/LUT5/O
+                         net (fo=1, routed)           0.000     2.160    ABM/Carry_Chains_1/gen[18]
+    SLICE_X12Y219        CARRY8 (Prop_CARRY8_SLICEL_DI[2]_CO[7])
+                                                      0.294     2.454 r  ABM/Carry_Chains_1/CARRY4_inst3_CARRY8/CO[7]
+                         net (fo=1, routed)           0.021     2.475    ABM/Carry_Chains_1/cout[23]
+    SLICE_X12Y220        CARRY8 (Prop_CARRY8_SLICEL_CI_O[5])
+                                                      0.159     2.634 r  ABM/Carry_Chains_1/CARRY4_inst5_CARRY8/O[5]
+                         net (fo=4, routed)           0.426     3.060    ABM/s1[33]
+    SLICE_X11Y223        LUT6 (Prop_G6LUT_SLICEL_I5_O)
+                                                      0.153     3.213 r  ABM/genblk37[33].fast_adder1_gen/O
+                         net (fo=1, routed)           0.463     3.676    ABM/Carry_Chains_2/gen[24]
+    SLICE_X11Y220        CARRY8 (Prop_CARRY8_SLICEL_DI[1]_CO[7])
+                                                      0.295     3.971 r  ABM/Carry_Chains_2/CARRY4_inst6_CARRY8/CO[7]
+                         net (fo=1, routed)           0.021     3.992    ABM/Carry_Chains_2/cout[31]
+    SLICE_X11Y221        CARRY8 (Prop_CARRY8_SLICEL_CI_O[6])
+                                                      0.125     4.117 r  ABM/Carry_Chains_2/CARRY4_inst8_CARRY8/O[6]
+                         net (fo=4, routed)           0.533     4.650    ABM/s2[46]
+    SLICE_X4Y220         LUT6 (Prop_F6LUT_SLICEL_I3_O)
+                                                      0.154     4.804 r  ABM/genblk50[46].fast_adder1_gen/O
+                         net (fo=1, routed)           0.342     5.146    ABM/Carry_Chains_5/gen[31]
+    SLICE_X5Y220         CARRY8 (Prop_CARRY8_SLICEL_DI[0]_CO[7])
+                                                      0.309     5.455 r  ABM/Carry_Chains_5/CARRY4_inst8_CARRY8/CO[7]
+                         net (fo=1, routed)           0.021     5.476    ABM/Carry_Chains_5/cout[39]
+    SLICE_X5Y221         CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.024     5.500 r  ABM/Carry_Chains_5/CARRY4_inst10_CARRY8/CO[7]
+                         net (fo=1, routed)           0.021     5.521    ABM/Carry_Chains_5/cout[47]
+    SLICE_X5Y222         CARRY8 (Prop_CARRY8_SLICEL_CI_O[0])
+                                                      0.091     5.612 r  ABM/Carry_Chains_5/CARRY4_inst12_CARRY8/O[0]
+                         net (fo=0)                   0.037     5.649    product[62]
+                                                                      r  product[62]
+  -------------------------------------------------------------------    -------------------
+
+Slack:                    inf
+  Source:                 a[1]
+                            (input port)
+  Destination:            product[60]
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Max at Slow Process Corner
+  Data Path Delay:        5.648ns  (logic 2.469ns (43.715%)  route 3.179ns (56.285%))
+  Logic Levels:           14  (CARRY8=9 LUT5=2 LUT6=3)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                                                      0.000     0.000 r  a[1]
+                         net (fo=24, unset)           0.000     0.000    ABM/Tri_a/genblk1[2].Tri_A_LUT/I0
+    SLICE_X7Y218         LUT5 (Prop_B5LUT_SLICEL_I0_O)
+                                                      0.192     0.192 r  ABM/Tri_a/genblk1[2].Tri_A_LUT/LUT5/O
+                         net (fo=1, routed)           0.000     0.192    ABM/Tri_a/gen[2]
+    SLICE_X7Y218         CARRY8 (Prop_CARRY8_SLICEL_DI[1]_CO[7])
+                                                      0.293     0.485 r  ABM/Tri_a/CARRY4_inst_CARRY8/CO[7]
+                         net (fo=1, routed)           0.021     0.506    ABM/Tri_a/cout[7]
+    SLICE_X7Y219         CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.024     0.530 r  ABM/Tri_a/CARRY4_inst1_CARRY8/CO[7]
+                         net (fo=1, routed)           0.021     0.551    ABM/Tri_a/cout[15]
+    SLICE_X7Y220         CARRY8 (Prop_CARRY8_SLICEL_CI_O[4])
+                                                      0.128     0.679 r  ABM/Tri_a/CARRY4_inst3_CARRY8/O[4]
+                         net (fo=10, routed)          0.946     1.625    ABM/tri_a[21]
+    SLICE_X13Y219        LUT6 (Prop_D6LUT_SLICEL_I5_O)
+                                                      0.035     1.660 r  ABM/genblk1[22].App_radix16_inst/O
+                         net (fo=2, routed)           0.317     1.977    ABM/genblk35[22].fast_adder0/I0
+    SLICE_X12Y219        LUT5 (Prop_C5LUT_SLICEL_I0_O)
+                                                      0.183     2.160 r  ABM/genblk35[22].fast_adder0/LUT5/O
+                         net (fo=1, routed)           0.000     2.160    ABM/Carry_Chains_1/gen[18]
+    SLICE_X12Y219        CARRY8 (Prop_CARRY8_SLICEL_DI[2]_CO[7])
+                                                      0.294     2.454 r  ABM/Carry_Chains_1/CARRY4_inst3_CARRY8/CO[7]
+                         net (fo=1, routed)           0.021     2.475    ABM/Carry_Chains_1/cout[23]
+    SLICE_X12Y220        CARRY8 (Prop_CARRY8_SLICEL_CI_O[5])
+                                                      0.159     2.634 r  ABM/Carry_Chains_1/CARRY4_inst5_CARRY8/O[5]
+                         net (fo=4, routed)           0.426     3.060    ABM/s1[33]
+    SLICE_X11Y223        LUT6 (Prop_G6LUT_SLICEL_I5_O)
+                                                      0.153     3.213 r  ABM/genblk37[33].fast_adder1_gen/O
+                         net (fo=1, routed)           0.463     3.676    ABM/Carry_Chains_2/gen[24]
+    SLICE_X11Y220        CARRY8 (Prop_CARRY8_SLICEL_DI[1]_CO[7])
+                                                      0.295     3.971 r  ABM/Carry_Chains_2/CARRY4_inst6_CARRY8/CO[7]
+                         net (fo=1, routed)           0.021     3.992    ABM/Carry_Chains_2/cout[31]
+    SLICE_X11Y221        CARRY8 (Prop_CARRY8_SLICEL_CI_O[6])
+                                                      0.125     4.117 r  ABM/Carry_Chains_2/CARRY4_inst8_CARRY8/O[6]
+                         net (fo=4, routed)           0.533     4.650    ABM/s2[46]
+    SLICE_X4Y220         LUT6 (Prop_F6LUT_SLICEL_I3_O)
+                                                      0.154     4.804 r  ABM/genblk50[46].fast_adder1_gen/O
+                         net (fo=1, routed)           0.342     5.146    ABM/Carry_Chains_5/gen[31]
+    SLICE_X5Y220         CARRY8 (Prop_CARRY8_SLICEL_DI[0]_CO[7])
+                                                      0.309     5.455 r  ABM/Carry_Chains_5/CARRY4_inst8_CARRY8/CO[7]
+                         net (fo=1, routed)           0.021     5.476    ABM/Carry_Chains_5/cout[39]
+    SLICE_X5Y221         CARRY8 (Prop_CARRY8_SLICEL_CI_O[6])
+                                                      0.125     5.601 r  ABM/Carry_Chains_5/CARRY4_inst10_CARRY8/O[6]
+                         net (fo=0)                   0.047     5.648    product[60]
+                                                                      r  product[60]
+  -------------------------------------------------------------------    -------------------
+
+Slack:                    inf
+  Source:                 a[1]
+                            (input port)
+  Destination:            product[58]
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Max at Slow Process Corner
+  Data Path Delay:        5.647ns  (logic 2.472ns (43.775%)  route 3.175ns (56.225%))
+  Logic Levels:           14  (CARRY8=9 LUT5=2 LUT6=3)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                                                      0.000     0.000 r  a[1]
+                         net (fo=24, unset)           0.000     0.000    ABM/Tri_a/genblk1[2].Tri_A_LUT/I0
+    SLICE_X7Y218         LUT5 (Prop_B5LUT_SLICEL_I0_O)
+                                                      0.192     0.192 r  ABM/Tri_a/genblk1[2].Tri_A_LUT/LUT5/O
+                         net (fo=1, routed)           0.000     0.192    ABM/Tri_a/gen[2]
+    SLICE_X7Y218         CARRY8 (Prop_CARRY8_SLICEL_DI[1]_CO[7])
+                                                      0.293     0.485 r  ABM/Tri_a/CARRY4_inst_CARRY8/CO[7]
+                         net (fo=1, routed)           0.021     0.506    ABM/Tri_a/cout[7]
+    SLICE_X7Y219         CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.024     0.530 r  ABM/Tri_a/CARRY4_inst1_CARRY8/CO[7]
+                         net (fo=1, routed)           0.021     0.551    ABM/Tri_a/cout[15]
+    SLICE_X7Y220         CARRY8 (Prop_CARRY8_SLICEL_CI_O[4])
+                                                      0.128     0.679 r  ABM/Tri_a/CARRY4_inst3_CARRY8/O[4]
+                         net (fo=10, routed)          0.946     1.625    ABM/tri_a[21]
+    SLICE_X13Y219        LUT6 (Prop_D6LUT_SLICEL_I5_O)
+                                                      0.035     1.660 r  ABM/genblk1[22].App_radix16_inst/O
+                         net (fo=2, routed)           0.317     1.977    ABM/genblk35[22].fast_adder0/I0
+    SLICE_X12Y219        LUT5 (Prop_C5LUT_SLICEL_I0_O)
+                                                      0.183     2.160 r  ABM/genblk35[22].fast_adder0/LUT5/O
+                         net (fo=1, routed)           0.000     2.160    ABM/Carry_Chains_1/gen[18]
+    SLICE_X12Y219        CARRY8 (Prop_CARRY8_SLICEL_DI[2]_CO[7])
+                                                      0.294     2.454 r  ABM/Carry_Chains_1/CARRY4_inst3_CARRY8/CO[7]
+                         net (fo=1, routed)           0.021     2.475    ABM/Carry_Chains_1/cout[23]
+    SLICE_X12Y220        CARRY8 (Prop_CARRY8_SLICEL_CI_O[5])
+                                                      0.159     2.634 r  ABM/Carry_Chains_1/CARRY4_inst5_CARRY8/O[5]
+                         net (fo=4, routed)           0.426     3.060    ABM/s1[33]
+    SLICE_X11Y223        LUT6 (Prop_G6LUT_SLICEL_I5_O)
+                                                      0.153     3.213 r  ABM/genblk37[33].fast_adder1_gen/O
+                         net (fo=1, routed)           0.463     3.676    ABM/Carry_Chains_2/gen[24]
+    SLICE_X11Y220        CARRY8 (Prop_CARRY8_SLICEL_DI[1]_CO[7])
+                                                      0.295     3.971 r  ABM/Carry_Chains_2/CARRY4_inst6_CARRY8/CO[7]
+                         net (fo=1, routed)           0.021     3.992    ABM/Carry_Chains_2/cout[31]
+    SLICE_X11Y221        CARRY8 (Prop_CARRY8_SLICEL_CI_O[6])
+                                                      0.125     4.117 r  ABM/Carry_Chains_2/CARRY4_inst8_CARRY8/O[6]
+                         net (fo=4, routed)           0.533     4.650    ABM/s2[46]
+    SLICE_X4Y220         LUT6 (Prop_F6LUT_SLICEL_I3_O)
+                                                      0.154     4.804 r  ABM/genblk50[46].fast_adder1_gen/O
+                         net (fo=1, routed)           0.342     5.146    ABM/Carry_Chains_5/gen[31]
+    SLICE_X5Y220         CARRY8 (Prop_CARRY8_SLICEL_DI[0]_CO[7])
+                                                      0.309     5.455 r  ABM/Carry_Chains_5/CARRY4_inst8_CARRY8/CO[7]
+                         net (fo=1, routed)           0.021     5.476    ABM/Carry_Chains_5/cout[39]
+    SLICE_X5Y221         CARRY8 (Prop_CARRY8_SLICEL_CI_O[4])
+                                                      0.128     5.604 r  ABM/Carry_Chains_5/CARRY4_inst10_CARRY8/O[4]
+                         net (fo=0)                   0.043     5.647    product[58]
+                                                                      r  product[58]
+  -------------------------------------------------------------------    -------------------
+
+Slack:                    inf
+  Source:                 a[1]
+                            (input port)
+  Destination:            product[57]
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Max at Slow Process Corner
+  Data Path Delay:        5.643ns  (logic 2.468ns (43.736%)  route 3.175ns (56.264%))
+  Logic Levels:           14  (CARRY8=9 LUT5=2 LUT6=3)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                                                      0.000     0.000 r  a[1]
+                         net (fo=24, unset)           0.000     0.000    ABM/Tri_a/genblk1[2].Tri_A_LUT/I0
+    SLICE_X7Y218         LUT5 (Prop_B5LUT_SLICEL_I0_O)
+                                                      0.192     0.192 r  ABM/Tri_a/genblk1[2].Tri_A_LUT/LUT5/O
+                         net (fo=1, routed)           0.000     0.192    ABM/Tri_a/gen[2]
+    SLICE_X7Y218         CARRY8 (Prop_CARRY8_SLICEL_DI[1]_CO[7])
+                                                      0.293     0.485 r  ABM/Tri_a/CARRY4_inst_CARRY8/CO[7]
+                         net (fo=1, routed)           0.021     0.506    ABM/Tri_a/cout[7]
+    SLICE_X7Y219         CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.024     0.530 r  ABM/Tri_a/CARRY4_inst1_CARRY8/CO[7]
+                         net (fo=1, routed)           0.021     0.551    ABM/Tri_a/cout[15]
+    SLICE_X7Y220         CARRY8 (Prop_CARRY8_SLICEL_CI_O[4])
+                                                      0.128     0.679 r  ABM/Tri_a/CARRY4_inst3_CARRY8/O[4]
+                         net (fo=10, routed)          0.946     1.625    ABM/tri_a[21]
+    SLICE_X13Y219        LUT6 (Prop_D6LUT_SLICEL_I5_O)
+                                                      0.035     1.660 r  ABM/genblk1[22].App_radix16_inst/O
+                         net (fo=2, routed)           0.317     1.977    ABM/genblk35[22].fast_adder0/I0
+    SLICE_X12Y219        LUT5 (Prop_C5LUT_SLICEL_I0_O)
+                                                      0.183     2.160 r  ABM/genblk35[22].fast_adder0/LUT5/O
+                         net (fo=1, routed)           0.000     2.160    ABM/Carry_Chains_1/gen[18]
+    SLICE_X12Y219        CARRY8 (Prop_CARRY8_SLICEL_DI[2]_CO[7])
+                                                      0.294     2.454 r  ABM/Carry_Chains_1/CARRY4_inst3_CARRY8/CO[7]
+                         net (fo=1, routed)           0.021     2.475    ABM/Carry_Chains_1/cout[23]
+    SLICE_X12Y220        CARRY8 (Prop_CARRY8_SLICEL_CI_O[5])
+                                                      0.159     2.634 r  ABM/Carry_Chains_1/CARRY4_inst5_CARRY8/O[5]
+                         net (fo=4, routed)           0.426     3.060    ABM/s1[33]
+    SLICE_X11Y223        LUT6 (Prop_G6LUT_SLICEL_I5_O)
+                                                      0.153     3.213 r  ABM/genblk37[33].fast_adder1_gen/O
+                         net (fo=1, routed)           0.463     3.676    ABM/Carry_Chains_2/gen[24]
+    SLICE_X11Y220        CARRY8 (Prop_CARRY8_SLICEL_DI[1]_CO[7])
+                                                      0.295     3.971 r  ABM/Carry_Chains_2/CARRY4_inst6_CARRY8/CO[7]
+                         net (fo=1, routed)           0.021     3.992    ABM/Carry_Chains_2/cout[31]
+    SLICE_X11Y221        CARRY8 (Prop_CARRY8_SLICEL_CI_O[6])
+                                                      0.125     4.117 r  ABM/Carry_Chains_2/CARRY4_inst8_CARRY8/O[6]
+                         net (fo=4, routed)           0.533     4.650    ABM/s2[46]
+    SLICE_X4Y220         LUT6 (Prop_F6LUT_SLICEL_I3_O)
+                                                      0.154     4.804 r  ABM/genblk50[46].fast_adder1_gen/O
+                         net (fo=1, routed)           0.342     5.146    ABM/Carry_Chains_5/gen[31]
+    SLICE_X5Y220         CARRY8 (Prop_CARRY8_SLICEL_DI[0]_CO[7])
+                                                      0.309     5.455 r  ABM/Carry_Chains_5/CARRY4_inst8_CARRY8/CO[7]
+                         net (fo=1, routed)           0.021     5.476    ABM/Carry_Chains_5/cout[39]
+    SLICE_X5Y221         CARRY8 (Prop_CARRY8_SLICEL_CI_O[3])
+                                                      0.124     5.600 r  ABM/Carry_Chains_5/CARRY4_inst10_CARRY8/O[3]
+                         net (fo=0)                   0.043     5.643    product[57]
+                                                                      r  product[57]
+  -------------------------------------------------------------------    -------------------
+
+Slack:                    inf
+  Source:                 a[1]
+                            (input port)
+  Destination:            product[55]
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Max at Slow Process Corner
+  Data Path Delay:        5.635ns  (logic 2.464ns (43.727%)  route 3.171ns (56.273%))
+  Logic Levels:           14  (CARRY8=9 LUT5=2 LUT6=3)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                                                      0.000     0.000 r  a[1]
+                         net (fo=24, unset)           0.000     0.000    ABM/Tri_a/genblk1[2].Tri_A_LUT/I0
+    SLICE_X7Y218         LUT5 (Prop_B5LUT_SLICEL_I0_O)
+                                                      0.192     0.192 r  ABM/Tri_a/genblk1[2].Tri_A_LUT/LUT5/O
+                         net (fo=1, routed)           0.000     0.192    ABM/Tri_a/gen[2]
+    SLICE_X7Y218         CARRY8 (Prop_CARRY8_SLICEL_DI[1]_CO[7])
+                                                      0.293     0.485 r  ABM/Tri_a/CARRY4_inst_CARRY8/CO[7]
+                         net (fo=1, routed)           0.021     0.506    ABM/Tri_a/cout[7]
+    SLICE_X7Y219         CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.024     0.530 r  ABM/Tri_a/CARRY4_inst1_CARRY8/CO[7]
+                         net (fo=1, routed)           0.021     0.551    ABM/Tri_a/cout[15]
+    SLICE_X7Y220         CARRY8 (Prop_CARRY8_SLICEL_CI_O[4])
+                                                      0.128     0.679 r  ABM/Tri_a/CARRY4_inst3_CARRY8/O[4]
+                         net (fo=10, routed)          0.946     1.625    ABM/tri_a[21]
+    SLICE_X13Y219        LUT6 (Prop_D6LUT_SLICEL_I5_O)
+                                                      0.035     1.660 r  ABM/genblk1[22].App_radix16_inst/O
+                         net (fo=2, routed)           0.317     1.977    ABM/genblk35[22].fast_adder0/I0
+    SLICE_X12Y219        LUT5 (Prop_C5LUT_SLICEL_I0_O)
+                                                      0.183     2.160 r  ABM/genblk35[22].fast_adder0/LUT5/O
+                         net (fo=1, routed)           0.000     2.160    ABM/Carry_Chains_1/gen[18]
+    SLICE_X12Y219        CARRY8 (Prop_CARRY8_SLICEL_DI[2]_CO[7])
+                                                      0.294     2.454 r  ABM/Carry_Chains_1/CARRY4_inst3_CARRY8/CO[7]
+                         net (fo=1, routed)           0.021     2.475    ABM/Carry_Chains_1/cout[23]
+    SLICE_X12Y220        CARRY8 (Prop_CARRY8_SLICEL_CI_O[5])
+                                                      0.159     2.634 r  ABM/Carry_Chains_1/CARRY4_inst5_CARRY8/O[5]
+                         net (fo=4, routed)           0.426     3.060    ABM/s1[33]
+    SLICE_X11Y223        LUT6 (Prop_G6LUT_SLICEL_I5_O)
+                                                      0.153     3.213 r  ABM/genblk37[33].fast_adder1_gen/O
+                         net (fo=1, routed)           0.463     3.676    ABM/Carry_Chains_2/gen[24]
+    SLICE_X11Y220        CARRY8 (Prop_CARRY8_SLICEL_DI[1]_CO[7])
+                                                      0.295     3.971 r  ABM/Carry_Chains_2/CARRY4_inst6_CARRY8/CO[7]
+                         net (fo=1, routed)           0.021     3.992    ABM/Carry_Chains_2/cout[31]
+    SLICE_X11Y221        CARRY8 (Prop_CARRY8_SLICEL_CI_O[6])
+                                                      0.125     4.117 r  ABM/Carry_Chains_2/CARRY4_inst8_CARRY8/O[6]
+                         net (fo=4, routed)           0.533     4.650    ABM/s2[46]
+    SLICE_X4Y220         LUT6 (Prop_F6LUT_SLICEL_I3_O)
+                                                      0.154     4.804 r  ABM/genblk50[46].fast_adder1_gen/O
+                         net (fo=1, routed)           0.342     5.146    ABM/Carry_Chains_5/gen[31]
+    SLICE_X5Y220         CARRY8 (Prop_CARRY8_SLICEL_DI[0]_CO[7])
+                                                      0.309     5.455 r  ABM/Carry_Chains_5/CARRY4_inst8_CARRY8/CO[7]
+                         net (fo=1, routed)           0.021     5.476    ABM/Carry_Chains_5/cout[39]
+    SLICE_X5Y221         CARRY8 (Prop_CARRY8_SLICEL_CI_O[1])
+                                                      0.120     5.596 r  ABM/Carry_Chains_5/CARRY4_inst10_CARRY8/O[1]
+                         net (fo=0)                   0.039     5.635    product[55]
+                                                                      r  product[55]
+  -------------------------------------------------------------------    -------------------
+
+Slack:                    inf
+  Source:                 a[1]
+                            (input port)
+  Destination:            product[56]
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Max at Slow Process Corner
+  Data Path Delay:        5.605ns  (logic 2.426ns (43.283%)  route 3.179ns (56.717%))
+  Logic Levels:           14  (CARRY8=9 LUT5=2 LUT6=3)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                                                      0.000     0.000 r  a[1]
+                         net (fo=24, unset)           0.000     0.000    ABM/Tri_a/genblk1[2].Tri_A_LUT/I0
+    SLICE_X7Y218         LUT5 (Prop_B5LUT_SLICEL_I0_O)
+                                                      0.192     0.192 r  ABM/Tri_a/genblk1[2].Tri_A_LUT/LUT5/O
+                         net (fo=1, routed)           0.000     0.192    ABM/Tri_a/gen[2]
+    SLICE_X7Y218         CARRY8 (Prop_CARRY8_SLICEL_DI[1]_CO[7])
+                                                      0.293     0.485 r  ABM/Tri_a/CARRY4_inst_CARRY8/CO[7]
+                         net (fo=1, routed)           0.021     0.506    ABM/Tri_a/cout[7]
+    SLICE_X7Y219         CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.024     0.530 r  ABM/Tri_a/CARRY4_inst1_CARRY8/CO[7]
+                         net (fo=1, routed)           0.021     0.551    ABM/Tri_a/cout[15]
+    SLICE_X7Y220         CARRY8 (Prop_CARRY8_SLICEL_CI_O[4])
+                                                      0.128     0.679 r  ABM/Tri_a/CARRY4_inst3_CARRY8/O[4]
+                         net (fo=10, routed)          0.946     1.625    ABM/tri_a[21]
+    SLICE_X13Y219        LUT6 (Prop_D6LUT_SLICEL_I5_O)
+                                                      0.035     1.660 r  ABM/genblk1[22].App_radix16_inst/O
+                         net (fo=2, routed)           0.317     1.977    ABM/genblk35[22].fast_adder0/I0
+    SLICE_X12Y219        LUT5 (Prop_C5LUT_SLICEL_I0_O)
+                                                      0.183     2.160 r  ABM/genblk35[22].fast_adder0/LUT5/O
+                         net (fo=1, routed)           0.000     2.160    ABM/Carry_Chains_1/gen[18]
+    SLICE_X12Y219        CARRY8 (Prop_CARRY8_SLICEL_DI[2]_CO[7])
+                                                      0.294     2.454 r  ABM/Carry_Chains_1/CARRY4_inst3_CARRY8/CO[7]
+                         net (fo=1, routed)           0.021     2.475    ABM/Carry_Chains_1/cout[23]
+    SLICE_X12Y220        CARRY8 (Prop_CARRY8_SLICEL_CI_O[5])
+                                                      0.159     2.634 r  ABM/Carry_Chains_1/CARRY4_inst5_CARRY8/O[5]
+                         net (fo=4, routed)           0.426     3.060    ABM/s1[33]
+    SLICE_X11Y223        LUT6 (Prop_G6LUT_SLICEL_I5_O)
+                                                      0.153     3.213 r  ABM/genblk37[33].fast_adder1_gen/O
+                         net (fo=1, routed)           0.463     3.676    ABM/Carry_Chains_2/gen[24]
+    SLICE_X11Y220        CARRY8 (Prop_CARRY8_SLICEL_DI[1]_CO[7])
+                                                      0.295     3.971 r  ABM/Carry_Chains_2/CARRY4_inst6_CARRY8/CO[7]
+                         net (fo=1, routed)           0.021     3.992    ABM/Carry_Chains_2/cout[31]
+    SLICE_X11Y221        CARRY8 (Prop_CARRY8_SLICEL_CI_O[6])
+                                                      0.125     4.117 r  ABM/Carry_Chains_2/CARRY4_inst8_CARRY8/O[6]
+                         net (fo=4, routed)           0.533     4.650    ABM/s2[46]
+    SLICE_X4Y220         LUT6 (Prop_F6LUT_SLICEL_I3_O)
+                                                      0.154     4.804 r  ABM/genblk50[46].fast_adder1_gen/O
+                         net (fo=1, routed)           0.342     5.146    ABM/Carry_Chains_5/gen[31]
+    SLICE_X5Y220         CARRY8 (Prop_CARRY8_SLICEL_DI[0]_CO[7])
+                                                      0.309     5.455 r  ABM/Carry_Chains_5/CARRY4_inst8_CARRY8/CO[7]
+                         net (fo=1, routed)           0.021     5.476    ABM/Carry_Chains_5/cout[39]
+    SLICE_X5Y221         CARRY8 (Prop_CARRY8_SLICEL_CI_O[2])
+                                                      0.082     5.558 r  ABM/Carry_Chains_5/CARRY4_inst10_CARRY8/O[2]
+                         net (fo=0)                   0.047     5.605    product[56]
+                                                                      r  product[56]
+  -------------------------------------------------------------------    -------------------
+
+Slack:                    inf
+  Source:                 a[1]
+                            (input port)
+  Destination:            product[54]
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Max at Slow Process Corner
+  Data Path Delay:        5.604ns  (logic 2.435ns (43.451%)  route 3.169ns (56.549%))
+  Logic Levels:           14  (CARRY8=9 LUT5=2 LUT6=3)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                                                      0.000     0.000 r  a[1]
+                         net (fo=24, unset)           0.000     0.000    ABM/Tri_a/genblk1[2].Tri_A_LUT/I0
+    SLICE_X7Y218         LUT5 (Prop_B5LUT_SLICEL_I0_O)
+                                                      0.192     0.192 r  ABM/Tri_a/genblk1[2].Tri_A_LUT/LUT5/O
+                         net (fo=1, routed)           0.000     0.192    ABM/Tri_a/gen[2]
+    SLICE_X7Y218         CARRY8 (Prop_CARRY8_SLICEL_DI[1]_CO[7])
+                                                      0.293     0.485 r  ABM/Tri_a/CARRY4_inst_CARRY8/CO[7]
+                         net (fo=1, routed)           0.021     0.506    ABM/Tri_a/cout[7]
+    SLICE_X7Y219         CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.024     0.530 r  ABM/Tri_a/CARRY4_inst1_CARRY8/CO[7]
+                         net (fo=1, routed)           0.021     0.551    ABM/Tri_a/cout[15]
+    SLICE_X7Y220         CARRY8 (Prop_CARRY8_SLICEL_CI_O[4])
+                                                      0.128     0.679 r  ABM/Tri_a/CARRY4_inst3_CARRY8/O[4]
+                         net (fo=10, routed)          0.946     1.625    ABM/tri_a[21]
+    SLICE_X13Y219        LUT6 (Prop_D6LUT_SLICEL_I5_O)
+                                                      0.035     1.660 r  ABM/genblk1[22].App_radix16_inst/O
+                         net (fo=2, routed)           0.317     1.977    ABM/genblk35[22].fast_adder0/I0
+    SLICE_X12Y219        LUT5 (Prop_C5LUT_SLICEL_I0_O)
+                                                      0.183     2.160 r  ABM/genblk35[22].fast_adder0/LUT5/O
+                         net (fo=1, routed)           0.000     2.160    ABM/Carry_Chains_1/gen[18]
+    SLICE_X12Y219        CARRY8 (Prop_CARRY8_SLICEL_DI[2]_CO[7])
+                                                      0.294     2.454 r  ABM/Carry_Chains_1/CARRY4_inst3_CARRY8/CO[7]
+                         net (fo=1, routed)           0.021     2.475    ABM/Carry_Chains_1/cout[23]
+    SLICE_X12Y220        CARRY8 (Prop_CARRY8_SLICEL_CI_O[5])
+                                                      0.159     2.634 r  ABM/Carry_Chains_1/CARRY4_inst5_CARRY8/O[5]
+                         net (fo=4, routed)           0.426     3.060    ABM/s1[33]
+    SLICE_X11Y223        LUT6 (Prop_G6LUT_SLICEL_I5_O)
+                                                      0.153     3.213 r  ABM/genblk37[33].fast_adder1_gen/O
+                         net (fo=1, routed)           0.463     3.676    ABM/Carry_Chains_2/gen[24]
+    SLICE_X11Y220        CARRY8 (Prop_CARRY8_SLICEL_DI[1]_CO[7])
+                                                      0.295     3.971 r  ABM/Carry_Chains_2/CARRY4_inst6_CARRY8/CO[7]
+                         net (fo=1, routed)           0.021     3.992    ABM/Carry_Chains_2/cout[31]
+    SLICE_X11Y221        CARRY8 (Prop_CARRY8_SLICEL_CI_O[6])
+                                                      0.125     4.117 r  ABM/Carry_Chains_2/CARRY4_inst8_CARRY8/O[6]
+                         net (fo=4, routed)           0.533     4.650    ABM/s2[46]
+    SLICE_X4Y220         LUT6 (Prop_F6LUT_SLICEL_I3_O)
+                                                      0.154     4.804 r  ABM/genblk50[46].fast_adder1_gen/O
+                         net (fo=1, routed)           0.342     5.146    ABM/Carry_Chains_5/gen[31]
+    SLICE_X5Y220         CARRY8 (Prop_CARRY8_SLICEL_DI[0]_CO[7])
+                                                      0.309     5.455 r  ABM/Carry_Chains_5/CARRY4_inst8_CARRY8/CO[7]
+                         net (fo=1, routed)           0.021     5.476    ABM/Carry_Chains_5/cout[39]
+    SLICE_X5Y221         CARRY8 (Prop_CARRY8_SLICEL_CI_O[0])
+                                                      0.091     5.567 r  ABM/Carry_Chains_5/CARRY4_inst10_CARRY8/O[0]
+                         net (fo=0)                   0.037     5.604    product[54]
+                                                                      r  product[54]
+  -------------------------------------------------------------------    -------------------
+
+
+
+

@@ -1,0 +1,6 @@
+Elapsed clock time [H:MM:SS (secs)]: 0:00:13 (13)
+Elapsed process time unvailable on Windows
+engine_0 (smtbmc bitwuzla) returned FAIL
+counterexample trace: engine_0\trace.vcd
+counterexample trace: engine_0\trace.yw
+  failed assertion miter._witness_.check_F2_A2_vs_A4_PIPE2_miter_v_11_assert_2072 at F2_A2_vs_A4_PIPE2_miter.v:11.26-11.45 step 3

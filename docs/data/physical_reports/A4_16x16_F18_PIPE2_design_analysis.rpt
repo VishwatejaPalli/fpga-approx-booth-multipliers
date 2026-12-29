@@ -1,0 +1,88 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2026.1 (win64) Build 6511674 Tue Jun 16 11:02:23 MDT 2026
+| Date         : Tue Dec 22 21:45:11 2026
+| Host         : Vishwateja running 64-bit major release  (build 9200)
+| Command      : report_design_analysis -timing -congestion -logic_level_distribution -file C:/Users/palli/Music/ABM_Vivado_Projects/docs/data/physical_reports/A4_16x16_F18_PIPE2_design_analysis.rpt
+| Design       : top
+| Device       : xcvu065
+| Design State : Routed
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Report Design Analysis
+
+Table of Contents
+-----------------
+1. Setup Path Characteristics 1-1
+2. Logic Level Distribution
+3. Placer Final Level Congestion Reporting
+4. Router Initial Congestion
+
+1. Setup Path Characteristics 1-1
+---------------------------------
+
++---------------------------+---------------------------------------------------------------------------+
+|      Characteristics      |                                  Path #1                                  |
++---------------------------+---------------------------------------------------------------------------+
+| Requirement               | 3.000                                                                     |
+| Path Delay                | 2.456                                                                     |
+| Logic Delay               | 1.435(59%)                                                                |
+| Net Delay                 | 1.021(41%)                                                                |
+| Clock Skew                | -0.005                                                                    |
+| Slack                     | 0.551                                                                     |
+| Clock Uncertainty         | 0.035                                                                     |
+| Clock Relationship        | Safely Timed                                                              |
+| Clock Delay Group         | Same Clock                                                                |
+| Logic Levels              | 7                                                                         |
+| Routes                    | 3                                                                         |
+| Logical Path              | FDRE/C-(15)-LUT5-(1)-CARRY8-CARRY8-LUT6-(3)-LUT6-(1)-CARRY8-CARRY8-FDRE/D |
+| Start Point Clock         | clk                                                                       |
+| End Point Clock           | clk                                                                       |
+| DSP Block                 | None                                                                      |
+| RAM Registers             | None-None                                                                 |
+| IO Crossings              | 0                                                                         |
+| Config Crossings          | 0                                                                         |
+| SLR Crossings             | 0                                                                         |
+| PBlocks                   | 0                                                                         |
+| High Fanout               | 15                                                                        |
+| ASYNC REG                 | 0                                                                         |
+| Dont Touch                | 0                                                                         |
+| Mark Debug                | 0                                                                         |
+| Start Point Pin Primitive | FDRE/C                                                                    |
+| End Point Pin Primitive   | FDRE/D                                                                    |
+| Start Point Pin           | a_r_reg[3]/C                                                              |
+| End Point Pin             | S_r_reg[27]/D                                                             |
++---------------------------+---------------------------------------------------------------------------+
+* Bounding box calculated as % of dimensions for the target device (2762, 620)
+
+
+2. Logic Level Distribution
+---------------------------
+
++-----------------+-------------+----+---+----+----+----+---+---+---+
+| End Point Clock | Requirement |  0 | 1 |  2 |  3 |  4 | 5 | 6 | 7 |
++-----------------+-------------+----+---+----+----+----+---+---+---+
+| clk             | 3.000ns     | 10 | 8 | 15 | 24 | 15 | 8 | 8 | 8 |
++-----------------+-------------+----+---+----+----+----+---+---+---+
+* Columns represent the logic levels per end point clock
+** Distribution is for top worst 96 paths
+
+
+3. Placer Final Level Congestion Reporting
+------------------------------------------
+
++-----------+------+-------+------------+--------+---------------+----------------+-----+--------+------+------+------+------+-----+-------+-----+------------+
+| Direction | Type | Level | Congestion | Window | Combined LUTs | Avg LUT Inputs | LUT | LUTRAM | Flop | MUXF | RAMB | URAM | DSP | CARRY | SRL | Cell Names |
++-----------+------+-------+------------+--------+---------------+----------------+-----+--------+------+------+------+------+-----+-------+-----+------------+
+* No congestion windows are found above level 5
+
+
+4. Router Initial Congestion
+----------------------------
+
++-----------+------+-------+--------+---------------+----------------+-----+--------+------+------+------+------+-----+-------+-----+------------+-------------+
+| Direction | Type | Level | Window | Combined LUTs | Avg LUT Inputs | LUT | LUTRAM | Flop | MUXF | RAMB | URAM | DSP | CARRY | SRL | Cell Names | Sub Windows |
++-----------+------+-------+--------+---------------+----------------+-----+--------+------+------+------+------+-----+-------+-----+------------+-------------+
+* No effective congestion windows are found above level 5
+
+

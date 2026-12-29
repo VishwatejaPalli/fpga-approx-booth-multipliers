@@ -1,0 +1,32 @@
+[options]
+mode bmc
+depth 8
+timeout 300
+
+[engines]
+smtbmc bitwuzla
+
+[script]
+read_verilog -sv "C:/Users/palli/Music/ABM_Vivado_Projects/v2/speed_optimization/A2_16x16_F18_CARRY8/rtl/Acc_Radix8_16.v" "C:/Users/palli/Music/ABM_Vivado_Projects/v2/speed_optimization/A2_16x16_F18_CARRY8/rtl/Approxi_Mult_16.v" "C:/Users/palli/Music/ABM_Vivado_Projects/v2/speed_optimization/A2_16x16_F18_CARRY8/rtl/Carry_Chains_1_16.v" "C:/Users/palli/Music/ABM_Vivado_Projects/v2/speed_optimization/A2_16x16_F18_CARRY8/rtl/Carry_Chains_2_16.v" "C:/Users/palli/Music/ABM_Vivado_Projects/v2/speed_optimization/A2_16x16_F18_CARRY8/rtl/top.v" "C:/Users/palli/Music/ABM_Vivado_Projects/v2/speed_optimization/A2_16x16_F18_CARRY8/rtl/Triple_A_Generation_16.v" "C:/Users/palli/oss-cad-suite/share/yosys/xilinx/cells_sim.v"
+hierarchy -check -top top
+flatten
+proc; opt_expr; opt_clean
+rename top gold_top
+design -stash gold_d
+
+design -reset
+read_verilog -sv "C:/Users/palli/Music/ABM_Vivado_Projects/v2/speed_optimization/A4_16x16_F18_PIPE2/rtl/Acc_Radix8_16.v" "C:/Users/palli/Music/ABM_Vivado_Projects/v2/speed_optimization/A4_16x16_F18_PIPE2/rtl/Approxi_Mult_16.v" "C:/Users/palli/Music/ABM_Vivado_Projects/v2/speed_optimization/A4_16x16_F18_PIPE2/rtl/Carry_Chains_1_16.v" "C:/Users/palli/Music/ABM_Vivado_Projects/v2/speed_optimization/A4_16x16_F18_PIPE2/rtl/Carry_Chains_2_16.v" "C:/Users/palli/Music/ABM_Vivado_Projects/v2/speed_optimization/A4_16x16_F18_PIPE2/rtl/top.v" "C:/Users/palli/Music/ABM_Vivado_Projects/v2/speed_optimization/A4_16x16_F18_PIPE2/rtl/Triple_A_Generation_16.v" "C:/Users/palli/oss-cad-suite/share/yosys/xilinx/cells_sim.v"
+hierarchy -check -top top
+flatten
+proc; opt_expr; opt_clean
+rename top gate_top
+design -stash gate_d
+
+design -reset
+design -copy-from gold_d -as gold_top gold_top
+design -copy-from gate_d -as gate_top gate_top
+read_verilog -formal F2_A2_vs_A4_PIPE2_miter.v
+prep -top miter
+
+[files]
+C:/Users/palli/Music/ABM_Vivado_Projects/formal_equiv/proofs/F2_v1_architectures/F2_A2_vs_A4_PIPE2_miter.v

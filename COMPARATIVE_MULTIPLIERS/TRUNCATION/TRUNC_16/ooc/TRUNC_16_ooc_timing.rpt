@@ -1,0 +1,389 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version      : Vivado v.2026.1 (win64) Build 6511674 Tue Jun 16 11:02:23 MDT 2026
+| Date              : Wed Dec 23 23:14:38 2026
+| Host              : Vishwateja running 64-bit major release  (build 9200)
+| Command           : report_timing -delay_type max -from [all_inputs] -to [all_outputs] -max_paths 10 -file C:/Users/palli/Music/ABM_Vivado_Projects/COMPARATIVE_MULTIPLIERS/TRUNCATION/TRUNC_16/ooc/TRUNC_16_ooc_timing.rpt
+| Design            : top
+| Device            : xcvu065-ffvc1517
+| Speed File        : -3  PRODUCTION 1.27 12-04-2018
+| Design State      : Routed
+| Temperature Grade : E
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack:                    inf
+  Source:                 b[4]
+                            (input port)
+  Destination:            product[30]
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Max at Slow Process Corner
+  Data Path Delay:        2.735ns  (logic 1.319ns (48.227%)  route 1.416ns (51.773%))
+  Logic Levels:           7  (CARRY8=2 LUT3=1 LUT5=3 LUT6=1)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                                                      0.000     0.000 r  b[4]
+                         net (fo=9, unset)            0.000     0.000    u_dut/b[3]
+    SLICE_X1Y152         LUT6 (Prop_F6LUT_SLICEM_I0_O)
+                                                      0.168     0.168 f  u_dut/product[16]_INST_0_i_4/O
+                         net (fo=3, routed)           0.286     0.454    u_dut/l1_s1__6[16]
+    SLICE_X1Y152         LUT5 (Prop_B6LUT_SLICEM_I4_O)
+                                                      0.167     0.621 r  u_dut/product_carry_i_110/O
+                         net (fo=3, routed)           0.149     0.770    u_dut/product_carry_i_110_n_0
+    SLICE_X1Y151         LUT5 (Prop_B5LUT_SLICEM_I2_O)
+                                                      0.194     0.964 r  u_dut/product_carry_i_72__0/O
+                         net (fo=2, routed)           0.286     1.250    u_dut/l4_c0__27[18]
+    SLICE_X1Y151         LUT5 (Prop_C6LUT_SLICEM_I0_O)
+                                                      0.167     1.417 r  u_dut/product_carry_i_28__0/O
+                         net (fo=3, routed)           0.150     1.567    u_dut/product_carry_i_28__0_n_0
+    SLICE_X1Y153         LUT3 (Prop_F6LUT_SLICEM_I0_O)
+                                                      0.168     1.735 r  u_dut/product_carry_i_6/O
+                         net (fo=1, routed)           0.481     2.216    u_dut/l6_s0__13[19]
+    SLICE_X1Y154         CARRY8 (Prop_CARRY8_SLICEM_DI[2]_CO[7])
+                                                      0.296     2.512 r  u_dut/product_carry/CO[7]
+                         net (fo=1, routed)           0.021     2.533    u_dut/product_carry_n_0
+    SLICE_X1Y155         CARRY8 (Prop_CARRY8_SLICEM_CI_O[5])
+                                                      0.159     2.692 r  u_dut/product_carry__0/O[5]
+                         net (fo=0)                   0.043     2.735    product[30]
+                                                                      r  product[30]
+  -------------------------------------------------------------------    -------------------
+
+Slack:                    inf
+  Source:                 b[4]
+                            (input port)
+  Destination:            product[31]
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Max at Slow Process Corner
+  Data Path Delay:        2.706ns  (logic 1.285ns (47.487%)  route 1.421ns (52.513%))
+  Logic Levels:           7  (CARRY8=2 LUT3=1 LUT5=3 LUT6=1)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                                                      0.000     0.000 r  b[4]
+                         net (fo=9, unset)            0.000     0.000    u_dut/b[3]
+    SLICE_X1Y152         LUT6 (Prop_F6LUT_SLICEM_I0_O)
+                                                      0.168     0.168 f  u_dut/product[16]_INST_0_i_4/O
+                         net (fo=3, routed)           0.286     0.454    u_dut/l1_s1__6[16]
+    SLICE_X1Y152         LUT5 (Prop_B6LUT_SLICEM_I4_O)
+                                                      0.167     0.621 r  u_dut/product_carry_i_110/O
+                         net (fo=3, routed)           0.149     0.770    u_dut/product_carry_i_110_n_0
+    SLICE_X1Y151         LUT5 (Prop_B5LUT_SLICEM_I2_O)
+                                                      0.194     0.964 r  u_dut/product_carry_i_72__0/O
+                         net (fo=2, routed)           0.286     1.250    u_dut/l4_c0__27[18]
+    SLICE_X1Y151         LUT5 (Prop_C6LUT_SLICEM_I0_O)
+                                                      0.167     1.417 r  u_dut/product_carry_i_28__0/O
+                         net (fo=3, routed)           0.150     1.567    u_dut/product_carry_i_28__0_n_0
+    SLICE_X1Y153         LUT3 (Prop_F6LUT_SLICEM_I0_O)
+                                                      0.168     1.735 r  u_dut/product_carry_i_6/O
+                         net (fo=1, routed)           0.481     2.216    u_dut/l6_s0__13[19]
+    SLICE_X1Y154         CARRY8 (Prop_CARRY8_SLICEM_DI[2]_CO[7])
+                                                      0.296     2.512 r  u_dut/product_carry/CO[7]
+                         net (fo=1, routed)           0.021     2.533    u_dut/product_carry_n_0
+    SLICE_X1Y155         CARRY8 (Prop_CARRY8_SLICEM_CI_O[6])
+                                                      0.125     2.658 r  u_dut/product_carry__0/O[6]
+                         net (fo=0)                   0.048     2.706    product[31]
+                                                                      r  product[31]
+  -------------------------------------------------------------------    -------------------
+
+Slack:                    inf
+  Source:                 b[4]
+                            (input port)
+  Destination:            product[29]
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Max at Slow Process Corner
+  Data Path Delay:        2.705ns  (logic 1.288ns (47.616%)  route 1.417ns (52.384%))
+  Logic Levels:           7  (CARRY8=2 LUT3=1 LUT5=3 LUT6=1)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                                                      0.000     0.000 r  b[4]
+                         net (fo=9, unset)            0.000     0.000    u_dut/b[3]
+    SLICE_X1Y152         LUT6 (Prop_F6LUT_SLICEM_I0_O)
+                                                      0.168     0.168 f  u_dut/product[16]_INST_0_i_4/O
+                         net (fo=3, routed)           0.286     0.454    u_dut/l1_s1__6[16]
+    SLICE_X1Y152         LUT5 (Prop_B6LUT_SLICEM_I4_O)
+                                                      0.167     0.621 r  u_dut/product_carry_i_110/O
+                         net (fo=3, routed)           0.149     0.770    u_dut/product_carry_i_110_n_0
+    SLICE_X1Y151         LUT5 (Prop_B5LUT_SLICEM_I2_O)
+                                                      0.194     0.964 r  u_dut/product_carry_i_72__0/O
+                         net (fo=2, routed)           0.286     1.250    u_dut/l4_c0__27[18]
+    SLICE_X1Y151         LUT5 (Prop_C6LUT_SLICEM_I0_O)
+                                                      0.167     1.417 r  u_dut/product_carry_i_28__0/O
+                         net (fo=3, routed)           0.150     1.567    u_dut/product_carry_i_28__0_n_0
+    SLICE_X1Y153         LUT3 (Prop_F6LUT_SLICEM_I0_O)
+                                                      0.168     1.735 r  u_dut/product_carry_i_6/O
+                         net (fo=1, routed)           0.481     2.216    u_dut/l6_s0__13[19]
+    SLICE_X1Y154         CARRY8 (Prop_CARRY8_SLICEM_DI[2]_CO[7])
+                                                      0.296     2.512 r  u_dut/product_carry/CO[7]
+                         net (fo=1, routed)           0.021     2.533    u_dut/product_carry_n_0
+    SLICE_X1Y155         CARRY8 (Prop_CARRY8_SLICEM_CI_O[4])
+                                                      0.128     2.661 r  u_dut/product_carry__0/O[4]
+                         net (fo=0)                   0.044     2.705    product[29]
+                                                                      r  product[29]
+  -------------------------------------------------------------------    -------------------
+
+Slack:                    inf
+  Source:                 b[4]
+                            (input port)
+  Destination:            product[28]
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Max at Slow Process Corner
+  Data Path Delay:        2.700ns  (logic 1.284ns (47.556%)  route 1.416ns (52.444%))
+  Logic Levels:           7  (CARRY8=2 LUT3=1 LUT5=3 LUT6=1)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                                                      0.000     0.000 r  b[4]
+                         net (fo=9, unset)            0.000     0.000    u_dut/b[3]
+    SLICE_X1Y152         LUT6 (Prop_F6LUT_SLICEM_I0_O)
+                                                      0.168     0.168 f  u_dut/product[16]_INST_0_i_4/O
+                         net (fo=3, routed)           0.286     0.454    u_dut/l1_s1__6[16]
+    SLICE_X1Y152         LUT5 (Prop_B6LUT_SLICEM_I4_O)
+                                                      0.167     0.621 r  u_dut/product_carry_i_110/O
+                         net (fo=3, routed)           0.149     0.770    u_dut/product_carry_i_110_n_0
+    SLICE_X1Y151         LUT5 (Prop_B5LUT_SLICEM_I2_O)
+                                                      0.194     0.964 r  u_dut/product_carry_i_72__0/O
+                         net (fo=2, routed)           0.286     1.250    u_dut/l4_c0__27[18]
+    SLICE_X1Y151         LUT5 (Prop_C6LUT_SLICEM_I0_O)
+                                                      0.167     1.417 r  u_dut/product_carry_i_28__0/O
+                         net (fo=3, routed)           0.150     1.567    u_dut/product_carry_i_28__0_n_0
+    SLICE_X1Y153         LUT3 (Prop_F6LUT_SLICEM_I0_O)
+                                                      0.168     1.735 r  u_dut/product_carry_i_6/O
+                         net (fo=1, routed)           0.481     2.216    u_dut/l6_s0__13[19]
+    SLICE_X1Y154         CARRY8 (Prop_CARRY8_SLICEM_DI[2]_CO[7])
+                                                      0.296     2.512 r  u_dut/product_carry/CO[7]
+                         net (fo=1, routed)           0.021     2.533    u_dut/product_carry_n_0
+    SLICE_X1Y155         CARRY8 (Prop_CARRY8_SLICEM_CI_O[3])
+                                                      0.124     2.657 r  u_dut/product_carry__0/O[3]
+                         net (fo=0)                   0.043     2.700    product[28]
+                                                                      r  product[28]
+  -------------------------------------------------------------------    -------------------
+
+Slack:                    inf
+  Source:                 b[4]
+                            (input port)
+  Destination:            product[26]
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Max at Slow Process Corner
+  Data Path Delay:        2.693ns  (logic 1.280ns (47.531%)  route 1.413ns (52.469%))
+  Logic Levels:           7  (CARRY8=2 LUT3=1 LUT5=3 LUT6=1)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                                                      0.000     0.000 r  b[4]
+                         net (fo=9, unset)            0.000     0.000    u_dut/b[3]
+    SLICE_X1Y152         LUT6 (Prop_F6LUT_SLICEM_I0_O)
+                                                      0.168     0.168 f  u_dut/product[16]_INST_0_i_4/O
+                         net (fo=3, routed)           0.286     0.454    u_dut/l1_s1__6[16]
+    SLICE_X1Y152         LUT5 (Prop_B6LUT_SLICEM_I4_O)
+                                                      0.167     0.621 r  u_dut/product_carry_i_110/O
+                         net (fo=3, routed)           0.149     0.770    u_dut/product_carry_i_110_n_0
+    SLICE_X1Y151         LUT5 (Prop_B5LUT_SLICEM_I2_O)
+                                                      0.194     0.964 r  u_dut/product_carry_i_72__0/O
+                         net (fo=2, routed)           0.286     1.250    u_dut/l4_c0__27[18]
+    SLICE_X1Y151         LUT5 (Prop_C6LUT_SLICEM_I0_O)
+                                                      0.167     1.417 r  u_dut/product_carry_i_28__0/O
+                         net (fo=3, routed)           0.150     1.567    u_dut/product_carry_i_28__0_n_0
+    SLICE_X1Y153         LUT3 (Prop_F6LUT_SLICEM_I0_O)
+                                                      0.168     1.735 r  u_dut/product_carry_i_6/O
+                         net (fo=1, routed)           0.481     2.216    u_dut/l6_s0__13[19]
+    SLICE_X1Y154         CARRY8 (Prop_CARRY8_SLICEM_DI[2]_CO[7])
+                                                      0.296     2.512 r  u_dut/product_carry/CO[7]
+                         net (fo=1, routed)           0.021     2.533    u_dut/product_carry_n_0
+    SLICE_X1Y155         CARRY8 (Prop_CARRY8_SLICEM_CI_O[1])
+                                                      0.120     2.653 r  u_dut/product_carry__0/O[1]
+                         net (fo=0)                   0.040     2.693    product[26]
+                                                                      r  product[26]
+  -------------------------------------------------------------------    -------------------
+
+Slack:                    inf
+  Source:                 b[4]
+                            (input port)
+  Destination:            product[25]
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Max at Slow Process Corner
+  Data Path Delay:        2.668ns  (logic 1.251ns (46.889%)  route 1.417ns (53.111%))
+  Logic Levels:           7  (CARRY8=2 LUT3=1 LUT5=3 LUT6=1)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                                                      0.000     0.000 r  b[4]
+                         net (fo=9, unset)            0.000     0.000    u_dut/b[3]
+    SLICE_X1Y152         LUT6 (Prop_F6LUT_SLICEM_I0_O)
+                                                      0.168     0.168 f  u_dut/product[16]_INST_0_i_4/O
+                         net (fo=3, routed)           0.286     0.454    u_dut/l1_s1__6[16]
+    SLICE_X1Y152         LUT5 (Prop_B6LUT_SLICEM_I4_O)
+                                                      0.167     0.621 r  u_dut/product_carry_i_110/O
+                         net (fo=3, routed)           0.149     0.770    u_dut/product_carry_i_110_n_0
+    SLICE_X1Y151         LUT5 (Prop_B5LUT_SLICEM_I2_O)
+                                                      0.194     0.964 r  u_dut/product_carry_i_72__0/O
+                         net (fo=2, routed)           0.286     1.250    u_dut/l4_c0__27[18]
+    SLICE_X1Y151         LUT5 (Prop_C6LUT_SLICEM_I0_O)
+                                                      0.167     1.417 r  u_dut/product_carry_i_28__0/O
+                         net (fo=3, routed)           0.150     1.567    u_dut/product_carry_i_28__0_n_0
+    SLICE_X1Y153         LUT3 (Prop_F6LUT_SLICEM_I0_O)
+                                                      0.168     1.735 r  u_dut/product_carry_i_6/O
+                         net (fo=1, routed)           0.481     2.216    u_dut/l6_s0__13[19]
+    SLICE_X1Y154         CARRY8 (Prop_CARRY8_SLICEM_DI[2]_CO[7])
+                                                      0.296     2.512 r  u_dut/product_carry/CO[7]
+                         net (fo=1, routed)           0.021     2.533    u_dut/product_carry_n_0
+    SLICE_X1Y155         CARRY8 (Prop_CARRY8_SLICEM_CI_O[0])
+                                                      0.091     2.624 r  u_dut/product_carry__0/O[0]
+                         net (fo=0)                   0.044     2.668    product[25]
+                                                                      r  product[25]
+  -------------------------------------------------------------------    -------------------
+
+Slack:                    inf
+  Source:                 b[4]
+                            (input port)
+  Destination:            product[27]
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Max at Slow Process Corner
+  Data Path Delay:        2.662ns  (logic 1.242ns (46.657%)  route 1.420ns (53.343%))
+  Logic Levels:           7  (CARRY8=2 LUT3=1 LUT5=3 LUT6=1)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                                                      0.000     0.000 r  b[4]
+                         net (fo=9, unset)            0.000     0.000    u_dut/b[3]
+    SLICE_X1Y152         LUT6 (Prop_F6LUT_SLICEM_I0_O)
+                                                      0.168     0.168 f  u_dut/product[16]_INST_0_i_4/O
+                         net (fo=3, routed)           0.286     0.454    u_dut/l1_s1__6[16]
+    SLICE_X1Y152         LUT5 (Prop_B6LUT_SLICEM_I4_O)
+                                                      0.167     0.621 r  u_dut/product_carry_i_110/O
+                         net (fo=3, routed)           0.149     0.770    u_dut/product_carry_i_110_n_0
+    SLICE_X1Y151         LUT5 (Prop_B5LUT_SLICEM_I2_O)
+                                                      0.194     0.964 r  u_dut/product_carry_i_72__0/O
+                         net (fo=2, routed)           0.286     1.250    u_dut/l4_c0__27[18]
+    SLICE_X1Y151         LUT5 (Prop_C6LUT_SLICEM_I0_O)
+                                                      0.167     1.417 r  u_dut/product_carry_i_28__0/O
+                         net (fo=3, routed)           0.150     1.567    u_dut/product_carry_i_28__0_n_0
+    SLICE_X1Y153         LUT3 (Prop_F6LUT_SLICEM_I0_O)
+                                                      0.168     1.735 r  u_dut/product_carry_i_6/O
+                         net (fo=1, routed)           0.481     2.216    u_dut/l6_s0__13[19]
+    SLICE_X1Y154         CARRY8 (Prop_CARRY8_SLICEM_DI[2]_CO[7])
+                                                      0.296     2.512 r  u_dut/product_carry/CO[7]
+                         net (fo=1, routed)           0.021     2.533    u_dut/product_carry_n_0
+    SLICE_X1Y155         CARRY8 (Prop_CARRY8_SLICEM_CI_O[2])
+                                                      0.082     2.615 r  u_dut/product_carry__0/O[2]
+                         net (fo=0)                   0.047     2.662    product[27]
+                                                                      r  product[27]
+  -------------------------------------------------------------------    -------------------
+
+Slack:                    inf
+  Source:                 b[4]
+                            (input port)
+  Destination:            product[24]
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Max at Slow Process Corner
+  Data Path Delay:        2.515ns  (logic 1.119ns (44.493%)  route 1.396ns (55.507%))
+  Logic Levels:           6  (CARRY8=1 LUT3=1 LUT5=3 LUT6=1)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                                                      0.000     0.000 r  b[4]
+                         net (fo=9, unset)            0.000     0.000    u_dut/b[3]
+    SLICE_X1Y152         LUT6 (Prop_F6LUT_SLICEM_I0_O)
+                                                      0.168     0.168 f  u_dut/product[16]_INST_0_i_4/O
+                         net (fo=3, routed)           0.286     0.454    u_dut/l1_s1__6[16]
+    SLICE_X1Y152         LUT5 (Prop_B6LUT_SLICEM_I4_O)
+                                                      0.167     0.621 r  u_dut/product_carry_i_110/O
+                         net (fo=3, routed)           0.149     0.770    u_dut/product_carry_i_110_n_0
+    SLICE_X1Y151         LUT5 (Prop_B5LUT_SLICEM_I2_O)
+                                                      0.194     0.964 r  u_dut/product_carry_i_72__0/O
+                         net (fo=2, routed)           0.286     1.250    u_dut/l4_c0__27[18]
+    SLICE_X1Y151         LUT5 (Prop_C6LUT_SLICEM_I0_O)
+                                                      0.167     1.417 r  u_dut/product_carry_i_28__0/O
+                         net (fo=3, routed)           0.150     1.567    u_dut/product_carry_i_28__0_n_0
+    SLICE_X1Y153         LUT3 (Prop_F6LUT_SLICEM_I0_O)
+                                                      0.168     1.735 r  u_dut/product_carry_i_6/O
+                         net (fo=1, routed)           0.481     2.216    u_dut/l6_s0__13[19]
+    SLICE_X1Y154         CARRY8 (Prop_CARRY8_SLICEM_DI[2]_O[7])
+                                                      0.255     2.471 r  u_dut/product_carry/O[7]
+                         net (fo=0)                   0.044     2.515    product[24]
+                                                                      r  product[24]
+  -------------------------------------------------------------------    -------------------
+
+Slack:                    inf
+  Source:                 b[4]
+                            (input port)
+  Destination:            product[22]
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Max at Slow Process Corner
+  Data Path Delay:        2.505ns  (logic 1.110ns (44.311%)  route 1.395ns (55.689%))
+  Logic Levels:           6  (CARRY8=1 LUT3=1 LUT5=3 LUT6=1)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                                                      0.000     0.000 r  b[4]
+                         net (fo=9, unset)            0.000     0.000    u_dut/b[3]
+    SLICE_X1Y152         LUT6 (Prop_F6LUT_SLICEM_I0_O)
+                                                      0.168     0.168 f  u_dut/product[16]_INST_0_i_4/O
+                         net (fo=3, routed)           0.286     0.454    u_dut/l1_s1__6[16]
+    SLICE_X1Y152         LUT5 (Prop_B6LUT_SLICEM_I4_O)
+                                                      0.167     0.621 r  u_dut/product_carry_i_110/O
+                         net (fo=3, routed)           0.149     0.770    u_dut/product_carry_i_110_n_0
+    SLICE_X1Y151         LUT5 (Prop_B5LUT_SLICEM_I2_O)
+                                                      0.194     0.964 r  u_dut/product_carry_i_72__0/O
+                         net (fo=2, routed)           0.286     1.250    u_dut/l4_c0__27[18]
+    SLICE_X1Y151         LUT5 (Prop_C6LUT_SLICEM_I0_O)
+                                                      0.167     1.417 r  u_dut/product_carry_i_28__0/O
+                         net (fo=3, routed)           0.150     1.567    u_dut/product_carry_i_28__0_n_0
+    SLICE_X1Y153         LUT3 (Prop_F6LUT_SLICEM_I0_O)
+                                                      0.168     1.735 r  u_dut/product_carry_i_6/O
+                         net (fo=1, routed)           0.481     2.216    u_dut/l6_s0__13[19]
+    SLICE_X1Y154         CARRY8 (Prop_CARRY8_SLICEM_DI[2]_O[5])
+                                                      0.246     2.462 r  u_dut/product_carry/O[5]
+                         net (fo=0)                   0.043     2.505    product[22]
+                                                                      r  product[22]
+  -------------------------------------------------------------------    -------------------
+
+Slack:                    inf
+  Source:                 b[4]
+                            (input port)
+  Destination:            product[23]
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Max at Slow Process Corner
+  Data Path Delay:        2.480ns  (logic 1.080ns (43.548%)  route 1.400ns (56.452%))
+  Logic Levels:           6  (CARRY8=1 LUT3=1 LUT5=3 LUT6=1)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                                                      0.000     0.000 r  b[4]
+                         net (fo=9, unset)            0.000     0.000    u_dut/b[3]
+    SLICE_X1Y152         LUT6 (Prop_F6LUT_SLICEM_I0_O)
+                                                      0.168     0.168 f  u_dut/product[16]_INST_0_i_4/O
+                         net (fo=3, routed)           0.286     0.454    u_dut/l1_s1__6[16]
+    SLICE_X1Y152         LUT5 (Prop_B6LUT_SLICEM_I4_O)
+                                                      0.167     0.621 r  u_dut/product_carry_i_110/O
+                         net (fo=3, routed)           0.149     0.770    u_dut/product_carry_i_110_n_0
+    SLICE_X1Y151         LUT5 (Prop_B5LUT_SLICEM_I2_O)
+                                                      0.194     0.964 r  u_dut/product_carry_i_72__0/O
+                         net (fo=2, routed)           0.286     1.250    u_dut/l4_c0__27[18]
+    SLICE_X1Y151         LUT5 (Prop_C6LUT_SLICEM_I0_O)
+                                                      0.167     1.417 r  u_dut/product_carry_i_28__0/O
+                         net (fo=3, routed)           0.150     1.567    u_dut/product_carry_i_28__0_n_0
+    SLICE_X1Y153         LUT3 (Prop_F6LUT_SLICEM_I0_O)
+                                                      0.168     1.735 r  u_dut/product_carry_i_6/O
+                         net (fo=1, routed)           0.481     2.216    u_dut/l6_s0__13[19]
+    SLICE_X1Y154         CARRY8 (Prop_CARRY8_SLICEM_DI[2]_O[6])
+                                                      0.216     2.432 r  u_dut/product_carry/O[6]
+                         net (fo=0)                   0.048     2.480    product[23]
+                                                                      r  product[23]
+  -------------------------------------------------------------------    -------------------
+
+
+
+

@@ -1,0 +1,69 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2026.1 (win64) Build 6511674 Tue Jun 16 11:02:23 MDT 2026
+| Date         : Sat Dec 26 12:32:25 2026
+| Host         : Vishwateja running 64-bit major release  (build 9200)
+| Command      : report_qor_assessment -file C:/Users/palli/Music/ABM_Vivado_Projects/v2/RESULTS/deep_vivado_analysis/V2C_32x32_Fr8_48_Fp_50_C8/qor_assessment.rpt
+| Design       : top
+| Device       : xcvu065-ffvc1517-3-e
+| Speed File   : -3
+| Design State : Routed
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Report QoR Assessment
+
+Table of Contents
+-----------------
+1. Overall Assessment Summary
+2. QoR Assessment Details
+3. Methodology Check Details
+4. ML Strategy Availability
+
+1. Overall Assessment Summary
+-----------------------------
+
++----------------------+-----------------------------------------------------+
+| QoR Assessment Score | 5 - Design runs will meet timing                    |
++----------------------+-----------------------------------------------------+
+| Flow Guidance        | Run the incremental flow when making design changes |
++----------------------+-----------------------------------------------------+
+
+
+2. QoR Assessment Details
+-------------------------
+
++-------------+-----------+--------+------+-----------+-------+--------+
+| Name        | Threshold | Actual | Used | Available | Score | Status |
++-------------+-----------+--------+------+-----------+-------+--------+
+| Utilization |           |        |      |           |   5.0 |     OK |
+| Netlist     |           |        |      |           |       |     OK |
+| Clocking    |           |        |      |           |   5.0 |     OK |
+| Congestion  |           |        |      |           |   5.0 |     OK |
+| Timing      |           |        |      |           |   5.0 |     OK |
+| Constraints |           |        |      |           |   5.0 |     OK |
++-------------+-----------+--------+------+-----------+-------+--------+
+* Sub-categories with prefix * do not impact score
+
+
+3. Methodology Check Details
+----------------------------
+
++----+-------------+-------------+----------------------+
+| ID | Description | Criticality | Number of Violations |
++----+-------------+-------------+----------------------+
+
+
+4. ML Strategy Availability
+---------------------------
+
++-----------------------------------------+---------+--------+
+| Conditions for ML Strategy Availability | Value   | Status |
++-----------------------------------------+---------+--------+
+| opt_design directive                    | Default |     OK |
+| place_design directive                  | Default |     OK |
+| phys_opt_design directive               |         |      - |
+| route_design directive                  | Default |     OK |
++-----------------------------------------+---------+--------+
+* ML Strategies are available only when the default/explore directives have been used in the implementation flow and the design is successfully routed design. Refer to UG906 for more details.
+
+

@@ -1,0 +1,14 @@
+SBY 14:38:26 [F4b_Atomic_BW_CSA_Levels] Removing directory 'C:\Users\palli\Music\ABM_Vivado_Projects\formal_equiv\proofs\F4_exact_multiplier\F4b_Atomic_BW_CSA_Levels'.
+SBY 14:38:26 [F4b_Atomic_BW_CSA_Levels] Copy 'C:\Users\palli\Music\ABM_Vivado_Projects\formal_equiv\proofs\F4_exact_multiplier\F4b_Atomic_BW_CSA_Levels_prop.v' to 'C:\Users\palli\Music\ABM_Vivado_Projects\formal_equiv\proofs\F4_exact_multiplier\F4b_Atomic_BW_CSA_Levels\src\F4b_Atomic_BW_CSA_Levels_prop.v'.
+SBY 14:38:26 [F4b_Atomic_BW_CSA_Levels] engine_0: smtbmc bitwuzla
+SBY 14:38:26 [F4b_Atomic_BW_CSA_Levels] base: starting process "cd F4b_Atomic_BW_CSA_Levels/src& yosys -ql ../model/design.log ../model/design.ys"
+SBY 14:38:26 [F4b_Atomic_BW_CSA_Levels] base: finished (returncode=0)
+SBY 14:38:26 [F4b_Atomic_BW_CSA_Levels] prep: starting process "cd F4b_Atomic_BW_CSA_Levels/model& yosys -ql design_prep.log design_prep.ys"
+SBY 14:38:26 [F4b_Atomic_BW_CSA_Levels] prep: finished (returncode=0)
+SBY 14:38:26 [F4b_Atomic_BW_CSA_Levels] smt2: starting process "cd F4b_Atomic_BW_CSA_Levels/model& yosys -ql design_smt2.log design_smt2.ys"
+SBY 14:38:27 [F4b_Atomic_BW_CSA_Levels] smt2: finished (returncode=0)
+SBY 14:38:27 [F4b_Atomic_BW_CSA_Levels] engine_0: starting process "cd F4b_Atomic_BW_CSA_Levels& yosys-smtbmc -s bitwuzla --presat --unroll --noprogress -t 1  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2"
+SBY 14:38:27 [F4b_Atomic_BW_CSA_Levels] engine_0: ##   0:00:00  Solver: bitwuzla
+SBY 14:38:27 [F4b_Atomic_BW_CSA_Levels] engine_0: ##   0:00:00  Checking assumptions in step 0..
+SBY 14:38:27 [F4b_Atomic_BW_CSA_Levels] engine_0: ##   0:00:00  Checking assertions in step 0..
+SBY 14:39:28 [F4b_Atomic_BW_CSA_Levels] engine_0: ##   0:01:01  waiting for solver (1 minute)

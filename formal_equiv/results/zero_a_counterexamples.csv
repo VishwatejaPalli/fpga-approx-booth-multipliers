@@ -1,0 +1,7 @@
+design,width,a,b_signed,b_hex,product_signed,product_hex
+V1_F14,16x16,0,17226,0x434a,-145,0xffffff6f
+V1_F18,16x16,0,-3460,0xf27c,-1025,0xfffffbff
+V1_F20,16x16,0,-1140,0xfb8c,-1049601,0xffeffbff
+V2C_16_18,16x16,0,23350,0x5b36,-1152,0xfffffb80
+V2C_18_20,16x16,0,23166,0x5a7e,-1152,0xfffffb80
+V2C_32_48_50,32x32,0,-2080908818,0x83f7d9ee,-422213001936896,0xfffe7fffe0000000

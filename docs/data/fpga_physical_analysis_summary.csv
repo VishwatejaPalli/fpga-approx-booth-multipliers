@@ -1,0 +1,13 @@
+design,LUT,FF,CARRY8,CLB_slices,top_fanout_net,max_fanout,logic_levels_worst,congestion
+Exact_16x16,264,0,25,40,a[3],38,see_rpt,Level 0 (none)
+ABM_16x16_F14,218,0,8,34,b[12],52,see_rpt,Level 0 (none)
+ABM_16x16_F18,194,0,8,33,b[12],44,see_rpt,Level 0 (none)
+ABM_16x16_F20,183,0,8,28,b[12],40,see_rpt,Level 0 (none)
+V2C_16x16_Fr8_18_Fp_20_C8,191,0,8,33,b[12],44,see_rpt,Level 0 (none)
+V2C_16x16_Fr8_16_Fp_18_C8,202,0,8,31,b[12],48,see_rpt,Level 0 (none)
+A3_16x16_F18_INFERRED,219,0,9,34,b[12],44,see_rpt,Level 0 (none)
+A4_16x16_F18_PIPE2,192,127,8,35,b_r[12],44,see_rpt,Level 0 (none)
+D2_16x16_F18_ISO_KEEP,288,0,8,42,b[12],46,see_rpt,Level 0 (none)
+Exact_32x32,1032,0,82,155,a[30],75,see_rpt,Level 0 (none)
+ABM_32x32_F30,818,0,31,116,b[28],100,see_rpt,Level 0 (none)
+ABM_32x32_F50,604,0,31,89,b[28],60,see_rpt,Level 0 (none)

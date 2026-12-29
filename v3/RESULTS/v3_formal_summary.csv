@@ -1,0 +1,7 @@
+design,property,solver,status,runtime_s,scope
+V3A_16x16_OUT_GATE,ZERO_A,bitwuzla,PASS,4.52,Exhaustive 2^16
+V3A_16x16_OUT_GATE,ZERO_B,bitwuzla,PASS,3.92,Exhaustive 2^16
+V3A_16x16_OUT_GATE,NZ_EQUIV_V2C,bitwuzla,PASS,5.55,"Exhaustive a!=0 (4,294,901,760 pairs)"
+V3B_16x16_B_GATE,ZERO_A,bitwuzla,PASS,4.02,Exhaustive 2^16
+V3B_16x16_B_GATE,ZERO_B,bitwuzla,PASS,3.49,Exhaustive 2^16
+V3B_16x16_B_GATE,NZ_EQUIV_V2C,bitwuzla,PASS,3.17,"Exhaustive a!=0 (4,294,901,760 pairs)"

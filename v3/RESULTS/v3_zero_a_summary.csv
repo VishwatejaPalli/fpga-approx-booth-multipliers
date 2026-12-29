@@ -1,0 +1,3 @@
+design,LUT,FF,CARRY8,DSP,delay_ns,logic_ns,route_ns,LL,fs_dyn_mW,fs_PDP_pJ,fs_saif_pct,fs_fb,ts_dyn_mW,ts_clb_mW,ts_sig_mW,ts_static_W,ts_PDP_pJ,ts_total_TC_5k,sdf_loaded,ts_saif_pct,ts_saif_nets,ts_fb,MED_1M,NMED_e4_1M,MRED_pct_1M,PRED_le_2pct_1M,bias_1M,xz_1M,crn_a0_pass,crn_b0_pass
+V3A_16x16_OUT_GATE,227,0,8,0,3.542,1.741,1.801,11,3.9,13.81,100.0,0,7.1,4.1,3.1,0.648,25.15,5727395,True,100.0,352/352,0,231563.27,1.0783,0.8413,95.8561,-5005.87,0,89/89,89/89
+V3B_16x16_B_GATE,210,0,8,0,3.758,1.51,2.248,10,5.2,19.54,100.0,0,8.0,4.5,3.6,0.648,30.06,7195087,True,100.0,335/335,0,231563.27,1.0783,0.8413,95.8561,-5005.87,0,89/89,89/89

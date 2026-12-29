@@ -1,0 +1,22 @@
+SBY 14:19:46 [F3_32b_C4_vs_C8_Triple_A_Generation] Removing directory 'C:\Users\palli\Music\ABM_Vivado_Projects\formal_equiv\proofs\F3_v2c_architectures\F3_32b_C4_vs_C8_Triple_A_Generation'.
+SBY 14:19:46 [F3_32b_C4_vs_C8_Triple_A_Generation] Copy 'C:\Users\palli\Music\ABM_Vivado_Projects\formal_equiv\proofs\F3_v2c_architectures\F3_32b_C4_vs_C8_Triple_A_Generation_miter.v' to 'C:\Users\palli\Music\ABM_Vivado_Projects\formal_equiv\proofs\F3_v2c_architectures\F3_32b_C4_vs_C8_Triple_A_Generation\src\F3_32b_C4_vs_C8_Triple_A_Generation_miter.v'.
+SBY 14:19:46 [F3_32b_C4_vs_C8_Triple_A_Generation] engine_0: smtbmc bitwuzla
+SBY 14:19:46 [F3_32b_C4_vs_C8_Triple_A_Generation] base: starting process "cd F3_32b_C4_vs_C8_Triple_A_Generation/src& yosys -ql ../model/design.log ../model/design.ys"
+SBY 14:19:46 [F3_32b_C4_vs_C8_Triple_A_Generation] base: C:/Users/palli/oss-cad-suite/share/yosys/xilinx/cells_sim.v:88: Warning: Yosys has only limited support for tri-state logic at the moment.
+SBY 14:19:47 [F3_32b_C4_vs_C8_Triple_A_Generation] base: finished (returncode=0)
+SBY 14:19:47 [F3_32b_C4_vs_C8_Triple_A_Generation] prep: starting process "cd F3_32b_C4_vs_C8_Triple_A_Generation/model& yosys -ql design_prep.log design_prep.ys"
+SBY 14:19:47 [F3_32b_C4_vs_C8_Triple_A_Generation] prep: finished (returncode=0)
+SBY 14:19:47 [F3_32b_C4_vs_C8_Triple_A_Generation] smt2: starting process "cd F3_32b_C4_vs_C8_Triple_A_Generation/model& yosys -ql design_smt2.log design_smt2.ys"
+SBY 14:19:48 [F3_32b_C4_vs_C8_Triple_A_Generation] smt2: finished (returncode=0)
+SBY 14:19:48 [F3_32b_C4_vs_C8_Triple_A_Generation] engine_0: starting process "cd F3_32b_C4_vs_C8_Triple_A_Generation& yosys-smtbmc -s bitwuzla --presat --unroll --noprogress -t 1  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2"
+SBY 14:19:48 [F3_32b_C4_vs_C8_Triple_A_Generation] engine_0: ##   0:00:00  Solver: bitwuzla
+SBY 14:19:48 [F3_32b_C4_vs_C8_Triple_A_Generation] engine_0: ##   0:00:00  Checking assumptions in step 0..
+SBY 14:19:48 [F3_32b_C4_vs_C8_Triple_A_Generation] engine_0: ##   0:00:00  Checking assertions in step 0..
+SBY 14:19:48 [F3_32b_C4_vs_C8_Triple_A_Generation] engine_0: ##   0:00:00  Status: passed
+SBY 14:19:48 [F3_32b_C4_vs_C8_Triple_A_Generation] engine_0: finished (returncode=0)
+SBY 14:19:48 [F3_32b_C4_vs_C8_Triple_A_Generation] engine_0: Status returned by engine: pass
+SBY 14:19:48 [F3_32b_C4_vs_C8_Triple_A_Generation] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:02 (2)
+SBY 14:19:48 [F3_32b_C4_vs_C8_Triple_A_Generation] summary: Elapsed process time unvailable on Windows
+SBY 14:19:48 [F3_32b_C4_vs_C8_Triple_A_Generation] summary: engine_0 (smtbmc bitwuzla) returned pass
+SBY 14:19:48 [F3_32b_C4_vs_C8_Triple_A_Generation] summary: engine_0 did not produce any traces
+SBY 14:19:48 [F3_32b_C4_vs_C8_Triple_A_Generation] DONE (PASS, rc=0)

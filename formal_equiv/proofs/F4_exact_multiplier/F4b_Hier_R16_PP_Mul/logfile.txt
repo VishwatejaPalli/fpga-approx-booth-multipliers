@@ -1,0 +1,43 @@
+SBY 14:31:17 [F4b_Hier_R16_PP_Mul] Removing directory 'C:\Users\palli\Music\ABM_Vivado_Projects\formal_equiv\proofs\F4_exact_multiplier\F4b_Hier_R16_PP_Mul'.
+SBY 14:31:17 [F4b_Hier_R16_PP_Mul] Copy 'C:\Users\palli\Music\ABM_Vivado_Projects\formal_equiv\proofs\F4_exact_multiplier\F4b_Hier_R16_PP_Mul_prop.v' to 'C:\Users\palli\Music\ABM_Vivado_Projects\formal_equiv\proofs\F4_exact_multiplier\F4b_Hier_R16_PP_Mul\src\F4b_Hier_R16_PP_Mul_prop.v'.
+SBY 14:31:17 [F4b_Hier_R16_PP_Mul] engine_0: smtbmc bitwuzla
+SBY 14:31:17 [F4b_Hier_R16_PP_Mul] base: starting process "cd F4b_Hier_R16_PP_Mul/src& yosys -ql ../model/design.log ../model/design.ys"
+SBY 14:31:17 [F4b_Hier_R16_PP_Mul] base: F4b_Hier_R16_PP_Mul_prop.v:11: Warning: Identifier `\dut.pp0_val' is implicitly declared.
+SBY 14:31:17 [F4b_Hier_R16_PP_Mul] base: F4b_Hier_R16_PP_Mul_prop.v:12: Warning: Identifier `\dut.pp1_w' is implicitly declared.
+SBY 14:31:17 [F4b_Hier_R16_PP_Mul] base: F4b_Hier_R16_PP_Mul_prop.v:13: Warning: Identifier `\dut.pp2_w' is implicitly declared.
+SBY 14:31:17 [F4b_Hier_R16_PP_Mul] base: F4b_Hier_R16_PP_Mul_prop.v:14: Warning: Identifier `\dut.pp3_w' is implicitly declared.
+SBY 14:31:17 [F4b_Hier_R16_PP_Mul] base: F4b_Hier_R16_PP_Mul_prop.v:15: Warning: Identifier `\dut.pp4_w' is implicitly declared.
+SBY 14:31:17 [F4b_Hier_R16_PP_Mul] base: Warning: Wire prop_harness.\dut.pp0_val is used but has no driver.
+SBY 14:31:17 [F4b_Hier_R16_PP_Mul] base: Warning: Wire prop_harness.\dut.pp1_w is used but has no driver.
+SBY 14:31:17 [F4b_Hier_R16_PP_Mul] base: Warning: Wire prop_harness.\dut.pp2_w is used but has no driver.
+SBY 14:31:17 [F4b_Hier_R16_PP_Mul] base: Warning: Wire prop_harness.\dut.pp3_w is used but has no driver.
+SBY 14:31:17 [F4b_Hier_R16_PP_Mul] base: Warning: Wire prop_harness.\dut.pp4_w is used but has no driver.
+SBY 14:31:17 [F4b_Hier_R16_PP_Mul] base: finished (returncode=0)
+SBY 14:31:17 [F4b_Hier_R16_PP_Mul] prep: starting process "cd F4b_Hier_R16_PP_Mul/model& yosys -ql design_prep.log design_prep.ys"
+SBY 14:31:17 [F4b_Hier_R16_PP_Mul] prep: Warning: Wire prop_harness.\dut.pp4_w is used but has no driver.
+SBY 14:31:17 [F4b_Hier_R16_PP_Mul] prep: Warning: Wire prop_harness.\dut.pp3_w is used but has no driver.
+SBY 14:31:17 [F4b_Hier_R16_PP_Mul] prep: Warning: Wire prop_harness.\dut.pp2_w is used but has no driver.
+SBY 14:31:17 [F4b_Hier_R16_PP_Mul] prep: Warning: Wire prop_harness.\dut.pp1_w is used but has no driver.
+SBY 14:31:17 [F4b_Hier_R16_PP_Mul] prep: Warning: Wire prop_harness.\dut.pp0_val is used but has no driver.
+SBY 14:31:17 [F4b_Hier_R16_PP_Mul] prep: finished (returncode=0)
+SBY 14:31:17 [F4b_Hier_R16_PP_Mul] smt2: starting process "cd F4b_Hier_R16_PP_Mul/model& yosys -ql design_smt2.log design_smt2.ys"
+SBY 14:31:17 [F4b_Hier_R16_PP_Mul] smt2: finished (returncode=0)
+SBY 14:31:17 [F4b_Hier_R16_PP_Mul] engine_0: starting process "cd F4b_Hier_R16_PP_Mul& yosys-smtbmc -s bitwuzla --presat --unroll --noprogress -t 1  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2"
+SBY 14:31:18 [F4b_Hier_R16_PP_Mul] engine_0: ##   0:00:00  Solver: bitwuzla
+SBY 14:31:18 [F4b_Hier_R16_PP_Mul] engine_0: ##   0:00:00  Checking assumptions in step 0..
+SBY 14:31:18 [F4b_Hier_R16_PP_Mul] engine_0: ##   0:00:00  Checking assertions in step 0..
+SBY 14:31:18 [F4b_Hier_R16_PP_Mul] engine_0: ##   0:00:00  BMC failed!
+SBY 14:31:18 [F4b_Hier_R16_PP_Mul] engine_0: ##   0:00:00  Assert failed in prop_harness: F4b_Hier_R16_PP_Mul_prop.v:11.9-11.63 (_witness_.check_F4b_Hier_R16_PP_Mul_prop_v_11_assert_134)
+SBY 14:31:18 [F4b_Hier_R16_PP_Mul] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace.vcd
+SBY 14:31:18 [F4b_Hier_R16_PP_Mul] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace_tb.v
+SBY 14:31:18 [F4b_Hier_R16_PP_Mul] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace.smtc
+SBY 14:31:18 [F4b_Hier_R16_PP_Mul] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace.yw
+SBY 14:31:18 [F4b_Hier_R16_PP_Mul] engine_0: ##   0:00:00  Status: failed
+SBY 14:31:18 [F4b_Hier_R16_PP_Mul] engine_0: finished (returncode=1)
+SBY 14:31:18 [F4b_Hier_R16_PP_Mul] engine_0: Status returned by engine: FAIL
+SBY 14:31:18 [F4b_Hier_R16_PP_Mul] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:01 (1)
+SBY 14:31:18 [F4b_Hier_R16_PP_Mul] summary: Elapsed process time unvailable on Windows
+SBY 14:31:18 [F4b_Hier_R16_PP_Mul] summary: engine_0 (smtbmc bitwuzla) returned FAIL
+SBY 14:31:18 [F4b_Hier_R16_PP_Mul] summary: counterexample trace: F4b_Hier_R16_PP_Mul\engine_0\trace.vcd
+SBY 14:31:18 [F4b_Hier_R16_PP_Mul] summary:   failed assertion prop_harness._witness_.check_F4b_Hier_R16_PP_Mul_prop_v_11_assert_134 at F4b_Hier_R16_PP_Mul_prop.v:11.9-11.63
+SBY 14:31:18 [F4b_Hier_R16_PP_Mul] DONE (FAIL, rc=2)

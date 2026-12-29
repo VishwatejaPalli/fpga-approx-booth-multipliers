@@ -1,0 +1,21 @@
+SBY 14:33:49 [F4b_Hier_R16_Booth_Tree_obs] Removing directory 'C:\Users\palli\Music\ABM_Vivado_Projects\formal_equiv\proofs\F4_exact_multiplier\F4b_Hier_R16_Booth_Tree_obs'.
+SBY 14:33:49 [F4b_Hier_R16_Booth_Tree_obs] Copy 'C:\Users\palli\Music\ABM_Vivado_Projects\formal_equiv\proofs\F4_exact_multiplier\F4b_Hier_R16_Booth_Tree_obs_prop.v' to 'C:\Users\palli\Music\ABM_Vivado_Projects\formal_equiv\proofs\F4_exact_multiplier\F4b_Hier_R16_Booth_Tree_obs\src\F4b_Hier_R16_Booth_Tree_obs_prop.v'.
+SBY 14:33:49 [F4b_Hier_R16_Booth_Tree_obs] engine_0: smtbmc bitwuzla
+SBY 14:33:50 [F4b_Hier_R16_Booth_Tree_obs] base: starting process "cd F4b_Hier_R16_Booth_Tree_obs/src& yosys -ql ../model/design.log ../model/design.ys"
+SBY 14:33:50 [F4b_Hier_R16_Booth_Tree_obs] base: finished (returncode=0)
+SBY 14:33:50 [F4b_Hier_R16_Booth_Tree_obs] prep: starting process "cd F4b_Hier_R16_Booth_Tree_obs/model& yosys -ql design_prep.log design_prep.ys"
+SBY 14:33:50 [F4b_Hier_R16_Booth_Tree_obs] prep: finished (returncode=0)
+SBY 14:33:50 [F4b_Hier_R16_Booth_Tree_obs] smt2: starting process "cd F4b_Hier_R16_Booth_Tree_obs/model& yosys -ql design_smt2.log design_smt2.ys"
+SBY 14:33:50 [F4b_Hier_R16_Booth_Tree_obs] smt2: finished (returncode=0)
+SBY 14:33:50 [F4b_Hier_R16_Booth_Tree_obs] engine_0: starting process "cd F4b_Hier_R16_Booth_Tree_obs& yosys-smtbmc -s bitwuzla --presat --unroll --noprogress -t 1  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2"
+SBY 14:33:51 [F4b_Hier_R16_Booth_Tree_obs] engine_0: ##   0:00:00  Solver: bitwuzla
+SBY 14:33:51 [F4b_Hier_R16_Booth_Tree_obs] engine_0: ##   0:00:00  Checking assumptions in step 0..
+SBY 14:33:51 [F4b_Hier_R16_Booth_Tree_obs] engine_0: ##   0:00:00  Checking assertions in step 0..
+SBY 14:33:54 [F4b_Hier_R16_Booth_Tree_obs] engine_0: ##   0:00:03  Status: passed
+SBY 14:33:54 [F4b_Hier_R16_Booth_Tree_obs] engine_0: finished (returncode=0)
+SBY 14:33:54 [F4b_Hier_R16_Booth_Tree_obs] engine_0: Status returned by engine: pass
+SBY 14:33:54 [F4b_Hier_R16_Booth_Tree_obs] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:05 (5)
+SBY 14:33:54 [F4b_Hier_R16_Booth_Tree_obs] summary: Elapsed process time unvailable on Windows
+SBY 14:33:54 [F4b_Hier_R16_Booth_Tree_obs] summary: engine_0 (smtbmc bitwuzla) returned pass
+SBY 14:33:54 [F4b_Hier_R16_Booth_Tree_obs] summary: engine_0 did not produce any traces
+SBY 14:33:54 [F4b_Hier_R16_Booth_Tree_obs] DONE (PASS, rc=0)

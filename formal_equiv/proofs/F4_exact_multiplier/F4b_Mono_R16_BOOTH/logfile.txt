@@ -1,0 +1,15 @@
+SBY 14:29:04 [F4b_Mono_R16_BOOTH] Removing directory 'C:\Users\palli\Music\ABM_Vivado_Projects\formal_equiv\proofs\F4_exact_multiplier\F4b_Mono_R16_BOOTH'.
+SBY 14:29:04 [F4b_Mono_R16_BOOTH] Copy 'C:\Users\palli\Music\ABM_Vivado_Projects\formal_equiv\proofs\F4_exact_multiplier\F4b_Mono_R16_BOOTH_miter.v' to 'C:\Users\palli\Music\ABM_Vivado_Projects\formal_equiv\proofs\F4_exact_multiplier\F4b_Mono_R16_BOOTH\src\F4b_Mono_R16_BOOTH_miter.v'.
+SBY 14:29:04 [F4b_Mono_R16_BOOTH] engine_0: smtbmc bitwuzla
+SBY 14:29:04 [F4b_Mono_R16_BOOTH] base: starting process "cd F4b_Mono_R16_BOOTH/src& yosys -ql ../model/design.log ../model/design.ys"
+SBY 14:29:05 [F4b_Mono_R16_BOOTH] base: finished (returncode=0)
+SBY 14:29:05 [F4b_Mono_R16_BOOTH] prep: starting process "cd F4b_Mono_R16_BOOTH/model& yosys -ql design_prep.log design_prep.ys"
+SBY 14:29:05 [F4b_Mono_R16_BOOTH] prep: finished (returncode=0)
+SBY 14:29:05 [F4b_Mono_R16_BOOTH] smt2: starting process "cd F4b_Mono_R16_BOOTH/model& yosys -ql design_smt2.log design_smt2.ys"
+SBY 14:29:05 [F4b_Mono_R16_BOOTH] smt2: finished (returncode=0)
+SBY 14:29:05 [F4b_Mono_R16_BOOTH] engine_0: starting process "cd F4b_Mono_R16_BOOTH& yosys-smtbmc -s bitwuzla --presat --unroll --noprogress -t 1  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2"
+SBY 14:29:06 [F4b_Mono_R16_BOOTH] engine_0: ##   0:00:00  Solver: bitwuzla
+SBY 14:29:06 [F4b_Mono_R16_BOOTH] engine_0: ##   0:00:00  Checking assumptions in step 0..
+SBY 14:29:06 [F4b_Mono_R16_BOOTH] engine_0: ##   0:00:00  Checking assertions in step 0..
+SBY 14:30:06 [F4b_Mono_R16_BOOTH] engine_0: ##   0:01:00  waiting for solver (1 minute)
+SBY 14:30:09 [F4b_Mono_R16_BOOTH] engine_0: ##   0:01:03  Unexpected EOF response from solver.

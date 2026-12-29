@@ -1,0 +1,8 @@
+check,vectors,mismatches,status
+model_abm16_decoupled == V2C_16x16_Fr8_18_Fp_20_C8 routed funcsim,20000,0,PASS
+model_abm16_decoupled == V2C_16x16_Fr8_18_Fp_20_C8 RTL (1M stride-11),90910,0,PASS
+model_abm16_decoupled == V2C_16x16_Fr8_16_Fp_18_C8 routed funcsim,20000,0,PASS
+model_abm16_decoupled == V2C_16x16_Fr8_16_Fp_18_C8 RTL (1M stride-11),90910,0,PASS
+model_abm16_decoupled == A2_16x16_F18_CARRY8 routed funcsim,20000,0,PASS
+model_abm16_decoupled == A2_16x16_F18_CARRY8 RTL (1M stride-11),90910,0,PASS
+A2_16x16_F18_CARRY8 RTL == V1 ABM_16x16_F18 RTL,1000000,0,PASS

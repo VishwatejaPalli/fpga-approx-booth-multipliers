@@ -1,0 +1,6 @@
+Elapsed clock time [H:MM:SS (secs)]: 0:00:02 (2)
+Elapsed process time unvailable on Windows
+engine_0 (smtbmc bitwuzla) returned FAIL
+counterexample trace: engine_0\trace.vcd
+counterexample trace: engine_0\trace.yw
+  failed assertion prop_harness._witness_.check_F4a_TriA_32_C8_prop_v_6_assert_1838 at F4a_TriA_32_C8_prop.v:6.9-6.36

@@ -1,0 +1,32 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2026.1 (win64) Build 6511674 Tue Jun 16 11:02:23 MDT 2026
+| Date         : Sat Dec 26 12:30:50 2026
+| Host         : Vishwateja running 64-bit major release  (build 9200)
+| Command      : report_high_fanout_nets -max_nets 10 -file C:/Users/palli/Music/ABM_Vivado_Projects/v2/RESULTS/deep_vivado_analysis/V2C_32x32_Fr8_38_Fp_40_C8/high_fanout.rpt
+| Design       : top
+| Device       : xcvu065
+| Design State : Routed
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+High Fan-out Nets Information
+
+1. Summary
+----------
+
++----------+--------+-------------+
+| Net Name | Fanout | Driver Type |
++----------+--------+-------------+
+| b[28]    |     84 | PORT        |
+| b[25]    |     78 | PORT        |
+| b[22]    |     72 | PORT        |
+| b[19]    |     66 | PORT        |
+| b[16]    |     60 | PORT        |
+| b[31]    |     60 | PORT        |
+| b[13]    |     54 | PORT        |
+| b[10]    |     48 | PORT        |
+| b[7]     |     41 | PORT        |
+| b[1]     |     36 | PORT        |
++----------+--------+-------------+
+
+

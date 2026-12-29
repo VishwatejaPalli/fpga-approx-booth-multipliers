@@ -1,0 +1,34 @@
+SBY 14:31:18 [F4b_Hier_BW_CSA] Removing directory 'C:\Users\palli\Music\ABM_Vivado_Projects\formal_equiv\proofs\F4_exact_multiplier\F4b_Hier_BW_CSA'.
+SBY 14:31:18 [F4b_Hier_BW_CSA] Copy 'C:\Users\palli\Music\ABM_Vivado_Projects\formal_equiv\proofs\F4_exact_multiplier\F4b_Hier_BW_CSA_prop.v' to 'C:\Users\palli\Music\ABM_Vivado_Projects\formal_equiv\proofs\F4_exact_multiplier\F4b_Hier_BW_CSA\src\F4b_Hier_BW_CSA_prop.v'.
+SBY 14:31:18 [F4b_Hier_BW_CSA] engine_0: smtbmc bitwuzla
+SBY 14:31:18 [F4b_Hier_BW_CSA] base: starting process "cd F4b_Hier_BW_CSA/src& yosys -ql ../model/design.log ../model/design.ys"
+SBY 14:31:18 [F4b_Hier_BW_CSA] base: F4b_Hier_BW_CSA_prop.v:4: Warning: Identifier `\dut.rows' is implicitly declared.
+SBY 14:31:18 [F4b_Hier_BW_CSA] base: F4b_Hier_BW_CSA_prop.v:4: Warning: Range select out of bounds on signal `\dut.rows': Setting result bit to undef.
+SBY 14:31:18 [F4b_Hier_BW_CSA] base: F4b_Hier_BW_CSA_prop.v:8: Warning: Identifier `\dut.bias' is implicitly declared.
+SBY 14:31:18 [F4b_Hier_BW_CSA] base: F4b_Hier_BW_CSA_prop.v:10: Warning: Identifier `\dut.product' is implicitly declared.
+SBY 14:31:18 [F4b_Hier_BW_CSA] base: Warning: Wire prop_harness.\dut.product is used but has no driver.
+SBY 14:31:18 [F4b_Hier_BW_CSA] base: finished (returncode=0)
+SBY 14:31:18 [F4b_Hier_BW_CSA] prep: starting process "cd F4b_Hier_BW_CSA/model& yosys -ql design_prep.log design_prep.ys"
+SBY 14:31:19 [F4b_Hier_BW_CSA] prep: Warning: Wire prop_harness.\dut.product is used but has no driver.
+SBY 14:31:19 [F4b_Hier_BW_CSA] prep: finished (returncode=0)
+SBY 14:31:19 [F4b_Hier_BW_CSA] smt2: starting process "cd F4b_Hier_BW_CSA/model& yosys -ql design_smt2.log design_smt2.ys"
+SBY 14:31:19 [F4b_Hier_BW_CSA] smt2: finished (returncode=0)
+SBY 14:31:19 [F4b_Hier_BW_CSA] engine_0: starting process "cd F4b_Hier_BW_CSA& yosys-smtbmc -s bitwuzla --presat --unroll --noprogress -t 1  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2"
+SBY 14:31:19 [F4b_Hier_BW_CSA] engine_0: ##   0:00:00  Solver: bitwuzla
+SBY 14:31:19 [F4b_Hier_BW_CSA] engine_0: ##   0:00:00  Checking assumptions in step 0..
+SBY 14:31:19 [F4b_Hier_BW_CSA] engine_0: ##   0:00:00  Checking assertions in step 0..
+SBY 14:31:19 [F4b_Hier_BW_CSA] engine_0: ##   0:00:00  BMC failed!
+SBY 14:31:19 [F4b_Hier_BW_CSA] engine_0: ##   0:00:00  Assert failed in prop_harness: F4b_Hier_BW_CSA_prop.v:10.9-10.39 (_witness_.check_F4b_Hier_BW_CSA_prop_v_10_assert_457)
+SBY 14:31:19 [F4b_Hier_BW_CSA] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace.vcd
+SBY 14:31:19 [F4b_Hier_BW_CSA] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace_tb.v
+SBY 14:31:19 [F4b_Hier_BW_CSA] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace.smtc
+SBY 14:31:19 [F4b_Hier_BW_CSA] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace.yw
+SBY 14:31:19 [F4b_Hier_BW_CSA] engine_0: ##   0:00:00  Status: failed
+SBY 14:31:19 [F4b_Hier_BW_CSA] engine_0: finished (returncode=1)
+SBY 14:31:19 [F4b_Hier_BW_CSA] engine_0: Status returned by engine: FAIL
+SBY 14:31:19 [F4b_Hier_BW_CSA] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:01 (1)
+SBY 14:31:19 [F4b_Hier_BW_CSA] summary: Elapsed process time unvailable on Windows
+SBY 14:31:19 [F4b_Hier_BW_CSA] summary: engine_0 (smtbmc bitwuzla) returned FAIL
+SBY 14:31:19 [F4b_Hier_BW_CSA] summary: counterexample trace: F4b_Hier_BW_CSA\engine_0\trace.vcd
+SBY 14:31:19 [F4b_Hier_BW_CSA] summary:   failed assertion prop_harness._witness_.check_F4b_Hier_BW_CSA_prop_v_10_assert_457 at F4b_Hier_BW_CSA_prop.v:10.9-10.39
+SBY 14:31:19 [F4b_Hier_BW_CSA] DONE (FAIL, rc=2)

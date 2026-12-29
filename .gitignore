@@ -1,0 +1,52 @@
+# Vivado / XSim generated artifacts
+*.dcp
+*.saif
+*.sdf
+*_funcsim.v
+*_timesim.v
+*.pb
+*.jou
+*.wdb
+*.vcd
+*.log
+*.str
+*.bit
+*.ltx
+*.xpr
+*.backup.*
+xsim.dir/
+.Xil/
+*.runs/
+*.cache/
+*.hw/
+*.ip_user_files/
+*.sim/
+clockInfo.txt
+
+# Raw 1M-row simulation dumps (regenerate via XSim scripts)
+sim_results.csv
+
+# Yosys / SymbiYosys generated build trees
+*.il
+*.smt2
+design.json
+model/
+engine_0/
+
+# Python caches & virtualenvs
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.swp
+
+# Excluded non-code deliverables
+report/
+final_submission/
+**/PRESENTATION/
+**/refs/*.pdf
+*.pdf

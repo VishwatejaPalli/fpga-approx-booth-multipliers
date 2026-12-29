@@ -1,0 +1,29 @@
+SBY 14:20:32 [F4a_TriA_16_C8] Removing directory 'C:\Users\palli\Music\ABM_Vivado_Projects\formal_equiv\proofs\F4_exact_multiplier\F4a_TriA_16_C8'.
+SBY 14:20:32 [F4a_TriA_16_C8] Copy 'C:\Users\palli\Music\ABM_Vivado_Projects\formal_equiv\proofs\F4_exact_multiplier\F4a_TriA_16_C8_prop.v' to 'C:\Users\palli\Music\ABM_Vivado_Projects\formal_equiv\proofs\F4_exact_multiplier\F4a_TriA_16_C8\src\F4a_TriA_16_C8_prop.v'.
+SBY 14:20:32 [F4a_TriA_16_C8] engine_0: smtbmc bitwuzla
+SBY 14:20:32 [F4a_TriA_16_C8] base: starting process "cd F4a_TriA_16_C8/src& yosys -ql ../model/design.log ../model/design.ys"
+SBY 14:20:32 [F4a_TriA_16_C8] base: C:/Users/palli/oss-cad-suite/share/yosys/xilinx/cells_sim.v:88: Warning: Yosys has only limited support for tri-state logic at the moment.
+SBY 14:20:32 [F4a_TriA_16_C8] base: finished (returncode=0)
+SBY 14:20:32 [F4a_TriA_16_C8] prep: starting process "cd F4a_TriA_16_C8/model& yosys -ql design_prep.log design_prep.ys"
+SBY 14:20:33 [F4a_TriA_16_C8] prep: finished (returncode=0)
+SBY 14:20:33 [F4a_TriA_16_C8] smt2: starting process "cd F4a_TriA_16_C8/model& yosys -ql design_smt2.log design_smt2.ys"
+SBY 14:20:33 [F4a_TriA_16_C8] smt2: finished (returncode=0)
+SBY 14:20:33 [F4a_TriA_16_C8] engine_0: starting process "cd F4a_TriA_16_C8& yosys-smtbmc -s bitwuzla --presat --unroll --noprogress -t 1  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2"
+SBY 14:20:33 [F4a_TriA_16_C8] engine_0: ##   0:00:00  Solver: bitwuzla
+SBY 14:20:33 [F4a_TriA_16_C8] engine_0: ##   0:00:00  Checking assumptions in step 0..
+SBY 14:20:33 [F4a_TriA_16_C8] engine_0: ##   0:00:00  Checking assertions in step 0..
+SBY 14:20:33 [F4a_TriA_16_C8] engine_0: ##   0:00:00  BMC failed!
+SBY 14:20:33 [F4a_TriA_16_C8] engine_0: ##   0:00:00  Assert failed in prop_harness: F4a_TriA_16_C8_prop.v:6.9-6.36 (_witness_.check_F4a_TriA_16_C8_prop_v_6_assert_1820)
+SBY 14:20:33 [F4a_TriA_16_C8] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace.vcd
+SBY 14:20:33 [F4a_TriA_16_C8] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace_tb.v
+SBY 14:20:33 [F4a_TriA_16_C8] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace.smtc
+SBY 14:20:33 [F4a_TriA_16_C8] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace.yw
+SBY 14:20:33 [F4a_TriA_16_C8] engine_0: ##   0:00:00  Status: failed
+SBY 14:20:33 [F4a_TriA_16_C8] engine_0: finished (returncode=1)
+SBY 14:20:33 [F4a_TriA_16_C8] engine_0: Status returned by engine: FAIL
+SBY 14:20:33 [F4a_TriA_16_C8] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:01 (1)
+SBY 14:20:33 [F4a_TriA_16_C8] summary: Elapsed process time unvailable on Windows
+SBY 14:20:33 [F4a_TriA_16_C8] summary: engine_0 (smtbmc bitwuzla) returned FAIL
+SBY 14:20:33 [F4a_TriA_16_C8] summary: counterexample trace: F4a_TriA_16_C8\engine_0\trace.vcd
+SBY 14:20:33 [F4a_TriA_16_C8] summary:   failed assertion prop_harness._witness_.check_F4a_TriA_16_C8_prop_v_6_assert_1820 at F4a_TriA_16_C8_prop.v:6.9-6.36
+SBY 14:20:33 [F4a_TriA_16_C8] DONE (FAIL, rc=2)

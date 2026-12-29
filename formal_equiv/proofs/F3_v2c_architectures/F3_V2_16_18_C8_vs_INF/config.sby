@@ -1,0 +1,32 @@
+[options]
+mode bmc
+depth 1
+timeout 300
+
+[engines]
+smtbmc bitwuzla
+
+[script]
+read_verilog -sv "C:/Users/palli/Music/ABM_Vivado_Projects/v2/combined_architecture/V2C_16x16_Fr8_16_Fp_18_C8/rtl/Acc_Radix8_16.v" "C:/Users/palli/Music/ABM_Vivado_Projects/v2/combined_architecture/V2C_16x16_Fr8_16_Fp_18_C8/rtl/Approxi_Mult_16.v" "C:/Users/palli/Music/ABM_Vivado_Projects/v2/combined_architecture/V2C_16x16_Fr8_16_Fp_18_C8/rtl/Carry_Chains_1_16.v" "C:/Users/palli/Music/ABM_Vivado_Projects/v2/combined_architecture/V2C_16x16_Fr8_16_Fp_18_C8/rtl/Carry_Chains_2_16.v" "C:/Users/palli/Music/ABM_Vivado_Projects/v2/combined_architecture/V2C_16x16_Fr8_16_Fp_18_C8/rtl/top.v" "C:/Users/palli/Music/ABM_Vivado_Projects/v2/combined_architecture/V2C_16x16_Fr8_16_Fp_18_C8/rtl/Triple_A_Generation_16.v" "C:/Users/palli/oss-cad-suite/share/yosys/xilinx/cells_sim.v"
+hierarchy -check -top top
+flatten
+proc; opt_expr; opt_clean
+rename top gold_top
+design -stash gold_d
+
+design -reset
+read_verilog -sv "C:/Users/palli/Music/ABM_Vivado_Projects/v2/combined_architecture/V2C_16x16_Fr8_16_Fp_18_INF/rtl/Acc_Radix8_16.v" "C:/Users/palli/Music/ABM_Vivado_Projects/v2/combined_architecture/V2C_16x16_Fr8_16_Fp_18_INF/rtl/Approxi_Mult_16.v" "C:/Users/palli/Music/ABM_Vivado_Projects/v2/combined_architecture/V2C_16x16_Fr8_16_Fp_18_INF/rtl/Carry_Chains_1_16.v" "C:/Users/palli/Music/ABM_Vivado_Projects/v2/combined_architecture/V2C_16x16_Fr8_16_Fp_18_INF/rtl/Carry_Chains_2_16.v" "C:/Users/palli/Music/ABM_Vivado_Projects/v2/combined_architecture/V2C_16x16_Fr8_16_Fp_18_INF/rtl/top.v" "C:/Users/palli/Music/ABM_Vivado_Projects/v2/combined_architecture/V2C_16x16_Fr8_16_Fp_18_INF/rtl/Triple_A_Generation_16.v" "C:/Users/palli/oss-cad-suite/share/yosys/xilinx/cells_sim.v"
+hierarchy -check -top top
+flatten
+proc; opt_expr; opt_clean
+rename top gate_top
+design -stash gate_d
+
+design -reset
+design -copy-from gold_d -as gold_top gold_top
+design -copy-from gate_d -as gate_top gate_top
+read_verilog -formal F3_V2_16_18_C8_vs_INF_miter.v
+prep -top miter
+
+[files]
+C:/Users/palli/Music/ABM_Vivado_Projects/formal_equiv/proofs/F3_v2c_architectures/F3_V2_16_18_C8_vs_INF_miter.v

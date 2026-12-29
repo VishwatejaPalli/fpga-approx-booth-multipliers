@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+<testsuite timestamp="2026-12-26T14:39:33" hostname="Vishwateja" package="F4b_Atomic_BW_Rows" id="0" name="default" tests="18" errors="0" failures="0" time="0" skipped="0">
+<properties>
+<property name="os" value="Windows"/>
+<property name="expect" value="PASS"/>
+<property name="status" value="PASS"/>
+</properties>
+<testcase classname="default" name="build execution" time="0">
+</testcase>
+<testcase classname="default" name="Property ASSERT in prop_harness at F4b_Atomic_BW_Rows_prop.v:20.23-20.67" time="0" type="ASSERT" location="F4b_Atomic_BW_Rows_prop.v:20.23-20.67" id="_witness_.check_F4b_Atomic_BW_Rows_prop_v_20_assert_454">
+</testcase>
+<testcase classname="default" name="Property ASSERT in prop_harness at F4b_Atomic_BW_Rows_prop.v:20.23-20.67" time="0" type="ASSERT" location="F4b_Atomic_BW_Rows_prop.v:20.23-20.67" id="_witness_.check_F4b_Atomic_BW_Rows_prop_v_20_assert_460">
+</testcase>
+<testcase classname="default" name="Property ASSERT in prop_harness at F4b_Atomic_BW_Rows_prop.v:20.23-20.67" time="0" type="ASSERT" location="F4b_Atomic_BW_Rows_prop.v:20.23-20.67" id="_witness_.check_F4b_Atomic_BW_Rows_prop_v_20_assert_466">
+</testcase>
+<testcase classname="default" name="Property ASSERT in prop_harness at F4b_Atomic_BW_Rows_prop.v:20.23-20.67" time="0" type="ASSERT" location="F4b_Atomic_BW_Rows_prop.v:20.23-20.67" id="_witness_.check_F4b_Atomic_BW_Rows_prop_v_20_assert_472">
+</testcase>
+<testcase classname="default" name="Property ASSERT in prop_harness at F4b_Atomic_BW_Rows_prop.v:20.23-20.67" time="0" type="ASSERT" location="F4b_Atomic_BW_Rows_prop.v:20.23-20.67" id="_witness_.check_F4b_Atomic_BW_Rows_prop_v_20_assert_478">
+</testcase>
+<testcase classname="default" name="Property ASSERT in prop_harness at F4b_Atomic_BW_Rows_prop.v:20.23-20.67" time="0" type="ASSERT" location="F4b_Atomic_BW_Rows_prop.v:20.23-20.67" id="_witness_.check_F4b_Atomic_BW_Rows_prop_v_20_assert_484">
+</testcase>
+<testcase classname="default" name="Property ASSERT in prop_harness at F4b_Atomic_BW_Rows_prop.v:20.23-20.67" time="0" type="ASSERT" location="F4b_Atomic_BW_Rows_prop.v:20.23-20.67" id="_witness_.check_F4b_Atomic_BW_Rows_prop_v_20_assert_490">
+</testcase>
+<testcase classname="default" name="Property ASSERT in prop_harness at F4b_Atomic_BW_Rows_prop.v:20.23-20.67" time="0" type="ASSERT" location="F4b_Atomic_BW_Rows_prop.v:20.23-20.67" id="_witness_.check_F4b_Atomic_BW_Rows_prop_v_20_assert_496">
+</testcase>
+<testcase classname="default" name="Property ASSERT in prop_harness at F4b_Atomic_BW_Rows_prop.v:20.23-20.67" time="0" type="ASSERT" location="F4b_Atomic_BW_Rows_prop.v:20.23-20.67" id="_witness_.check_F4b_Atomic_BW_Rows_prop_v_20_assert_502">
+</testcase>
+<testcase classname="default" name="Property ASSERT in prop_harness at F4b_Atomic_BW_Rows_prop.v:20.23-20.67" time="0" type="ASSERT" location="F4b_Atomic_BW_Rows_prop.v:20.23-20.67" id="_witness_.check_F4b_Atomic_BW_Rows_prop_v_20_assert_508">
+</testcase>
+<testcase classname="default" name="Property ASSERT in prop_harness at F4b_Atomic_BW_Rows_prop.v:20.23-20.67" time="0" type="ASSERT" location="F4b_Atomic_BW_Rows_prop.v:20.23-20.67" id="_witness_.check_F4b_Atomic_BW_Rows_prop_v_20_assert_514">
+</testcase>
+<testcase classname="default" name="Property ASSERT in prop_harness at F4b_Atomic_BW_Rows_prop.v:20.23-20.67" time="0" type="ASSERT" location="F4b_Atomic_BW_Rows_prop.v:20.23-20.67" id="_witness_.check_F4b_Atomic_BW_Rows_prop_v_20_assert_520">
+</testcase>
+<testcase classname="default" name="Property ASSERT in prop_harness at F4b_Atomic_BW_Rows_prop.v:20.23-20.67" time="0" type="ASSERT" location="F4b_Atomic_BW_Rows_prop.v:20.23-20.67" id="_witness_.check_F4b_Atomic_BW_Rows_prop_v_20_assert_526">
+</testcase>
+<testcase classname="default" name="Property ASSERT in prop_harness at F4b_Atomic_BW_Rows_prop.v:20.23-20.67" time="0" type="ASSERT" location="F4b_Atomic_BW_Rows_prop.v:20.23-20.67" id="_witness_.check_F4b_Atomic_BW_Rows_prop_v_20_assert_532">
+</testcase>
+<testcase classname="default" name="Property ASSERT in prop_harness at F4b_Atomic_BW_Rows_prop.v:20.23-20.67" time="0" type="ASSERT" location="F4b_Atomic_BW_Rows_prop.v:20.23-20.67" id="_witness_.check_F4b_Atomic_BW_Rows_prop_v_20_assert_538">
+</testcase>
+<testcase classname="default" name="Property ASSERT in prop_harness at F4b_Atomic_BW_Rows_prop.v:29.9-29.50" time="0" type="ASSERT" location="F4b_Atomic_BW_Rows_prop.v:29.9-29.50" id="_witness_.check_F4b_Atomic_BW_Rows_prop_v_29_assert_444">
+</testcase>
+<testcase classname="default" name="Property ASSERT in prop_harness at F4b_Atomic_BW_Rows_prop.v:30.9-30.37" time="0" type="ASSERT" location="F4b_Atomic_BW_Rows_prop.v:30.9-30.37" id="_witness_.check_F4b_Atomic_BW_Rows_prop_v_30_assert_447">
+</testcase>
+<testcase classname="default" name="Property ASSERT in prop_harness at F4b_Atomic_BW_Rows_prop.v:31.9-31.31" time="0" type="ASSERT" location="F4b_Atomic_BW_Rows_prop.v:31.9-31.31" id="_witness_.check_F4b_Atomic_BW_Rows_prop_v_31_assert_449">
+</testcase>
+<system-out>SBY 14:39:32 [F4b_Atomic_BW_Rows] Removing directory 'C:\Users\palli\Music\ABM_Vivado_Projects\formal_equiv\proofs\F4_exact_multiplier\F4b_Atomic_BW_Rows'.
+SBY 14:39:32 [F4b_Atomic_BW_Rows] Copy 'C:\Users\palli\Music\ABM_Vivado_Projects\formal_equiv\proofs\F4_exact_multiplier\F4b_Atomic_BW_Rows_prop.v' to 'C:\Users\palli\Music\ABM_Vivado_Projects\formal_equiv\proofs\F4_exact_multiplier\F4b_Atomic_BW_Rows\src\F4b_Atomic_BW_Rows_prop.v'.
+SBY 14:39:32 [F4b_Atomic_BW_Rows] engine_0: smtbmc bitwuzla
+SBY 14:39:32 [F4b_Atomic_BW_Rows] base: starting process &quot;cd F4b_Atomic_BW_Rows/src&amp; yosys -ql ../model/design.log ../model/design.ys&quot;
+SBY 14:39:32 [F4b_Atomic_BW_Rows] base: finished (returncode=0)
+SBY 14:39:32 [F4b_Atomic_BW_Rows] prep: starting process &quot;cd F4b_Atomic_BW_Rows/model&amp; yosys -ql design_prep.log design_prep.ys&quot;
+SBY 14:39:33 [F4b_Atomic_BW_Rows] prep: finished (returncode=0)
+SBY 14:39:33 [F4b_Atomic_BW_Rows] smt2: starting process &quot;cd F4b_Atomic_BW_Rows/model&amp; yosys -ql design_smt2.log design_smt2.ys&quot;
+SBY 14:39:33 [F4b_Atomic_BW_Rows] smt2: finished (returncode=0)
+SBY 14:39:33 [F4b_Atomic_BW_Rows] engine_0: starting process &quot;cd F4b_Atomic_BW_Rows&amp; yosys-smtbmc -s bitwuzla --presat --unroll --noprogress -t 1  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2&quot;
+SBY 14:39:33 [F4b_Atomic_BW_Rows] engine_0: ##   0:00:00  Solver: bitwuzla
+SBY 14:39:33 [F4b_Atomic_BW_Rows] engine_0: ##   0:00:00  Checking assumptions in step 0..
+SBY 14:39:33 [F4b_Atomic_BW_Rows] engine_0: ##   0:00:00  Checking assertions in step 0..
+SBY 14:39:33 [F4b_Atomic_BW_Rows] engine_0: ##   0:00:00  Status: passed
+SBY 14:39:33 [F4b_Atomic_BW_Rows] engine_0: finished (returncode=0)
+SBY 14:39:33 [F4b_Atomic_BW_Rows] engine_0: Status returned by engine: pass
+SBY 14:39:33 [F4b_Atomic_BW_Rows] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:01 (1)
+SBY 14:39:33 [F4b_Atomic_BW_Rows] summary: Elapsed process time unvailable on Windows
+SBY 14:39:33 [F4b_Atomic_BW_Rows] summary: engine_0 (smtbmc bitwuzla) returned pass
+SBY 14:39:33 [F4b_Atomic_BW_Rows] summary: engine_0 did not produce any traces
+SBY 14:39:33 [F4b_Atomic_BW_Rows] DONE (PASS, rc=0)
+</system-out>
+<system-err>
+</system-err>
+</testsuite>
+</testsuites>

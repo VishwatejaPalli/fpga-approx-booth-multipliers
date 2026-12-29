@@ -1,0 +1,15 @@
+SBY 14:20:48 [F4b_Ref_vs_ACC_MULT] Removing directory 'C:\Users\palli\Music\ABM_Vivado_Projects\formal_equiv\proofs\F4_exact_multiplier\F4b_Ref_vs_ACC_MULT'.
+SBY 14:20:48 [F4b_Ref_vs_ACC_MULT] Copy 'C:\Users\palli\Music\ABM_Vivado_Projects\formal_equiv\proofs\F4_exact_multiplier\F4b_Ref_vs_ACC_MULT_miter.v' to 'C:\Users\palli\Music\ABM_Vivado_Projects\formal_equiv\proofs\F4_exact_multiplier\F4b_Ref_vs_ACC_MULT\src\F4b_Ref_vs_ACC_MULT_miter.v'.
+SBY 14:20:48 [F4b_Ref_vs_ACC_MULT] engine_0: smtbmc bitwuzla
+SBY 14:20:48 [F4b_Ref_vs_ACC_MULT] base: starting process "cd F4b_Ref_vs_ACC_MULT/src& yosys -ql ../model/design.log ../model/design.ys"
+SBY 14:20:49 [F4b_Ref_vs_ACC_MULT] base: finished (returncode=0)
+SBY 14:20:49 [F4b_Ref_vs_ACC_MULT] prep: starting process "cd F4b_Ref_vs_ACC_MULT/model& yosys -ql design_prep.log design_prep.ys"
+SBY 14:20:49 [F4b_Ref_vs_ACC_MULT] prep: finished (returncode=0)
+SBY 14:20:49 [F4b_Ref_vs_ACC_MULT] smt2: starting process "cd F4b_Ref_vs_ACC_MULT/model& yosys -ql design_smt2.log design_smt2.ys"
+SBY 14:20:49 [F4b_Ref_vs_ACC_MULT] smt2: finished (returncode=0)
+SBY 14:20:49 [F4b_Ref_vs_ACC_MULT] engine_0: starting process "cd F4b_Ref_vs_ACC_MULT& yosys-smtbmc -s bitwuzla --presat --unroll --noprogress -t 1  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2"
+SBY 14:20:50 [F4b_Ref_vs_ACC_MULT] engine_0: ##   0:00:00  Solver: bitwuzla
+SBY 14:20:50 [F4b_Ref_vs_ACC_MULT] engine_0: ##   0:00:00  Checking assumptions in step 0..
+SBY 14:20:50 [F4b_Ref_vs_ACC_MULT] engine_0: ##   0:00:00  Checking assertions in step 0..
+SBY 14:21:50 [F4b_Ref_vs_ACC_MULT] engine_0: ##   0:01:00  waiting for solver (1 minute)
+SBY 14:25:50 [F4b_Ref_vs_ACC_MULT] engine_0: ##   0:05:00  waiting for solver (5 minutes)

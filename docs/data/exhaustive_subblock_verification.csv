@@ -1,0 +1,10 @@
+subblock,domain,tested,mismatches,status
+"Triple_A_Generation (16-bit, V1 CARRY4/CARRY8)","ALL 65,536 16-bit inputs",65536,0,PASS
+"Triple_A_Generation (V2 A3 {a[15],a}+{a,1'b0})","ALL 65,536 16-bit inputs",65536,0,PASS
+Acc_Radix8 (radix8_encode + LUT0 + LUT2),"ALL 256 (b[3:0], a[i:i-2], tri_a[i]) combos",256,0,PASS
+Type-A exact PPA (Prop/Gen LUT6 pair),ALL 64 6-input truth table entries,64,0,PASS
+Type-A* approx PPA (Table V/VI check),ALL 128 (6-input x cin) cases,128,0,"PASS (max|e|=1, err=12.5%, bias=0)"
+App_radix8 / App_radix16 LUT6 (Tables II & III),ALL 64 6-input truth table entries,64,0,PASS
+Sign_LUT0 (PP0 Baugh-Wooley sign ext),"ALL 16 (b[3:1], a[15]) combos",16,0,PASS
+Sign_LUT1..3 (PP1..PP4 Baugh-Wooley sign ext),"ALL 32 (b[+2:-1], a[15]) combos",32,0,PASS
+"Carry_Chains algebraic eq (A=p|g, B=~p&g)","ALL 8 (prop, gen, cin) combos",8,0,PASS

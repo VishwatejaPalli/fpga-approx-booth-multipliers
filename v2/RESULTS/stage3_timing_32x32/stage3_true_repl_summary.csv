@@ -1,0 +1,3 @@
+variant,LUT,CARRY8,total_delay_ns,logic_delay_ns,route_delay_ns,logic_levels,startpoint,endpoint,max_fanout,top3_fanout,dyn_mW,clb_mW,sig_mW,static_W,PDP_pJ,saif_match_pct,fb_12500
+F30_TRUE_REPL_NOCONST,827,31,5.687,2.512,3.175,14,a[1],product[61],82,"b[19](82), b[16](76), b[13](70)",19.4,10.4,9.0,0.65,110.33,100.0,0
+F30_TRUE_REPL_CONSTR,818,31,4.183,2.499,1.684,14,a[1],product[61],82,"b[19](82), b[16](76), b[13](70)",20.1,10.4,9.7,0.65,84.08,100.0,0
