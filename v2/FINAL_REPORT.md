@@ -1,5 +1,7 @@
 # Final Experimental Report: V1 Fair Baseline Audit, Application Benchmarking & V2 Optimization
 
+> *Naming note: The proposed architecture is formally named **`BC-FABM`** (Bias-Cancelled FABM; `V3` variants: **`BC-FABM-OG`** / **`BC-FABM-BG`**). Internal folder, script, RTL, proof, and CSV identifiers retain `V2C_*`, `V3A_*`, and `V3B_*` for reproducibility.*
+
 **Platform:** AMD Vivado `2026.1` (win64) | **FPGA:** `xcvu065-ffvc1517-3-e` (Virtex UltraScale) | **All Hardware Measurements:** Out-of-context (`OOC`) routed netlists, **100.0% SAIF net match (`fb = 0` fallback nets)**, 20,000 independent uniform signed pairs at `100 MHz` (`0.1 mW` resolution via exact `DURATION/10` scaling; zero-delay `funcsim` — excludes combinational glitching).
 
 ---
@@ -42,11 +44,11 @@ Raw V1 reports are preserved untouched. Fixing the `xsim` escaped-identifier SAI
 
 *\*`A4` is clocked at `3.0 ns` (`333 MHz`, latency = 3 cycles incl. I/O regs); post-GSR `19,969/19,969` samples match `A2` identically.*
 
-- **Full 1,000,000-pair V2C validation (`v2/RESULTS/full_1M_validation/`):** Both winning `V2C` designs + `A2_CARRY8` passed full 1M-pair XSim RTL (`V1` stimulus, `0` X/Z), `7,921` directed signed corner cases (`0` X/Z), `A2_CARRY8 ≡ V1_F18` (`1,000,000/1,000,000`, `0` mismatches), and `model_abm16_decoupled ≡ routed funcsim (20k) ≡ RTL (90,910)` (`0` mismatches):
+- **Full 1,000,000-pair BC-FABM validation (`v2/RESULTS/full_1M_validation/`):** Both winning `BC-FABM` designs + `A2_CARRY8` passed full 1M-pair XSim RTL (`V1` stimulus, `0` X/Z), `7,921` directed signed corner cases (`0` X/Z), `A2_CARRY8 ≡ V1_F18` (`1,000,000/1,000,000`, `0` mismatches), and `model_abm16_decoupled ≡ routed funcsim (20k) ≡ RTL (90,910)` (`0` mismatches):
   - `V2C_18_20_C8` vs `V1_F20` (1M): `MED −56.3%` (`231,563` vs `530,094`), `bias −97.1%` (`−5,006`), `MRED −50.6%` (`0.8413%` vs `1.7027%`), `PRED ≤ 2%: 95.86%` (from `91.70%`), `max_abs −55.0%` (`1.67M` vs `3.72M`), corner `max_abs −35.4%`.
   - `V2C_16_18_C8` vs `V1_F18` (1M): `MED −54.2%` (`60,864` vs `132,851`), `bias −96.4%` (`−1,533`), `MRED −45.1%` (`0.2488%` vs `0.4533%`), `PRED ≤ 2%: 98.73%` (from `97.66%`), `max_abs −50.4%` (`435.9k` vs `879.7k`), corner `max_abs −38.2%`.
 - **Held-out 100k test split (`v2/accuracy_optimization/v2_trackB_train_val_test.csv`):** Zero overfitting across independent train/val/test seeds.
-- **Native `CARRY8` consistency:** Saved `0.1 mW` in 3/3 paired comparisons (`A1→A2`, `V2_18_20→V2C`, `V2_16_18→V2C`).
+- **Native `CARRY8` consistency:** Saved `0.1 mW` in 3/3 paired comparisons (`A1→A2`, `V2_18_20→BC-FABM`, `V2_16_18→BC-FABM`).
 
 ---
 

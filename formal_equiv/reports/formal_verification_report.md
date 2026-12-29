@@ -1,5 +1,7 @@
 # Formal Verification Report (`formal_equiv/`)
 
+> *Naming note: The proposed architecture is formally named **`BC-FABM`** (Bias-Cancelled FABM; `V3` variants: **`BC-FABM-OG`** / **`BC-FABM-BG`**). Internal folder, script, RTL, proof, and CSV identifiers retain `V2C_*`, `V3A_*`, and `V3B_*` for reproducibility.*
+
 > **Strict Isolation Notice:** This verification track is **100% independent** of Vivado simulation/implementation. Nothing in `v1_baseline/`, `v2/`, `COMPARATIVE_MULTIPLIERS/`, `docs/01–16`, `IMPROVEMENT_PLAN.md`, or `REPORT/PPT/` (47-slide PDF) was modified.
 
 - **Toolchain:** Portable **YosysHQ OSS CAD Suite `2026-12-26`** (`windows-x64`) installed outside the repo at `C:\Users\palli\oss-cad-suite\`
@@ -17,7 +19,7 @@
 |---|---|---|---|
 | **F1 — Primitives** | `LUT6`, `LUT6_2`, `CARRY4`, `CARRY8` (`SINGLE_CY8` & `DUAL_CY4`) | **`5 / 5 PASS`** (`2.12–2.78 s`, `z3`) | Matches AMD UG574 truth tables for all project `INIT` constants & carry modes |
 | **F2 — V1 Equiv. (`16×16`)** | `ABM_16x16_F18 ≡ A1 ≡ A2 ≡ A3 ≡ D1 ≡ D2`, plus `A4` seq. | **`6 / 6 PASS`** (`10.08–57.34 s`, `bitwuzla`) | **All `2³²` inputs proven**; `A4` confirmed **3-cycle** latency (`2-cyc` check logged `FAIL` as expected) |
-| **F3 — V2C Equiv. (`16b` & `32b`)** | `V2C 16/18` & `18/20` (`C4≡C8≡INF`); `32b Tri_a + CC1..5` (`C4≡C8`) | **`10 / 10 PASS`** (`2.41–14.61 s`, `bitwuzla`) | Full `2³²` proofs on `16×16`; decomposed submodule proofs on `32×32` |
+| **F3 — BC-FABM Equiv. (`16b` & `32b`)** | `BC-FABM 16/18` & `18/20` (`C4≡C8≡INF`); `32b Tri_a + CC1..5` (`C4≡C8`) | **`10 / 10 PASS`** (`2.41–14.61 s`, `bitwuzla`) | Full `2³²` proofs on `16×16`; decomposed submodule proofs on `32×32` |
 | **F4a — Exact Sub-Blocks** | `Tri_a` signed `3*a` (`16b`/`32b`, `C4`/`C8`), `CC1/2`, `Acc_Radix8` | **`7 / 7 PASS`** (`2.16–2.62 s`, `bitwuzla`/`z3`) | Initial unsigned `Tri_a` harness failed at `0xAAAA` (fixed to signed — see §3) |
 | **F4b — Exact `16×16` Multipliers** | `R16_BOOTH [13]`, `ACC_MULT [27]` vs `signed(a)*signed(b)` | **Deductively `PASS`** (mono `TIMEOUT` @ `60 s`) | `R16_BOOTH`: `Booth_Tree_obs` + `Atomic_R16_PPG` **`PASS`** (`5.41s + 2.14s`). `ACC_MULT`: `BW_Rows` + universal `3:2 CSA Lemma` **`PASS`** (`1.77s + 3.55s`) |
 | **F5 — Approx. Properties** | `ZERO_B`, `ZERO_BOTH`, `EXACT_REGION`, `F=49` struct, **`ZERO_A`** | **`14 PASS` / `6 REAL FAIL`** | **`ZERO_B` & `ZERO_BOTH` `6/6 PASS`**, **`EXACT_REGION` `PASS`**, **`F=49 -defer` `PASS`**, **`ZERO_A` `6/6 FAIL` (real HW finding — §4!)** |
@@ -70,7 +72,7 @@
 Because our `1,000,000`-pair outer-product dataset had **`zero_ref = 0`**, it never tested `a = 0` or `b = 0`. SymbiYosys (`Bitwuzla`) immediately proved:
 - **`b == 0 ⇒ product == 0` (`F5_ZERO_B`): `6 / 6 PASS`** (both `16×16` and `32×32`!).
 - **`a == 0 && b == 0 ⇒ product == 0` (`F5_ZERO_BOTH`): `6 / 6 PASS`**.
-- **`a == 0 ⇒ product == 0` (`F5_ZERO_A`): `6 / 6 FAIL` — real architectural limitation of `FABM` & `V2C`!**
+- **`a == 0 ⇒ product == 0` (`F5_ZERO_A`): `6 / 6 FAIL` — real architectural limitation of `FABM` & `BC-FABM`!**
 
 Exact witness products evaluated directly from the unmodified RTL via `Yosys eval`:
 
@@ -89,13 +91,13 @@ Exact witness products evaluated directly from the unmodified RTL via `Yosys eva
 ---
 
 ## 5. Additional Verified Properties (`F5`)
-- **`F5_EXACT_REGION_V2C_18_20` (`PASS`, `2.33 s`):** For `b = +8,192 (0x2000)` and all `a` with `a[6:0] == 0` (all active bits `≥ F_PPA = 20`), `V2C (18/20)` equals exact signed `a × b` with **0 error**.
+- **`F5_EXACT_REGION_V2C_18_20` (`PASS`, `2.33 s`):** For `b = +8,192 (0x2000)` and all `a` with `a[6:0] == 0` (all active bits `≥ F_PPA = 20`), `BC-FABM (18/20)` equals exact signed `a × b` with **0 error**.
 - **`F5_STRUCT_32b_F49_defer` (`PASS`, `1.26 s`):** With `read_verilog -sv -defer; chparam -set approximate_bit 49 Approxi_Multi`, `yosys check -assert -noinit` reported **0 problems** (no undriven nets, no multi-driven nets, no combinational loops) on the corrected `F = 49` generate-loop boundary.
 
 ---
 
 ## 6. Proof Boundary & What Is *Not* Claimed
-- **Approximate vs. Exact equality** (`V1`/`V2C` vs `Exact`) is **never** claimed — they intentionally differ.
-- **Monolithic `32×32` exact equivalence** is outside practical flat SAT/SMT runtime and was not claimed; `32×32` `V2C` verification covers decomposed `CARRY4 ≡ CARRY8` submodules (`6/6 PASS`), signed `Tri_a` (`2/2 PASS`), `F=49` structural checks (`PASS`), and `ZERO_B`/`ZERO_BOTH` (`PASS`).
+- **Approximate vs. Exact equality** (`V1`/`BC-FABM` vs `Exact`) is **never** claimed — they intentionally differ.
+- **Monolithic `32×32` exact equivalence** is outside practical flat SAT/SMT runtime and was not claimed; `32×32` `BC-FABM` verification covers decomposed `CARRY4 ≡ CARRY8` submodules (`6/6 PASS`), signed `Tri_a` (`2/2 PASS`), `F=49` structural checks (`PASS`), and `ZERO_B`/`ZERO_BOTH` (`PASS`).
 - **`F2_A2_vs_A4_PIPE2_3cyc`** is bounded model checking (`depth = 10` cycles after resetless fill), not unbounded `k`-induction.
-- **Vivado `xsim` cross-check of `cells_sim.v`** was optional and not run separately because `F1` proved exact UG574 algebraic parity for all 5 primitive modes and our earlier `V2C` behavioral-vs-Vivado-`funcsim` check already passed `20,000/20,000` (`0` mismatches).
+- **Vivado `xsim` cross-check of `cells_sim.v`** was optional and not run separately because `F1` proved exact UG574 algebraic parity for all 5 primitive modes and our earlier `BC-FABM` behavioral-vs-Vivado-`funcsim` check already passed `20,000/20,000` (`0` mismatches).

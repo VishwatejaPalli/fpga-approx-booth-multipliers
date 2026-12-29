@@ -1,5 +1,7 @@
 # Deliverable 4: Hardware Performance Report (Power & Timing Characterization)
 
+> *Naming note: The proposed architecture is formally named **`BC-FABM`** (Bias-Cancelled FABM; `V3` variants: **`BC-FABM-OG`** / **`BC-FABM-BG`**). Internal folder, script, RTL, proof, and CSV identifiers retain `V2C_*`, `V3A_*`, and `V3B_*` for reproducibility.*
+
 **Platform:** AMD Vivado `2026.1` (win64) | **Device:** `xcvu065-ffvc1517-3-e` (Virtex UltraScale) | **Methodology:** Out-of-context (`OOC`) routed netlists, **100.0% SAIF net annotation (`fb = 0` fallback nets)** using 20,000 independent uniform signed pairs (`fair_saif_{16,32}bit_20k.txt`). Resolution of `0.1 mW` at `100 MHz` is achieved via exact `DURATION/10` scaling (identical static probabilities and transition counts; zero-delay `funcsim` excludes combinational glitching).
 
 > **Why Static Power Is Constant (`0.648 W`):** Device static (leakage) power is dominated by the `xcvu065` die fabric (`358,080` LUTs, `44,760` `CARRY8`s), while each multiplier uses only `0.05%–0.29%` of the chip. Therefore, `Dynamic`, `CLB Logic`, and `Signals` power are the meaningful comparison metrics.

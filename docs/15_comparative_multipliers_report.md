@@ -1,8 +1,10 @@
 # 15 — Comparative Architecture Implementation & Evaluation (Independent FPGA Study)
 
+> *Naming note: The proposed architecture is formally named **`BC-FABM`** (Bias-Cancelled FABM; `V3` variants: **`BC-FABM-OG`** / **`BC-FABM-BG`**). Internal folder, script, RTL, proof, and CSV identifiers retain `V2C_*`, `V3A_*`, and `V3B_*` for reproducibility.*
+
 This report provides **two strictly separated comparisons** as recommended for peer-reviewed VLSI rigor:
 1. **Comparison 1 (Reproduction Check):** Verifying our reproduced `V1` (`FABM`) and competitor RTL accuracy/resources against published Guo et al. (*IEEE TVLSI*, vol. 34, no. 3, Mar. 2026) Tables VII & VIII.
-2. **Comparison 2 (Independent FPGA Evaluation):** Comparing **Proposed `V2C`** head-to-head against reproduced exact and approximate competitors under **strictly identical conditions**:
+2. **Comparison 2 (Independent FPGA Evaluation):** Comparing **Proposed `BC-FABM`** head-to-head against reproduced exact and approximate competitors under **strictly identical conditions**:
    - **FPGA:** `xcvu065-ffvc1517-3-e` (Virtex UltraScale, speed `-3`, extended temp `E`)
    - **Tool:** AMD Vivado `2026.1` (win64), `-mode out_of_context`, **`-max_dsp 0` (`DSP = 0` everywhere)**
    - **Accuracy:** Identical `1,000 × 1,000 = 1,000,000` signed outer-product pairs (`xz = 0`) + `7,921` directed corner cases (`xz = 0`)
@@ -28,7 +30,7 @@ Raw CSVs: [comparative_1M_accuracy.csv](../COMPARATIVE_MULTIPLIERS/FINAL_COMPARI
 | 9 | `AxBM1` | Waris et al., *TCAS-II* 2021 `[34]` | **PENDING ORIGINAL PDF/RTL** | IEEE/RG paywall; `AxE1` truth table not guessed |
 | 10 | `AxBM2` | Waris et al., *TCAS-II* 2021 `[34]` | **PENDING ORIGINAL PDF/RTL** | IEEE/RG paywall; `AxE2` + T15 table not guessed |
 
-*(Also preserved as baseline: `Exact_16x16` [Vivado inferred `a*b`, `use_dsp="no"`], `V1 FABM F14–F20`, and proposed `V2C 16/18` & `18/20`.)*
+*(Also preserved as baseline: `Exact_16x16` [Vivado inferred `a*b`, `use_dsp="no"`], `V1 FABM F14–F20`, and proposed `BC-FABM 16/18` & `18/20`.)*
 
 > **Scientific integrity note:** We **refused to fabricate** unverified RTL for `[19]`, `[33]`, and `[34]` without their original equations/RTL. Notably, during reproduction of `ABM1` & `ABM2_C9`, strict fingerprint testing against Jiang Table 4 & Guo Table VII caught a real `w == 4'b1111` sign-mask bug (`neg = w[3] & (~mag0)`), fixing `ABM1` from `32.97% → 53.88%` exact rate and matching Table VII to **4 significant digits**.
 
@@ -69,20 +71,20 @@ Raw CSVs: [comparative_1M_accuracy.csv](../COMPARATIVE_MULTIPLIERS/FINAL_COMPARI
 | `V1 FABM F16` | Paper FABM | 206 | 8 | 3.414 | 1.615 / 1.799 | — | 3.60 | 2.2 / 1.4 | 12.29 | 703.3 | 0.1309 | 0.1781 | 99.22% | 38,249 | −12,392 | 262,472 | 48,428 | 99.73% |
 | `V1 FABM F18` | Paper FABM | 194 | 8 | 3.553 | 1.825 / 1.728 | 10 | 3.60 | 2.2 / 1.4 | 12.79 | 689.3 | 0.4533 | 0.6186 | 97.66% | 132,851 | −43,177 | 879,696 | 169,155 | 99.86% |
 | `V1 FABM F20` | Paper FABM | 183 | 8 | 3.315 | 1.723 / 1.592 | 10 | 3.30 | 2.1 / 1.2 | 10.94 | 606.6 | 1.7027 | 2.4684 | 91.70% | 530,094 | −175,398 | 3,716,880 | 677,435 | 99.92% |
-| **`V2C (16/18, C8)`** | **Proposed V2C** | **202** | **8** | **3.465** | 1.767 / 1.698 | 10 | **3.50** | 2.1 / 1.4 | **12.13** | **699.9** | **0.2488** | **0.2834** | **98.73%** | **60,864** | **−1,533** | **435,875** | **80,747** | 99.83% |
-| **`V2C (18/20, C8)`** | **Proposed V2C** | **191** | **8** | **3.425** | 1.577 / 1.848 | **9** | **3.30** | 2.1 / 1.3 | **11.30** | **654.2** | **0.8413** | **1.0783** | **95.86%** | **231,563** | **−5,006** | **1,673,520** | **311,474** | 99.91% |
+| **`BC-FABM (16/18, C8)`** | **Proposed BC-FABM** | **202** | **8** | **3.465** | 1.767 / 1.698 | 10 | **3.50** | 2.1 / 1.4 | **12.13** | **699.9** | **0.2488** | **0.2834** | **98.73%** | **60,864** | **−1,533** | **435,875** | **80,747** | 99.83% |
+| **`BC-FABM (18/20, C8)`** | **Proposed BC-FABM** | **191** | **8** | **3.425** | 1.577 / 1.848 | **9** | **3.30** | 2.1 / 1.3 | **11.30** | **654.2** | **0.8413** | **1.0783** | **95.86%** | **231,563** | **−5,006** | **1,673,520** | **311,474** | 99.91% |
 
 ### Key Honest Takeaways From the Independent FPGA Comparison
-1. **`V2C` dominates every reproduced approximate Booth multiplier (`ABM1`, `ABM2-C9`, `V1 F18/F20`) and every exact reference (`R16_BOOTH`, `ACC_MULT`, `Exact_16x16`) on LUT, PDP, and ADP:**
-   - **`V2C (18/20, C8)` vs. `ABM1 [18]`:** `−38.6%` LUTs (`191` vs `311`), `−63.6%` `CARRY8`, `−17.0%` delay, `−43.1%` power, **`−52.8%` PDP** (`11.30` vs `23.92 pJ`), **`−49.0%` ADP**.
-   - **`V2C (18/20, C8)` vs. `ABM2_C9 [18]`:** `−25.7%` LUTs (`191` vs `257`), `−33.3%` `CARRY8`, `−4.3%` delay, `−28.3%` power, **`−31.4%` PDP** (`11.30` vs `16.47 pJ`), **`−28.9%` ADP**.
-   - **`V2C (16/18, C8)` vs. `ABM2_C9 [18]`:** `−21.4%` LUTs, `−33.3%` `CARRY8`, `−3.2%` delay, `−23.9%` power, **`−26.3%` PDP** (`12.13` vs `16.47 pJ`), **`−23.9%` ADP** (while `ABM2_C9` stays lower `MRED`: `0.075%` vs `0.249%`).
-   - **`V2C (18/20, C8)` vs. `R4_BOOTH` (textbook exact):** `−41.2%` LUTs (`191` vs `325`), `−36.5%` power (`3.30` vs `5.20 mW`), **`−27.6%` PDP** (`11.30` vs `15.60 pJ`), **`−32.9%` ADP** (`654.2` vs `975.0`).
+1. **`BC-FABM` dominates every reproduced approximate Booth multiplier (`ABM1`, `ABM2-C9`, `V1 F18/F20`) and every exact reference (`R16_BOOTH`, `ACC_MULT`, `Exact_16x16`) on LUT, PDP, and ADP:**
+   - **`BC-FABM (18/20, C8)` vs. `ABM1 [18]`:** `−38.6%` LUTs (`191` vs `311`), `−63.6%` `CARRY8`, `−17.0%` delay, `−43.1%` power, **`−52.8%` PDP** (`11.30` vs `23.92 pJ`), **`−49.0%` ADP**.
+   - **`BC-FABM (18/20, C8)` vs. `ABM2_C9 [18]`:** `−25.7%` LUTs (`191` vs `257`), `−33.3%` `CARRY8`, `−4.3%` delay, `−28.3%` power, **`−31.4%` PDP** (`11.30` vs `16.47 pJ`), **`−28.9%` ADP**.
+   - **`BC-FABM (16/18, C8)` vs. `ABM2_C9 [18]`:** `−21.4%` LUTs, `−33.3%` `CARRY8`, `−3.2%` delay, `−23.9%` power, **`−26.3%` PDP** (`12.13` vs `16.47 pJ`), **`−23.9%` ADP** (while `ABM2_C9` stays lower `MRED`: `0.075%` vs `0.249%`).
+   - **`BC-FABM (18/20, C8)` vs. `R4_BOOTH` (textbook exact):** `−41.2%` LUTs (`191` vs `325`), `−36.5%` power (`3.30` vs `5.20 mW`), **`−27.6%` PDP** (`11.30` vs `15.60 pJ`), **`−32.9%` ADP** (`654.2` vs `975.0`).
    - **`R4_BOOTH` vs. `R16_BOOTH [13]` & `ACC_MULT [27]`:** `R4_BOOTH` cuts `R16_BOOTH` by `−42.8%` LUTs / `−74.1%` PDP (`15.60` vs `60.24 pJ`) and beats `ACC_MULT` BW on LUTs (`325` vs `392`, `−17.1%`) and ADP (`975.0` vs `1,118.8`, `−12.9%`).
-   - **`V2C (18/20, C8)` vs. `R16_BOOTH [13]`:** `−66.4%` LUTs, `−74.0%` power, **`−81.2%` PDP** (`11.30` vs `60.24 pJ`).
-   - **`V2C (18/20, C8)` vs. `ACC_MULT [27]` (BW CSA):** `−51.3%` LUTs, `−36.5%` power, **`−23.9%` PDP** (`11.30` vs `14.84 pJ`).
+   - **`BC-FABM (18/20, C8)` vs. `R16_BOOTH [13]`:** `−66.4%` LUTs, `−74.0%` power, **`−81.2%` PDP** (`11.30` vs `60.24 pJ`).
+   - **`BC-FABM (18/20, C8)` vs. `ACC_MULT [27]` (BW CSA):** `−51.3%` LUTs, `−36.5%` power, **`−23.9%` PDP** (`11.30` vs `14.84 pJ`).
 2. **Important honest finding on `TRUNC_14*` / `TRUNC_16*` (Static CSA-tree truncation):**
-   - Without Frustaci's dynamic-truncation MUX control network (`[22]`, which cost `322 LUT / 23 Carry8` in Table VII!), a **plain static-column-truncated Baugh–Wooley CSA tree** achieves remarkably low delay (`2.735–2.762 ns`), power (`2.50–3.10 mW`), and PDP (`6.84–8.56 pJ`) on UltraScale — **outperforming both `V1 FABM` and `V2C` on pure hardware PDP** (with lower `MRED`/`NMED` than `V2C 18/20`!).
+   - Without Frustaci's dynamic-truncation MUX control network (`[22]`, which cost `322 LUT / 23 Carry8` in Table VII!), a **plain static-column-truncated Baugh–Wooley CSA tree** achieves remarkably low delay (`2.735–2.762 ns`), power (`2.50–3.10 mW`), and PDP (`6.84–8.56 pJ`) on UltraScale — **outperforming both `V1 FABM` and `BC-FABM` on pure hardware PDP** (with lower `MRED`/`NMED` than `BC-FABM 18/20`!).
    - **Why that matters:** It shows that **static PP-column truncation in a Baugh–Wooley CSA tree is a remarkably strong UltraScale FPGA baseline** when runtime dynamic precision isn't needed — and explains *why* Guo et al. compared against dynamic `Truncation-14/16` (`322 LUT`) rather than static truncation. **For true academic fairness, any follow-up paper should keep static BW truncation in the table AND note `TRUNC_*` lacks dynamic precision control.**
 
 ---
@@ -100,7 +102,7 @@ All 11 charts share **one palette, marker set, typography, methodology badge, an
   6. [comp_6_mred_vs_pdp.png](../COMPARATIVE_MULTIPLIERS/FINAL_COMPARISON/charts/comp_6_mred_vs_pdp.png)
   7. [comp_7_mred_vs_adp.png](../COMPARATIVE_MULTIPLIERS/FINAL_COMPARISON/charts/comp_7_mred_vs_adp.png)
 - **4 Redesigned Executive Dashboards:**
-  - [dash_A_v2c_pct_improvement.png](../COMPARATIVE_MULTIPLIERS/FINAL_COMPARISON/charts/dash_A_v2c_pct_improvement.png) — `% Change of V2C vs Paired V1` across all 5 pairs (`16×16` & `32×32`)
+  - [dash_A_v2c_pct_improvement.png](../COMPARATIVE_MULTIPLIERS/FINAL_COMPARISON/charts/dash_A_v2c_pct_improvement.png) — `% Change of BC-FABM vs Paired V1` across all 5 pairs (`16×16` & `32×32`)
   - [dash_B_v1_vs_base_paper.png](../COMPARATIVE_MULTIPLIERS/FINAL_COMPARISON/charts/dash_B_v1_vs_base_paper.png) — `Our V1 / Base Paper` parity check (Tables VII & VIII)
   - [dash_C_32x32_log_pareto.png](../COMPARATIVE_MULTIPLIERS/FINAL_COMPARISON/charts/dash_C_32x32_log_pareto.png) — Log-scale `32×32` `MRED` with paired `V1 → V2C` arrows
   - [dash_D_16x16_sdf_timesim_clean.png](../COMPARATIVE_MULTIPLIERS/FINAL_COMPARISON/charts/dash_D_16x16_sdf_timesim_clean.png) — Dedicated `16×16` SDF `timesim` glitch-aware power & PDP

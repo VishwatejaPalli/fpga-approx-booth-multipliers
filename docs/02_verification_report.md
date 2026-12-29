@@ -1,5 +1,7 @@
 # Deliverable 2: Verification Report (Exhaustive Sub-Blocks, Directed Corners, Randomized & Gate-Level)
 
+> *Naming note: The proposed architecture is formally named **`BC-FABM`** (Bias-Cancelled FABM; `V3` variants: **`BC-FABM-OG`** / **`BC-FABM-BG`**). Internal folder, script, RTL, proof, and CSV identifiers retain `V2C_*`, `V3A_*`, and `V3B_*` for reproducibility.*
+
 **Scope:** All 9 V1 baseline designs (`Exact_16x16`, `Exact_32x32`, `ABM_16x16_F14/16/18/20`, `ABM_32x32_F30/40/50`), the `32×32 F=49` boundary configuration, and all 9 V2 hardware variants.
 
 > **Important Verification Distinction:** Approximate multipliers are **not** expected to match exact products on every input. Exact functional equivalence applies only to `Exact_16x16`, `Exact_32x32`, and exact sub-blocks (`Triple_A_Generation`, `Acc_Radix8`, `Type-A`, `Type-B`, `Sign_LUT*`). For approximate designs, verification checks: (1) zero unexpected `X`/`Z` values, (2) correct signed two's-complement bit widths (32-bit for 16×16, 64-bit for 32×32), (3) `0` mismatches against the verified reference model, and (4) reproducible error metrics.
@@ -67,7 +69,7 @@ Every V2 variant was simulated **after place-and-route** using `write_verilog -m
 
 ---
 
-## 5. Full 1,000,000-Pair, Corner-Case & Cross-Layer Equivalence Validation (Winning V2C + A2)
+## 5. Full 1,000,000-Pair, Corner-Case & Cross-Layer Equivalence Validation (Winning BC-FABM + A2)
 Sources: [head_to_head_1M_V1_vs_V2C.csv](../v2/RESULTS/full_1M_validation/head_to_head_1M_V1_vs_V2C.csv), [v2c_corner_cases_7921.csv](../v2/RESULTS/full_1M_validation/v2c_corner_cases_7921.csv), [v2c_equivalence_checks.csv](../v2/RESULTS/full_1M_validation/v2c_equivalence_checks.csv).
 
 | Check | Vectors | Mismatches / X-Z | Status |

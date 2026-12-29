@@ -1,5 +1,7 @@
 # Complete Research Deliverables Index (`docs/`)
 
+> *Naming note: The proposed architecture is formally named **`BC-FABM`** (Bias-Cancelled FABM; `V3` variants: **`BC-FABM-OG`** / **`BC-FABM-BG`**). Internal folder, script, RTL, proof, and CSV identifiers retain `V2C_*`, `V3A_*`, and `V3B_*` for reproducibility.*
+
 All **17** thesis/paper-ready deliverables for V1 baseline validation (`01`–`07`), the 7-Stage V2 Analysis & Optimization Plan (`08`–`14`, incl. Stage 4B `32×32` SDF `timesim`), Phase C comparative evaluation (`15`), Native Vivado `2026.1` Deep Sign-Off & Hierarchical Power (`16`), and the `V3` `ZERO_A` Hardware Gating Study (`17`), measured on **`xcvu065-ffvc1517-3-e`** using **AMD Vivado `2026.1` (win64)** with **100.0% SAIF net annotation (`fb = 0`)**:
 
 ## Phase A — V1 Baseline & V2 Ablation (`01`–`07`)
@@ -22,8 +24,8 @@ All **17** thesis/paper-ready deliverables for V1 baseline validation (`01`–`0
 | **9** | Stage 2 — Deep Accuracy & Compensation Analysis | [09_v2_accuracy_optimization.md](../docs/09_v2_accuracy_optimization.md) | `data/stage2_{error_decomposition_1M,compensation_results,compensation_eval_1M,booth_code_v2c_18_20}.csv` |
 | **10** | Stage 3 — Speed, `CARRY8` & Fanout Timing | [10_v2_timing_optimization.md](../docs/10_v2_timing_optimization.md) | [stage3_true_repl_summary.csv](../v2/RESULTS/stage3_timing_32x32/stage3_true_repl_summary.csv), `F30_BASE_CONSTR` (`−29.4%` delay) |
 | **11** | Stage 4 & 4B — Glitch-Aware SDF `timesim` (`16b` & `32b`) | [11_v2_power_optimization.md](../docs/11_v2_power_optimization.md) | `timesim_glitch_power{,_32x32}/`, `figures/stage4_*.png`, `dash_D`, `dash_E` |
-| **12** | Stage 5 — `32×32` `V2C` Scalability Validation | [12_v2_32x32_scalability.md](../docs/12_v2_32x32_scalability.md) | `v2/RESULTS/scalability_32x32/v2c_32x32_{hw_summary,1M_accuracy,corners}.csv` |
-| **13** | Stage 6 — Application Validation (JPEG & FIR) | [13_v2_application_validation.md](../docs/13_v2_application_validation.md) | `v2/RESULTS/app_benchmarks/v2_{jpeg_dct_results,fir_operand_orientation,fir_ripple_and_fr_dev}.csv` |
+| **12** | Stage 5 — `32×32` `BC-FABM` Scalability Validation | [12_v2_32x32_scalability.md](../docs/12_v2_32x32_scalability.md) | `v2/RESULTS/scalability_32x32/v2c_32x32_{hw_summary,1M_accuracy,corners}.csv` |
+| **13** | Stage 6 — Application Validation (JPEG & FIR) | [13_v2_application_validation.md](../docs/13_v2_application_validation.md) | `v2/RESULTS/app_benchmarks/v2_{jpeg_dct_results,fir_operand_orientation,fir_ripple_and_fr_dev}.csv, house_4105_*` |
 | **14** | Stage 7 — Final Comparative Analysis & Novelty | [14_final_v2_comparative_analysis.md](../docs/14_final_v2_comparative_analysis.md) | All 7 graphs in `docs/figures/stage7/` (`1_mred_vs_lut.png` .. `7_application_quality_comparison.png`) |
 | **15** | Phase C — Independent Competitor FPGA Benchmark | [15_comparative_multipliers_report.md](../docs/15_comparative_multipliers_report.md) | `COMPARATIVE_MULTIPLIERS/FINAL_COMPARISON/` (`6/10` paper + `R4_BOOTH`, 12 unified charts) |
 | **16** | Native Vivado `2026.1` Deep Sign-Off & Hier. SDF Power | [16_native_vivado_deep_analysis.md](../docs/16_native_vivado_deep_analysis.md) | `v2/RESULTS/deep_vivado_analysis/` (`13/13` DCPs: `0` DRC/route/meth errs, `Tri_a`/`CC4` glitch breakdown) |

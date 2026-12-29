@@ -1,5 +1,7 @@
 # Stage 1 (`08`): V2 Reference Architecture & Baseline Comparison (`16×16`)
 
+> *Naming note: The proposed architecture is formally named **`BC-FABM`** (Bias-Cancelled FABM; `V3` variants: **`BC-FABM-OG`** / **`BC-FABM-BG`**). Internal folder, script, RTL, proof, and CSV identifiers retain `V2C_*`, `V3A_*`, and `V3B_*` for reproducibility.*
+
 **Objective:** Lock down the exact validated baseline and identify the best existing V2 configuration prior to further accuracy, timing, power, and `32×32` scalability experiments.
 
 **Validation Standard:**
@@ -11,7 +13,7 @@
 
 ## 1. Consolidated 1M-Validated Comparison Table (`16×16`)
 
-| Metric | Exact `16×16` | `V1 F14` | `V1 F16` | `V1 F18` | `V1 F20` | **`V2C 16/18` (`C8`)** | **`V2C 18/20` (`C8`)** |
+| Metric | Exact `16×16` | `V1 F14` | `V1 F16` | `V1 F18` | `V1 F20` | **`BC-FABM 16/18` (`C8`)** | **`BC-FABM 18/20` (`C8`)** |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | `F_r8` / `F_ppa` | exact | 14 / 14 | 16 / 16 | 18 / 18 | 20 / 20 | **16 / 18** | **18 / 20** |
 | **MRED (%)** | 0.0000 | 0.0474 | 0.1309 | 0.4533 | 1.7027 | **0.2488** | **0.8413** |
@@ -38,7 +40,7 @@
 
 ## 2. Identification of the Reference V2 Candidate(s)
 
-Two complementary **Pareto-optimal V2C reference architectures** emerge depending on the target design point:
+Two complementary **Pareto-optimal BC-FABM reference architectures** emerge depending on the target design point:
 
 1. **Primary Efficiency / Low-Power Reference — `V2C_16x16_Fr8_18_Fp_20_C8`:**
    - **Strictly beats `V1 F18`** on every hardware metric (`−3` LUTs, `−0.128 ns` delay, `−0.3 mW` dynamic power, `−11.6%` PDP, `−13.0%` PDP vs. `Exact`), shallowest combinational depth (`9` logic levels).
@@ -47,7 +49,7 @@ Two complementary **Pareto-optimal V2C reference architectures** emerge dependin
    - **Strictly beats `V1 F18`** on delay (`−2.5%`), dynamic power (`−2.8%`), PDP (`−5.2%`), **and** all error metrics (`MED −54.2%`, `MRED −45.1%`, `bias −96.4%`, `max_abs −50.4%`, `PRED +1.07 pp`) for `+8` LUTs (still **4 fewer LUTs** than `V1 F16`).
 
 **Remaining Weaknesses to Address in Stages 2–5:**
-- `V2C 18/20` still has `MRED = 0.8413%` (small-magnitude `0–25%` inputs) and `bias = −5,006` (vs. `0` exact).
+- `BC-FABM 18/20` still has `MRED = 0.8413%` (small-magnitude `0–25%` inputs) and `bias = −5,006` (vs. `0` exact).
 - **Routing dominates delay (`49%–54%` @ 16-bit, `58%` @ `32×32 F30`)** due to high-fanout Booth overlap bits (`b[12]` = 44–48 loads @ 16-bit; **`b[28]` = 100 loads @ `32×32 F30`**).
 - Zero-delay `funcsim` excludes combinational glitch power (**Stage 4** resolves this with SDF `timesim`).
-- `V2C` has not yet been scaled to **`32×32`** (**Stage 5** tests `28/30`, `38/40`, `48/50`).
+- `BC-FABM` has not yet been scaled to **`32×32`** (**Stage 5** tests `28/30`, `38/40`, `48/50`).

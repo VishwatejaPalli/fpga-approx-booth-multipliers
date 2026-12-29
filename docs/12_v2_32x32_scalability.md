@@ -1,6 +1,8 @@
-# 12 — Stage 5: `32×32` `V2C` Scalability Validation
+# 12 — Stage 5: `32×32` `BC-FABM` Scalability Validation
 
-This report evaluates whether the winning `V2C` decoupled hybrid-radix + native UltraScale `CARRY8` architecture scales from `16×16` to **`32×32`** across all three base-paper operating points (`F = 30, 40, 50`), using **unconstrained OOC P&R** (matching the V1 baseline apples-to-apples), **`100.0%` SAIF net annotation (`fb = 0`)**, **full `1,000,000`-pair XSim RTL simulation** (`xz = 0`), and **`34,225` directed signed corner cases** (`xz = 0`).
+> *Naming note: The proposed architecture is formally named **`BC-FABM`** (Bias-Cancelled FABM; `V3` variants: **`BC-FABM-OG`** / **`BC-FABM-BG`**). Internal folder, script, RTL, proof, and CSV identifiers retain `V2C_*`, `V3A_*`, and `V3B_*` for reproducibility.*
+
+This report evaluates whether the winning `BC-FABM` decoupled hybrid-radix + native UltraScale `CARRY8` architecture scales from `16×16` to **`32×32`** across all three base-paper operating points (`F = 30, 40, 50`), using **unconstrained OOC P&R** (matching the V1 baseline apples-to-apples), **`100.0%` SAIF net annotation (`fb = 0`)**, **full `1,000,000`-pair XSim RTL simulation** (`xz = 0`), and **`34,225` directed signed corner cases** (`xz = 0`).
 
 Supporting sources:
 - [v2c_32x32_hw_summary.csv](../v2/RESULTS/scalability_32x32/v2c_32x32_hw_summary.csv)
@@ -33,7 +35,7 @@ Supporting sources:
 *(Timing-constraint headroom note from Stage 3: applying `set_max_delay 4.5` drops `V1 ABM_32x32_F30` alone from `5.860 → 4.136 ns` [`−29.4%`]; unconstrained numbers are kept above strictly for apples-to-apples comparison against the V1 baseline.)*
 
 ### Hardware Highlights
-- **`V2C` beats `V1` on dynamic power AND PDP at 3/3 `32×32` points** — even with `+11` to `+16` extra LUTs (`+1.8%` to `+2.3%`) — with **bigger relative savings than on `16×16`**:
+- **`BC-FABM` beats `V1` on dynamic power AND PDP at 3/3 `32×32` points** — even with `+11` to `+16` extra LUTs (`+1.8%` to `+2.3%`) — with **bigger relative savings than on `16×16`**:
   - `28/30` vs `V1_F30`: **`−7.1%` dyn power** (`17.0 → 15.8 mW`), **`−8.7%` PDP** (`99.62 → 90.94 pJ`)
   - `38/40` vs `V1_F40`: **`−5.4%` dyn power** (`14.8 → 14.0 mW`), **`−4.9%` PDP** (`71.37 → 67.84 pJ`)
   - `48/50` vs `V1_F50`: **`−3.8%` dyn power** (`13.2 → 12.7 mW`), **`−5.2%` PDP** (`61.18 → 57.99 pJ`)
@@ -46,11 +48,11 @@ Supporting sources:
 | Configuration | `MED` | `ΔMED` vs V1 | `NMED (2⁶³)` | `σ_e` | `MRED (%)` | `ΔMRED` vs V1 | `PRED ≤2%` | Mean Signed Bias | `Δ|bias|` vs V1 | Max `|e|` | `Δmax` vs V1 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | `V1_F30` | `1.648e+10` | Ref | `1.787e-9` | `2.297e+10` | `6.94e-6` | Ref | 100.0000% | `−6.475e+8` | Ref | `7.182e+10` | Ref |
-| **`V2C (28/30)`** | **`1.640e+10`** | `−0.5%` | `1.778e-9` | `2.296e+10` | **`6.49e-6`** | `−6.5%` | 100.0000% | **`−2.691e+8`** | **`−58.4%`** | **`6.973e+10`** | `−2.9%` |
+| **`BC-FABM (28/30)`** | **`1.640e+10`** | `−0.5%` | `1.778e-9` | `2.296e+10` | **`6.49e-6`** | `−6.5%` | 100.0000% | **`−2.691e+8`** | **`−58.4%`** | **`6.973e+10`** | `−2.9%` |
 | `V1_F40` | `8.573e+11` | Ref | `9.295e-8` | `9.721e+11` | `0.001315` | Ref | 99.9959% | `−4.734e+11` | Ref | `4.822e+12` | Ref |
-| **`V2C (38/40)`** | **`3.853e+11`** | **`−55.1%`** | **`4.178e-8`** | `4.852e+11` | **`0.000584`** | **`−55.6%`** | **99.9988%** | **`−8.142e+10`** | **`−82.8%`** | **`2.549e+12`** | **`−47.1%`** |
+| **`BC-FABM (38/40)`** | **`3.853e+11`** | **`−55.1%`** | **`4.178e-8`** | `4.852e+11` | **`0.000584`** | **`−55.6%`** | **99.9988%** | **`−8.142e+10`** | **`−82.8%`** | **`2.549e+12`** | **`−47.1%`** |
 | `V1_F50` | `6.185e+14` | Ref | `6.706e-5` | `7.616e+14` | `0.788556` | Ref | 95.9445% | `−2.120e+14` | Ref | `3.848e+15` | Ref |
-| **`V2C (48/50)`** | **`2.678e+14`** | **`−56.7%`** | **`2.904e-5`** | `3.482e+14` | **`0.371279`** | **`−52.9%`** | **97.8359%** | **`+4.367e+13`** | **`−79.4%`** | **`1.752e+15`** | **`−54.5%`** |
+| **`BC-FABM (48/50)`** | **`2.678e+14`** | **`−56.7%`** | **`2.904e-5`** | `3.482e+14` | **`0.371279`** | **`−52.9%`** | **97.8359%** | **`+4.367e+13`** | **`−79.4%`** | **`1.752e+15`** | **`−54.5%`** |
 
 ### Directed Corner-Case Verification (`34,225` Signed Pairs Each)
 
@@ -66,8 +68,8 @@ Supporting sources:
 
 ## 4. Scalability Verdict
 
-**`V2C` scales seamlessly in accuracy and beats `Exact_32x32` decisively under both zero-delay and SDF glitch-aware power:**
+**`BC-FABM` scales seamlessly in accuracy and beats `Exact_32x32` decisively under both zero-delay and SDF glitch-aware power:**
 1. **At `F=40` and `F=50`**, decoupling `F_R8 = F_PPA − 2` reproduces the exact same **`55%–57%` MED cut**, **`53%–56%` MRED cut**, **`47%–55%` max-error cut**, and **`79%–83%` signed-bias collapse** measured on `16×16`!
-2. Notice `V2C (48/50)` flips signed bias slightly **positive** (`+4.37e+13` vs `V1_F50`'s `−2.12e+14`), independently confirming the Stage 2 discovery that **`Type-A*` positive residual bias balances `App_radix8` negative bias across both bit widths**.
+2. Notice `BC-FABM (48/50)` flips signed bias slightly **positive** (`+4.37e+13` vs `V1_F50`'s `−2.12e+14`), independently confirming the Stage 2 discovery that **`Type-A*` positive residual bias balances `App_radix8` negative bias across both bit widths**.
 3. **At `F=30` (`28/30`)**, `MED` is nearly flat (`−0.5%`) because `App_radix16` (`PP0`, `PP1`) and `Type-A*` set the error floor — yet native `CARRY8` + decoupling still yields **`−7.1%` zero-delay dynamic power**, **`−8.7%` PDP**, and **`−58.4%` signed bias**.
-4. **Stage 4B SDF `timesim` Glitch-Aware Check (`5k` pairs @ `100 MHz`, `100.0%` SAIF, `fb = 0`):** `Exact_32x32` (`82× C8`) **doubles** (`15.1 → 30.4 mW`, `2.01×`, `155.74 pJ`); **`V2C (48/50)`** cuts SDF power **`−25.0%`** (`22.8 mW`) and PDP **`−33.2%`** (`104.10 pJ`) vs `Exact_32x32`, though `+11` extra exact Radix-8 LUTs (`16` vs `15` LL) raise SDF power `+1.5 mW` (`+7.0%`, `+5.4%` PDP) relative to `V1_F50` (`21.3 mW`, `98.73 pJ`) — mirroring `16×16` `V2C (18/20)` vs `V1_F20` (see [11_v2_power_optimization.md §5](../docs/11_v2_power_optimization.md)).
+4. **Stage 4B SDF `timesim` Glitch-Aware Check (`5k` pairs @ `100 MHz`, `100.0%` SAIF, `fb = 0`):** `Exact_32x32` (`82× C8`) **doubles** (`15.1 → 30.4 mW`, `2.01×`, `155.74 pJ`); **`BC-FABM (48/50)`** cuts SDF power **`−25.0%`** (`22.8 mW`) and PDP **`−33.2%`** (`104.10 pJ`) vs `Exact_32x32`, though `+11` extra exact Radix-8 LUTs (`16` vs `15` LL) raise SDF power `+1.5 mW` (`+7.0%`, `+5.4%` PDP) relative to `V1_F50` (`21.3 mW`, `98.73 pJ`) — mirroring `16×16` `BC-FABM (18/20)` vs `V1_F20` (see [11_v2_power_optimization.md §5](../docs/11_v2_power_optimization.md)).

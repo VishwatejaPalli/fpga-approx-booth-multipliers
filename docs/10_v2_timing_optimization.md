@@ -1,5 +1,7 @@
 # 10 — Stage 3: Speed, Carry-Chain & Physical Timing Optimization Analysis
 
+> *Naming note: The proposed architecture is formally named **`BC-FABM`** (Bias-Cancelled FABM; `V3` variants: **`BC-FABM-OG`** / **`BC-FABM-BG`**). Internal folder, script, RTL, proof, and CSV identifiers retain `V2C_*`, `V3A_*`, and `V3B_*` for reproducibility.*
+
 This report presents controlled post-route timing optimization experiments on **`xcvu065-ffvc1517-3-e`** (Vivado `2026.1`, `100.0%` SAIF net match, `fb = 0`), covering:
 1. **`16×16` Carry-chain architecture comparison (`A1` vs `A2` vs `A3`, plus pipelined `A4` separately).**
 2. **`32×32 F30` Controlled high-fanout replication & timing-constraint experiments on `b[28]`, `b[25]`, `b[22]`.**
@@ -57,8 +59,8 @@ From `F30_BASE_CONSTR_design_analysis.rpt` and `F30_BASE_CONSTR_ooc_timing.rpt`:
 
 ---
 
-## 4. Stage 3 Design Rule for Stage 5 (`32×32 V2C`)
+## 4. Stage 3 Design Rule for Stage 5 (`32×32 BC-FABM`)
 
-1. **Retain native `CARRY8` primitives** (`4+5+5+5+5+7 = 31 CARRY8` in `32×32 V2C`).
+1. **Retain native `CARRY8` primitives** (`4+5+5+5+5+7 = 31 CARRY8` in `32×32 BC-FABM`).
 2. **Exclude `LUT1` fanout replication** (`--with-repl` disabled) from `V2C_32x32`.
 3. **Methodology transparency:** Keep Stage 5 OOC synthesis **unconstrained** when comparing apples-to-apples against the unconstrained V1 `Exact_32x32` and `ABM_32x32_F30/40/50` baseline, while explicitly noting that timing-driven `set_max_delay 4.5` unlocks an additional `~29%` delay / `~25%` PDP headroom on `32×32` without RTL changes.

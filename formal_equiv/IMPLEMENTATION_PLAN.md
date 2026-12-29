@@ -1,5 +1,7 @@
 # Formal Verification Implementation Plan (`formal_equiv/`)
 
+> *Naming note: The proposed architecture is formally named **`BC-FABM`** (Bias-Cancelled FABM; `V3` variants: **`BC-FABM-OG`** / **`BC-FABM-BG`**). Internal folder, script, RTL, proof, and CSV identifiers retain `V2C_*`, `V3A_*`, and `V3B_*` for reproducibility.*
+
 > **Strict Isolation Rule:** This is an **independent verification track**. Nothing in `v1_baseline/`, `v2/`, `COMPARATIVE_MULTIPLIERS/`, `docs/01–16`, `IMPROVEMENT_PLAN.md`, or `REPORT/PPT/` (47-slide PDF) will be modified. All scripts, proof configurations, logs, counterexamples, and reports live exclusively inside `formal_equiv/`.
 
 > **Evidence Rule:** No design or property is marked `PASS` / proven unless a formal solver finishes with an explicit proof result (`PASS`). Actual solver runtimes are logged rather than assumed. Any `FAIL`, `UNKNOWN`, or `TIMEOUT` is reported verbatim with its counterexample witness (`.vcd` / `.yw`) when available.
@@ -14,7 +16,7 @@ We strictly separate **two distinct verification goals**:
    $$F_{\text{ref}}(A, B) \equiv F_{\text{dut}}(A, B) \quad \forall (A, B) \in [-2^{n-1},\, 2^{n-1}-1]^2$$
    *(For sequential `A4_16x16_F18_PIPE2`, equivalence is checked with 2-cycle latency offset after reset.)*
 
-2. **Property & Invariant Verification (`F5`)** — Approximate multipliers (`V1`, `V2C`) are **intentionally not equal** to `Exact`, so we verify targeted formal properties instead:
+2. **Property & Invariant Verification (`F5`)** — Approximate multipliers (`V1`, `BC-FABM`) are **intentionally not equal** to `Exact`, so we verify targeted formal properties instead:
    - Zero-operand behavior: $A = 0 \implies P_{\text{approx}} = 0$ and $B = 0 \implies P_{\text{approx}} = 0$ *(Note: if `App_radix8`/`App_radix16`/`Type-A*` introduces a nonzero residual at `0`, report as `FAIL` and save the counterexample witness — recall the `1M` outer-product dataset had `zero_ref = 0`.)*
    - Exact-region invariance: inputs whose active Booth windows and accumulation columns fall strictly above the approximation threshold $F$ satisfy $P_{\text{approx}} = P_{\text{exact}}$.
    - Signed-width / X-propagation invariants: deterministic 2's-complement bit width (`32`-bit / `64`-bit), no unintended `X`/`Z` under legal binary inputs.
@@ -88,7 +90,7 @@ All targets compare against `v1_baseline/RTL/ABM_16x16_F18/` (`top` with `CARRY4
 
 *(If `D1`/`D2` match fails on any input, capture the exact `.vcd` witness — remember we already rejected `D1`/`D2` on power, so discovering any subtle edge-case mismatch would be bonus rigor.)*
 
-### Stage F3 — `V2C` Cross-Architecture Equivalence (`16×16` & `32×32`)
+### Stage F3 — `BC-FABM` Cross-Architecture Equivalence (`16×16` & `32×32`)
 
 | Proof ID | Design A (Ref) | Design B (DUT) | Width | Approach / Timeout |
 |---|---|---|---|---|

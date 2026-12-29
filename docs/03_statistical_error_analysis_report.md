@@ -1,5 +1,7 @@
 # Deliverable 3: Statistical Error-Analysis Report
 
+> *Naming note: The proposed architecture is formally named **`BC-FABM`** (Bias-Cancelled FABM; `V3` variants: **`BC-FABM-OG`** / **`BC-FABM-BG`**). Internal folder, script, RTL, proof, and CSV identifiers retain `V2C_*`, `V3A_*`, and `V3B_*` for reproducibility.*
+
 **Datasets:**
 - **V1 Baseline (Full 1,000,000 Ordered Pairs per Config):** `<project>/sim/sim_results.csv` (exact arbitrary-precision Python signed int arithmetic).
 - **V2 Track B (Independent 100k Train / Val / Test Splits):** [v2_trackB_train_val_test.csv](../v2/accuracy_optimization/v2_trackB_train_val_test.csv).
@@ -64,7 +66,7 @@
 ## 6. Error Histograms & V2 Held-Out Test Comparison
 - Full V1 error histograms: [v1_error_histograms.png](../v1_baseline/RESULTS/error_analysis/v1_error_histograms.png).
 - V1 bit-accurate ablation chart: [abm16_ablation_med.png](../v1_baseline/RESULTS/error_analysis/abm16_ablation_med.png).
-- **V2C Full 1,000,000-Pair Head-to-Head Verification (Identical V1 Stimulus, `0` X/Z):**
+- **BC-FABM Full 1,000,000-Pair Head-to-Head Verification (Identical V1 Stimulus, `0` X/Z):**
   Source: [head_to_head_1M_V1_vs_V2C.csv](../v2/RESULTS/full_1M_validation/head_to_head_1M_V1_vs_V2C.csv).
 
   | Design (1M Pairs) | MED | NMED ($2^{31}$) | $\sigma_e$ | Bias | MRED (%) | PRED $\le 2\%$ | Max `\|Error\|` |

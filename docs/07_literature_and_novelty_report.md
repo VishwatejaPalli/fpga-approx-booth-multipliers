@@ -1,5 +1,7 @@
 # Deliverable 7: Related-Work Comparison & Novelty Justification
 
+> *Naming note: The proposed architecture is formally named **`BC-FABM`** (Bias-Cancelled FABM; `V3` variants: **`BC-FABM-OG`** / **`BC-FABM-BG`**). Internal folder, script, RTL, proof, and CSV identifiers retain `V2C_*`, `V3A_*`, and `V3B_*` for reproducibility.*
+
 > **Caution on Novelty Claims:** No novelty is claimed from merely combining standard techniques (native `CARRY8`, pipelining, or operand isolation). Every published value below is taken verbatim from **Guo et al., IEEE TVLSI, vol. 34, no. 3, Mar. 2026 (Tables VII & VIII)** unless explicitly marked as our own Vivado `2026.1` OOC measurement.
 
 ---
@@ -33,10 +35,10 @@
 | **Our V1 `FABM F14`** | Reprod. Guo 2026 (`CARRY4`) | 16 | 0.0474 | 0.093 | 99.68 | 3.710 | 3.9 (2.3) | 218 / 8 | 14.47 | xcvu065-3-e (2026.1) |
 | **Our V1 `FABM F18`** | Reprod. Guo 2026 (`CARRY4`) | 16 | 0.4533 | 0.619 | 97.66 | 3.553 | 3.6 (2.2) | 194 / 8 | 12.79 | xcvu065-3-e (2026.1) |
 | **Our V1 `FABM F20`** | Reprod. Guo 2026 (`CARRY4`) | 16 | 1.7027 | 2.468 | 91.70 | 3.315 | 3.3 (2.1) | 183 / 8 | 10.94 | xcvu065-3-e (2026.1) |
-| **Our V2C `16/18_C8`** | **Decoupled ($F_{r8}{=}16, F_{ppa}{=}18$) + `CARRY8`** | 16 | **0.2488** | **0.2834** | **98.73** | **3.465** | **3.5 (2.1)** | **202 / 8** | **12.13** | xcvu065-3-e (2026.1) |
-| **Our V2C `18/20_C8`** | **Decoupled ($F_{r8}{=}18, F_{ppa}{=}20$) + `CARRY8`** | 16 | **0.8413** | **1.0783** | **95.86** | **3.425** | **3.3 (2.1)** | **191 / 8** | **11.30** | xcvu065-3-e (2026.1) |
+| **Our BC-FABM `16/18_C8`** | **Decoupled ($F_{r8}{=}16, F_{ppa}{=}18$) + `CARRY8`** | 16 | **0.2488** | **0.2834** | **98.73** | **3.465** | **3.5 (2.1)** | **202 / 8** | **12.13** | xcvu065-3-e (2026.1) |
+| **Our BC-FABM `18/20_C8`** | **Decoupled ($F_{r8}{=}18, F_{ppa}{=}20$) + `CARRY8`** | 16 | **0.8413** | **1.0783** | **95.86** | **3.425** | **3.3 (2.1)** | **191 / 8** | **11.30** | xcvu065-3-e (2026.1) |
 
-*All Group B accuracy metrics (`V1` and `V2C`) are from full **1,000,000-pair** XSim RTL simulations using the identical V1 signed stimulus (`0` X/Z errors).*
+*All Group B accuracy metrics (`V1` and `BC-FABM`) are from full **1,000,000-pair** XSim RTL simulations using the identical V1 signed stimulus (`0` X/Z errors).*
 
 ---
 

@@ -1,5 +1,7 @@
 # Deliverable 6: FPGA Implementation & Physical Feasibility Analysis
 
+> *Naming note: The proposed architecture is formally named **`BC-FABM`** (Bias-Cancelled FABM; `V3` variants: **`BC-FABM-OG`** / **`BC-FABM-BG`**). Internal folder, script, RTL, proof, and CSV identifiers retain `V2C_*`, `V3A_*`, and `V3B_*` for reproducibility.*
+
 **Device:** `xcvu065-ffvc1517-3-e` (Virtex UltraScale: `358,080` LUTs, `44,760` `CARRY8`s, `716,160` FFs) | **Tool:** Vivado `2026.1` | **Source Reports:** `docs/data/physical_reports/*` and [fpga_physical_metrics_full.csv](../docs/data/fpga_physical_metrics_full.csv). All 12 representative designs were inspected directly from routed out-of-context checkpoints (`*_ooc_routed.dcp`).
 
 ---

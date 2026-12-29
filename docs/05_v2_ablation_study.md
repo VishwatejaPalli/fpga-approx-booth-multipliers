@@ -1,5 +1,7 @@
 # Deliverable 5: V2 Ablation Study & Optimization Analysis (16×16)
 
+> *Naming note: The proposed architecture is formally named **`BC-FABM`** (Bias-Cancelled FABM; `V3` variants: **`BC-FABM-OG`** / **`BC-FABM-BG`**). Internal folder, script, RTL, proof, and CSV identifiers retain `V2C_*`, `V3A_*`, and `V3B_*` for reproducibility.*
+
 **Objective & Acceptance Criteria (Defined Before Selection):**
 > Improve accuracy while maintaining or improving delay and power, without significant hardware-resource overhead, relative to the locked V1 baseline (`xcvu065-ffvc1517-3-e`, Vivado `2026.1`, `OOC`, **100.0% SAIF, `fb = 0`**).
 
