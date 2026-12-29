@@ -56,6 +56,45 @@ This deliverable validates whether the `V2C` decoupled hybrid-radix approximate 
 
 Visual comparison: [v2_jpeg_dct_comparison.png](../v2/RESULTS/app_benchmarks/v2_jpeg_dct_comparison.png).
 
+### 1.4 Standard USC-SIPI `4.1.05.tiff` ("House", `256×256`) Results (Re-run)
+
+To validate on the exact standard natural image used in Guo et al. Fig. 13 (`256×256` RGB, archived at [4.1.05.tiff](../v2/RESULTS/app_benchmarks/inputs/4.1.05.tiff)), [run_jpeg_house_4105.py](../v2/run_jpeg_house_4105.py) runs the **identical** Q50 / Q1.14 / `SHIFT_IN = 6` 8×8 2-D DCT pipeline on both **ITU-R BT.601 grayscale luminance (`Y`)** and **full 3-channel RGB** (`R, G, B` independently).
+
+#### Grayscale Luminance (`Y`, [house_4105_jpeg_dct_gray_results.csv](../v2/RESULTS/app_benchmarks/house_4105_jpeg_dct_gray_results.csv))
+
+| Config | MSE | MAE | RMSE | PSNR (dB) | SSIM | PSNR vs Exact (no Q, dB) | PSNR vs Exact (Q50, dB) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| `Q50 Quant Only` | 17.791 | 3.026 | 4.218 | 35.629 | 0.92331 | 35.629 | inf |
+| `Exact_16x16` | 17.791 | 3.026 | 4.218 | 35.629 | 0.92331 | inf | inf |
+| `FABM (F=14)` | 17.793 | 3.025 | 4.218 | 35.628 | 0.92326 | 71.552 | 54.457 |
+| `FABM (F=16)` | 17.813 | 3.023 | 4.221 | 35.624 | 0.92327 | 60.197 | 48.574 |
+| `FABM (F=18)` | 18.096 | 3.048 | 4.254 | 35.555 | 0.92291 | 48.599 | 42.087 |
+| `FABM (F=20)` | 23.906 | 3.558 | 4.889 | **34.346** | **0.90494** | **36.714** | 35.050 |
+| `BC-FABM (14/16)` | 17.794 | 3.026 | 4.218 | 35.628 | 0.92331 | 69.642 | 54.031 |
+| `BC-FABM (15/17)` | 17.801 | 3.028 | 4.219 | 35.626 | 0.92322 | 63.600 | 50.527 |
+| **`BC-FABM (16/18)`** | **17.835** | **3.029** | **4.223** | **35.618** | **0.92348** | **57.669** | **47.117** |
+| **`BC-FABM (18/20)`** | **18.510** | **3.114** | **4.302** | **35.457** | **0.92150** | **45.763** | **40.196** |
+
+#### Full RGB (`R, G, B` Channels, [house_4105_jpeg_dct_rgb_results.csv](../v2/RESULTS/app_benchmarks/house_4105_jpeg_dct_rgb_results.csv))
+
+| Config | MSE | MAE | RMSE | PSNR (dB) | SSIM | PSNR vs Exact (no Q, dB) | PSNR vs Exact (Q50, dB) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| `Q50 Quant Only` | 21.426 | 3.326 | 4.629 | 34.821 | 0.90623 | 34.821 | inf |
+| `Exact_16x16` | 21.426 | 3.326 | 4.629 | 34.821 | 0.90623 | inf | inf |
+| `FABM (F=14)` | 21.428 | 3.326 | 4.629 | 34.821 | 0.90625 | 70.391 | 53.938 |
+| `FABM (F=16)` | 21.447 | 3.329 | 4.631 | 34.817 | 0.90615 | 59.048 | 48.156 |
+| `FABM (F=18)` | 21.788 | 3.370 | 4.668 | 34.749 | 0.90474 | 47.375 | 41.999 |
+| `FABM (F=20)` | 31.573 | 4.209 | 5.619 | **33.138** | **0.84181** | **35.527** | 34.680 |
+| `BC-FABM (14/16)` | 21.428 | 3.327 | 4.629 | 34.821 | 0.90626 | 68.609 | 53.388 |
+| `BC-FABM (15/17)` | 21.433 | 3.328 | 4.630 | 34.820 | 0.90626 | 63.630 | 50.596 |
+| **`BC-FABM (16/18)`** | **21.454** | **3.329** | **4.632** | **34.816** | **0.90627** | **58.003** | **47.994** |
+| **`BC-FABM (18/20)`** | **21.918** | **3.386** | **4.682** | **34.723** | **0.90459** | **46.560** | **41.462** |
+
+**House (`4.1.05.tiff`) Takeaways:**
+- **`BC-FABM (18/20)` vs. `FABM (F=20)`:** Rescues the visible 8×8 grid artifacts in the sky — **`+1.111 dB` PSNR / `+0.01656` SSIM / `−22.6%` MSE** (Grayscale) and **`+1.585 dB` PSNR / `+0.06278` SSIM / `−30.6%` MSE** (RGB), with **`+9.05 dB` (Gray) / `+11.03 dB` (RGB)** higher pure multiplier fidelity (no Q50).
+- **`BC-FABM (16/18)` vs. `FABM (F=18)`:** **`+9.07 dB` (Gray) / `+10.63 dB` (RGB)** higher pure multiplier fidelity, sitting within `0.011 dB` (Gray) and `0.005 dB` (RGB) of `Exact_16x16`.
+- Visual figures: [house_4105_jpeg_dct_comparison.png](../v2/RESULTS/app_benchmarks/house_4105_jpeg_dct_comparison.png), [house_4105_jpeg_dct_all9_grid.png](../v2/RESULTS/app_benchmarks/house_4105_jpeg_dct_all9_grid.png), and [house_4105_error_maps.png](../v2/RESULTS/app_benchmarks/house_4105_error_maps.png).
+
 ---
 
 ## 2. Benchmark 2 — 40th-Order (41-Tap) Kaiser Low-Pass FIR Filter
