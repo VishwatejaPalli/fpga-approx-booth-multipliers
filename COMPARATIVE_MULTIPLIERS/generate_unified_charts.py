@@ -110,7 +110,7 @@ def load_comp():
     # Append V2C 16x16 (from validated 1M + 100%-SAIF CSVs)
     v2_hw = {r['name']: r for r in csv.DictReader((ROOT / 'v2/RESULTS/v2_experiments_summary.csv').open())}
     v2_1m = {r['design']: r for r in csv.DictReader((ROOT / 'v2/RESULTS/full_1M_validation/head_to_head_1M_V1_vs_V2C.csv').open())}
-    for k, lbl in [('V2C_16x16_Fr8_16_Fp_18_C8', 'V2C (16/18)'), ('V2C_16x16_Fr8_18_Fp_20_C8', 'V2C (18/20)')]:
+    for k, lbl in [('V2C_16x16_Fr8_16_Fp_18_C8', 'BC-FABM (16/18)'), ('V2C_16x16_Fr8_18_Fp_20_C8', 'BC-FABM (18/20)')]:
         h = v2_hw[k]; s = v2_1m[k]
         lut = int(h['LUT']); dly = float(h['delay_ns']); dyn = float(h['dyn_hi_res_W']) * 1000.0
         rows.append({
@@ -139,7 +139,7 @@ def plot_comp_scatter(rows, fname, xk, yk, xl, yl, title, offs, show_exact=True,
         'abm_c': 'Jiang et al. [18] (ABM1, ABM2-C9)',
         'trunc': 'Static PP-Trunc* (acc.-matched to [22])',
         'v1':    'Guo et al. V1 FABM (F14–F20)',
-        'v2c':   'Proposed V2C (Decoupled + CARRY8)',
+        'v2c':   'Proposed BC-FABM (Bias-Cancelled + CARRY8)',
     }
     for r in rows:
         if not show_exact and r['grp'] == 'exact':
@@ -194,7 +194,7 @@ def make_dash_a():
     ax.set_xticks(x); ax.set_xticklabels(cats, fontsize=9.8, fontweight='bold')
     ax.set_ylabel('% Change vs. Paired V1 Baseline  (Negative = Improvement)')
     ax.set_ylim(-112, 18)
-    fig.suptitle('Dashboard A: V2C Improvement Over Paired V1 Across Both 16×16 and 32×32', fontsize=11.8, fontweight='bold', y=1.01)
+    fig.suptitle('Dashboard A: BC-FABM Improvement Over Paired V1 Across Both 16×16 and 32×32', fontsize=11.6, fontweight='bold', y=1.01)
     fig.text(0.5, 0.952, 'All numbers: 1M pairs (xz=0) | xcvu065-ffvc1517-3-e | *Zero-delay funcsim @ 100 MHz, 100.0% SAIF (fb=0) — negative % is better',
              ha='center', fontsize=7.8, color='#555555', style='italic')
     ax.legend(fontsize=8.0, ncol=5, loc='upper center', bbox_to_anchor=(0.5, -0.10), frameon=True, edgecolor='#CCCCCC')
@@ -236,20 +236,20 @@ def make_dash_c_32b_log():
     pts = [
         # lbl, grp, dyn, pdp, mred, nmed_e7
         ('V1 F30',     'v1',  17.0, 99.62, 6.94e-6,  0.0179),
-        ('V2C 28/30',  'v2c', 15.8, 90.94, 6.49e-6,  0.0178),
-        ('V1 F40',     'v1',  14.8, 71.37, 1.315e-3, 0.9295),
-        ('V2C 38/40',  'v2c', 14.0, 67.84, 5.84e-4,  0.4178),
-        ('V1 F50',     'v1',  13.2, 61.18, 0.7886,   670.59),
-        ('V2C 48/50',  'v2c', 12.7, 57.99, 0.3713,   290.36),
+        ('BC-FABM 28/30',  'v2c', 15.8, 90.94, 6.49e-6,  0.0178),
+        ('V1 F40',         'v1',  14.8, 71.37, 1.315e-3, 0.9295),
+        ('BC-FABM 38/40',  'v2c', 14.0, 67.84, 5.84e-4,  0.4178),
+        ('V1 F50',         'v1',  13.2, 61.18, 0.7886,   670.59),
+        ('BC-FABM 48/50',  'v2c', 12.7, 57.99, 0.3713,   290.36),
     ]
     by_l = {p[0]: p for p in pts}
-    pairs = [('V1 F30', 'V2C 28/30'), ('V1 F40', 'V2C 38/40'), ('V1 F50', 'V2C 48/50')]
+    pairs = [('V1 F30', 'BC-FABM 28/30'), ('V1 F40', 'BC-FABM 38/40'), ('V1 F50', 'BC-FABM 48/50')]
     fig, (a1, a2) = plt.subplots(1, 2, figsize=(11.8, 4.9))
     for ax, xi, xl, offs in [
         (a1, 2, 'Zero-Delay Dynamic Power (mW @ 100 MHz)',
-         {'V1 F30': (-34, -15), 'V2C 28/30': (-46, 10), 'V1 F40': (-18, 12), 'V2C 38/40': (-52, -14), 'V1 F50': (8, 5), 'V2C 48/50': (-10, -16)}),
+         {'V1 F30': (-34, -15), 'BC-FABM 28/30': (-66, 10), 'V1 F40': (-18, 12), 'BC-FABM 38/40': (-74, -15), 'V1 F50': (8, 5), 'BC-FABM 48/50': (-10, -16)}),
         (a2, 3, 'Zero-Delay PDP = Dyn Power × Delay (pJ)',
-         {'V1 F30': (-42, -15), 'V2C 28/30': (-48, 10), 'V1 F40': (8, 5), 'V2C 38/40': (-52, -14), 'V1 F50': (8, 5), 'V2C 48/50': (8, -14)}),
+         {'V1 F30': (-42, -15), 'BC-FABM 28/30': (-68, 10), 'V1 F40': (8, 5), 'BC-FABM 38/40': (-74, -15), 'V1 F50': (8, 5), 'BC-FABM 48/50': (8, -16)}),
     ]:
         for pa, pb in pairs:
             ra, rb = by_l[pa], by_l[pb]
@@ -258,9 +258,9 @@ def make_dash_c_32b_log():
         for lbl, grp, dyn, pdp, mred, nmed in pts:
             xv = dyn if xi == 2 else pdp
             ax.scatter(xv, mred, s=110 if grp=='v2c' else 85, color=PAL[grp], marker=MRK[grp],
-                       edgecolor='white', lw=0.8, zorder=4, label=('V1 (FABM)' if lbl=='V1 F30' else ('V2C (Decoupled+CARRY8)' if lbl=='V2C 28/30' else None)))
+                       edgecolor='white', lw=0.8, zorder=4, label=('V1 (FABM)' if lbl=='V1 F30' else ('BC-FABM (Bias-Cancelled + C8)' if lbl=='BC-FABM 28/30' else None)))
             ax.annotate(lbl, (xv, mred), xytext=offs[lbl], textcoords='offset points',
-                        fontsize=8.2, fontweight='bold' if grp=='v2c' else 'normal',
+                        fontsize=7.8, fontweight='bold' if grp=='v2c' else 'normal',
                         color='#8A0C0C' if grp=='v2c' else '#222222')
         ex_x = 15.1 if xi == 2 else 77.36
         ax.axvline(ex_x, color=PAL['exact'], ls=':', lw=1.3, label=f'Exact 32×32 ({ex_x:.1f}{" mW" if xi==2 else " pJ"}, 0 err)')
@@ -268,9 +268,9 @@ def make_dash_c_32b_log():
         ax.set_xlabel(xl); ax.set_ylabel('MRED (%, log scale, 1M pairs)')
         ax.set_ylim(2e-6, 3.0)
         ax.grid(True, which='both', alpha=0.25, ls='--')
-        ax.legend(fontsize=7.6, loc='upper right')
-    fig.suptitle('Dashboard C: 32×32 Scalability — Log-Scale MRED with Paired V1 → V2C Arrows', fontweight='bold', y=1.01)
-    fig.text(0.5, 0.94, '32×32 signed | xcvu065-ffvc1517-3-e | Vivado 2026.1 OOC, 100.0% SAIF funcsim @ 100 MHz | Every V2C arrow moves DOWN-LEFT (better!)',
+        ax.legend(fontsize=7.3, loc='upper right')
+    fig.suptitle('Dashboard C: 32×32 Scalability — Log-Scale MRED with Paired V1 → BC-FABM Arrows', fontweight='bold', y=1.01)
+    fig.text(0.5, 0.94, '32×32 signed | xcvu065-ffvc1517-3-e | Vivado 2026.1 OOC, 100.0% SAIF funcsim @ 100 MHz | Every BC-FABM arrow moves DOWN-LEFT (better!)',
              ha='center', fontsize=7.6, color='#555555', style='italic')
     plt.savefig(OUT / 'dash_C_32x32_log_pareto.png')
     plt.close()
@@ -281,8 +281,8 @@ def make_dash_d_sdf():
     items = [
         ('Exact\n16×16',    3.821, 3.4, 6.1, 0.0000, 'exact'),
         ('V1\nF18',         3.553, 3.6, 5.6, 0.4533, 'v1'),
-        ('V2C\n(16/18)',    3.465, 3.5, 5.6, 0.2488, 'v2c'),
-        ('V2C\n(18/20)',    3.425, 3.3, 5.1, 0.8413, 'v2c'),
+        ('BC-FABM\n(16/18)',    3.465, 3.5, 5.6, 0.2488, 'v2c'),
+        ('BC-FABM\n(18/20)',    3.425, 3.3, 5.1, 0.8413, 'v2c'),
         ('V1\nF20',         3.315, 3.3, 4.5, 1.7027, 'v1'),
     ]
     fig, (a1, a2) = plt.subplots(1, 2, figsize=(11.8, 4.7))
@@ -321,7 +321,7 @@ def make_dash_e_sdf_32x32():
     """Dashboard E: Dedicated 32x32 SDF Glitch-Aware timesim (NEVER mixed with funcsim!)."""
     items = [
         ('Exact\n32×32\n(82 C8)',   5.123, 15.1, 30.4, 'exact'),
-        ('V2C\n(48/50)\n(31 C8)',   4.566, 12.7, 22.8, 'v2c'),
+        ('BC-FABM\n(48/50)\n(31 C8)',   4.566, 12.7, 22.8, 'v2c'),
         ('V1\nF50\n(31 C8)',        4.635, 13.2, 21.3, 'v1'),
     ]
     fig, (a1, a2) = plt.subplots(1, 2, figsize=(11.4, 4.7))
@@ -385,7 +385,7 @@ def main():
         {'R4_BOOTH': (-16, -15), 'R16_BOOTH': (-46, 10), 'ACC_MULT': (-18, 22), 'Exact_16x16': (-26, -15),
          'ABM1': (-12, 14), 'ABM2_C9': (6, 28), 'TRUNC_14': (-16, 20), 'TRUNC_16': (-24, 10),
          'ABM_16x16_F14': (-8, -15), 'ABM_16x16_F16': (-52, 8), 'ABM_16x16_F18': (10, 6),
-         'ABM_16x16_F20': (10, -4), 'V2C_16x16_Fr8_16_Fp_18_C8': (12, 12), 'V2C_16x16_Fr8_18_Fp_20_C8': (-68, 4)},
+         'ABM_16x16_F20': (10, -4), 'V2C_16x16_Fr8_16_Fp_18_C8': (12, 12), 'V2C_16x16_Fr8_18_Fp_20_C8': (-88, 4)},
         y_lim=(-0.18, 1.92), x_lim=(2.55, 5.00), pairs=pairs
     )
     plot_comp_scatter(
@@ -394,7 +394,7 @@ def main():
         {'R4_BOOTH': (-16, -15), 'R16_BOOTH': (-68, 9), 'ACC_MULT': (14, 18), 'Exact_16x16': (-28, -16),
          'ABM1': (-12, 12), 'ABM2_C9': (22, 16), 'TRUNC_14': (-60, -16), 'TRUNC_16': (-24, 12),
          'ABM_16x16_F14': (-12, -16), 'ABM_16x16_F16': (-52, 8), 'ABM_16x16_F18': (-44, 6),
-         'ABM_16x16_F20': (10, -4), 'V2C_16x16_Fr8_16_Fp_18_C8': (38, 48), 'V2C_16x16_Fr8_18_Fp_20_C8': (-68, 4)},
+         'ABM_16x16_F20': (10, -4), 'V2C_16x16_Fr8_16_Fp_18_C8': (38, 48), 'V2C_16x16_Fr8_18_Fp_20_C8': (-88, 4)},
         y_lim=(-0.28, 2.75), x_lim=(2.35, 5.05), pairs=pairs
     )
     plot_comp_scatter(
