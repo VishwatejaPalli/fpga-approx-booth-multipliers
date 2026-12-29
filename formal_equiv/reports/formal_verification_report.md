@@ -2,7 +2,7 @@
 
 > *Naming note: The proposed architecture is formally named **`BC-FABM`** (Bias-Cancelled FABM; `V3` variants: **`BC-FABM-OG`** / **`BC-FABM-BG`**). Internal folder, script, RTL, proof, and CSV identifiers retain `V2C_*`, `V3A_*`, and `V3B_*` for reproducibility.*
 
-> **Strict Isolation Notice:** This verification track is **100% independent** of Vivado simulation/implementation. Nothing in `v1_baseline/`, `v2/`, `COMPARATIVE_MULTIPLIERS/`, `docs/01–16`, `IMPROVEMENT_PLAN.md`, or `REPORT/PPT/` (47-slide PDF) was modified.
+> **Strict Isolation Notice:** This verification track is **100% independent** of Vivado simulation/implementation. Nothing in `v1_baseline/`, `v2/`, `COMPARATIVE_MULTIPLIERS/`, `docs/01–17`, `IMPROVEMENT_PLAN.md`, or `report/ppt/` (50-slide PDF) was modified.
 
 - **Toolchain:** Portable **YosysHQ OSS CAD Suite `2026-12-26`** (`windows-x64`) installed outside the repo at `C:\Users\palli\oss-cad-suite\`
 - **Archive:** `oss-cad-suite-windows-x64-20261226.tgz` (`566,324,320` bytes)

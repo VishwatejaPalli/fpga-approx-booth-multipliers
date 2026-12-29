@@ -46,7 +46,7 @@ Raw V1 reports are preserved untouched. Fixing the `xsim` escaped-identifier SAI
 
 - **Full 1,000,000-pair BC-FABM validation (`v2/RESULTS/full_1M_validation/`):** Both winning `BC-FABM` designs + `A2_CARRY8` passed full 1M-pair XSim RTL (`V1` stimulus, `0` X/Z), `7,921` directed signed corner cases (`0` X/Z), `A2_CARRY8 ≡ V1_F18` (`1,000,000/1,000,000`, `0` mismatches), and `model_abm16_decoupled ≡ routed funcsim (20k) ≡ RTL (90,910)` (`0` mismatches):
   - `V2C_18_20_C8` vs `V1_F20` (1M): `MED −56.3%` (`231,563` vs `530,094`), `bias −97.1%` (`−5,006`), `MRED −50.6%` (`0.8413%` vs `1.7027%`), `PRED ≤ 2%: 95.86%` (from `91.70%`), `max_abs −55.0%` (`1.67M` vs `3.72M`), corner `max_abs −35.4%`.
-  - `V2C_16_18_C8` vs `V1_F18` (1M): `MED −54.2%` (`60,864` vs `132,851`), `bias −96.4%` (`−1,533`), `MRED −45.1%` (`0.2488%` vs `0.4533%`), `PRED ≤ 2%: 98.73%` (from `97.66%`), `max_abs −50.4%` (`435.9k` vs `879.7k`), corner `max_abs −38.2%`.
+  - `V2C_16_18_C8` vs `V1_F18` (1M): `MED −54.2%` (`60,864` vs `132,851`), `bias −96.4%` (`−1,533`), `MRED −45.1%` (`0.2488%` vs `0.4533%`), `PRED ≤ 2%: 98.73%` (from `97.66%`), `max_abs −50.5%` (`435.9k` vs `879.7k`), corner `max_abs −38.2%`.
 - **Held-out 100k test split (`v2/accuracy_optimization/v2_trackB_train_val_test.csv`):** Zero overfitting across independent train/val/test seeds.
 - **Native `CARRY8` consistency:** Saved `0.1 mW` in 3/3 paired comparisons (`A1→A2`, `V2_18_20→BC-FABM`, `V2_16_18→BC-FABM`).
 
@@ -76,4 +76,5 @@ Raw V1 reports are preserved untouched. Fixing the `xsim` escaped-identifier SAI
 - Final comparison & Pareto plots: `v2/RESULTS/final_comparison/{final_v1_v2_comparison.xlsx, final_16x16_v1_vs_v2.csv, pareto_16x16_nmed_vs_lut.png, pareto_16x16_nmed_vs_delay.png, pareto_16x16_nmed_vs_pdp.png}`
 - V2 raw results: `v2/RESULTS/v2_experiments_summary.csv`
 - App benchmarks: `v2/RESULTS/app_benchmarks/{v2_jpeg_dct_results.csv, v2_jpeg_dct_comparison.png, v2_fir_operand_orientation.csv, v2_fir_operand_swap_response.png}`
-- Presentation: `REPORT/PPT/ALR_Major_Project_Presentation.tex` (compiled to PDF)
+- Presentation: `report/ppt/ALR_Major_Project_Presentation.tex` (compiled to 50-slide PDF)
+- Follow-on deliverables completed: **USC-SIPI House `4.1.05.tiff` JPEG DCT** (`BC-FABM 18/20`: `+1.11 dB` gray / `+1.59 dB` RGB over `FABM F=20`, `+9.05` / `+11.03 dB` pure mult. fidelity; `docs/13 §1.4`), **Phase C `R4_BOOTH` + 6 paper designs** (`docs/15`), **Native Vivado deep sign-off** (`docs/16`), **Standalone Formal (`69` runs + `6/6` `V3`)**, and **`V3` `ZERO_A` gating study** (`docs/17`).

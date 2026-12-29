@@ -68,7 +68,7 @@ def main():
             pred_1m = float(r1m['PRED_le_2pct'])
             med_1m = float(r1m['MED'])
         else:
-            nmed_1m = None if 'Exact' in nm else float(r['NMED_2_2n_minus_1'])
+            nmed_1m = 0.0 if 'Exact' in nm else float(r['NMED_2_2n_minus_1'])
             mred_1m = 0.0 if 'Exact' in nm else float(r['MRED_pct'])
             pred_1m = 100.0 if 'Exact' in nm else float(r['PRED_le_2pct'])
             med_1m = 0.0 if 'Exact' in nm else float(r['MED'])
@@ -194,9 +194,9 @@ def main():
             ax.annotate(r['design'].replace('ABM_16x16_', ''), (r[xcol], r['NMED_2_31_1M']),
                         xytext=(dx, dy), textcoords='offset points', fontsize=7.8, color='#191970', fontweight='bold')
         if not v2_b.empty:
-            ax.scatter(v2_b[xcol], v2_b['NMED_2_31_1M'], s=105, color='#008080', marker='D', label='V2 Decoupled / Combined', zorder=5)
+            ax.scatter(v2_b[xcol], v2_b['NMED_2_31_1M'], s=105, color='#008080', marker='D', label='BC-FABM / Decoupled', zorder=5)
             for _, r in v2_b.iterrows():
-                lbl = r['design'].replace('V2_16x16_', '').replace('V2C_16x16_', 'V2C:').replace('_Fp_', '/').replace('Fr8_', '')
+                lbl = r['design'].replace('V2_16x16_', '').replace('V2C_16x16_', 'BC-FABM:').replace('_Fp_', '/').replace('Fr8_', '')
                 dx, dy = LABEL_OFFSETS.get(r['design'], (5, -10))
                 ax.annotate(lbl, (r[xcol], r['NMED_2_31_1M']),
                             xytext=(dx, dy), textcoords='offset points', fontsize=7.2, color='#006666')

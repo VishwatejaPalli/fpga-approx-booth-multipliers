@@ -46,7 +46,7 @@ Two complementary **Pareto-optimal BC-FABM reference architectures** emerge depe
    - **Strictly beats `V1 F18`** on every hardware metric (`−3` LUTs, `−0.128 ns` delay, `−0.3 mW` dynamic power, `−11.6%` PDP, `−13.0%` PDP vs. `Exact`), shallowest combinational depth (`9` logic levels).
    - **Matches `V1 F20` dynamic power (`3.3 mW`)** while cutting 1M `MED` by **−56.3%**, `MRED` by **−50.6%**, `bias` by **−97.1%**, `max_abs` by **−55.0%**, and rescuing JPEG DCT edges by **+5.68 dB**.
 2. **Primary Accuracy-Per-LUT Reference — `V2C_16x16_Fr8_16_Fp_18_C8`:**
-   - **Strictly beats `V1 F18`** on delay (`−2.5%`), dynamic power (`−2.8%`), PDP (`−5.2%`), **and** all error metrics (`MED −54.2%`, `MRED −45.1%`, `bias −96.4%`, `max_abs −50.4%`, `PRED +1.07 pp`) for `+8` LUTs (still **4 fewer LUTs** than `V1 F16`).
+   - **Strictly beats `V1 F18`** on delay (`−2.5%`), dynamic power (`−2.8%`), PDP (`−5.2%`), **and** all error metrics (`MED −54.2%`, `MRED −45.1%`, `bias −96.4%`, `max_abs −50.5%`, `PRED +1.07 pp`) for `+8` LUTs (still **4 fewer LUTs** than `V1 F16`).
 
 **Remaining Weaknesses to Address in Stages 2–5:**
 - `BC-FABM 18/20` still has `MRED = 0.8413%` (small-magnitude `0–25%` inputs) and `bias = −5,006` (vs. `0` exact).

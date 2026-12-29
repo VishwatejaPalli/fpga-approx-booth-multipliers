@@ -129,7 +129,7 @@ v1_baseline/
 ├── PRESENTATION/
 └── README.md        # Exact command sequence, Vivado version, part, RNG seed, and reproduction notes
 ```
-Also compile `REPORT/PPT/ALR_Major_Project_Presentation.tex` (2 `pdflatex` passes) and verify all 19 figures before archiving—and **update or footnote** the power-savings slide after Finding 1 is re-measured.
+Also compile `report/ppt/ALR_Major_Project_Presentation.tex` (2 `pdflatex` passes) and verify all figures before archiving—and **update or footnote** the power-savings slide after Finding 1 is re-measured.
 
 ---
 

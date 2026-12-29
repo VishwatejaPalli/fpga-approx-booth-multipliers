@@ -26,8 +26,8 @@ D16 = [
     ('V1 F16',     206, 3.414, 3.6, None, 0.1309, 0.1781, 'v1'),
     ('V1 F18',     194, 3.553, 3.6, 5.6, 0.4533, 0.6186, 'v1'),
     ('V1 F20',     183, 3.315, 3.3, 4.5, 1.7027, 2.4684, 'v1'),
-    ('V2C 16/18',  202, 3.465, 3.5, 5.6, 0.2488, 0.2834, 'v2'),
-    ('V2C 18/20',  191, 3.425, 3.3, 5.1, 0.8413, 1.0783, 'v2'),
+    ('BC-FABM 16/18', 202, 3.465, 3.5, 5.6, 0.2488, 0.2834, 'v2'),
+    ('BC-FABM 18/20', 191, 3.425, 3.3, 5.1, 0.8413, 1.0783, 'v2'),
 ]
 
 # 32x32 dataset: (label, LUT, delay_ns, fs_dyn_mW, MRED_pct, NMED_1e5, grp)
@@ -36,9 +36,9 @@ D32 = [
     ('V1 F30',      818, 5.860, 17.0, 0.000007, 0.00018, 'v1'),
     ('V1 F40',      698, 4.822, 14.8, 0.001315, 0.00929, 'v1'),
     ('V1 F50',      604, 4.635, 13.2, 0.788556, 6.7059, 'v1'),
-    ('V2C 28/30',   833, 5.756, 15.8, 0.000006, 0.00018, 'v2'),
-    ('V2C 38/40',   714, 4.846, 14.0, 0.000584, 0.00418, 'v2'),
-    ('V2C 48/50',   615, 4.566, 12.7, 0.371279, 2.9036, 'v2'),
+    ('BC-FABM 28/30', 833, 5.756, 15.8, 0.000006, 0.00018, 'v2'),
+    ('BC-FABM 38/40', 714, 4.846, 14.0, 0.000584, 0.00418, 'v2'),
+    ('BC-FABM 48/50', 615, 4.566, 12.7, 0.371279, 2.9036, 'v2'),
 ]
 
 COL = {'exact': '#222222', 'v1': '#1f77b4', 'v2': '#d62728'}
@@ -52,7 +52,7 @@ def dual_scatter(fname, title, xl16, yl16, xl32, yl32, pts16, pts32, off16, off3
         (a2, pts32, off32, xl32, yl32, '32×32 (1M pairs)', log_y32),
     ]:
         # Group lines
-        for grp, ls, nm in [('v1', '--', 'V1 (FABM)'), ('v2', '-', 'V2C (Decoupled + CARRY8)')]:
+        for grp, ls, nm in [('v1', '--', 'V1 (FABM)'), ('v2', '-', 'BC-FABM (Bias-Cancelled + CARRY8)')]:
             gp = sorted([p for p in pts if p[3] == grp], key=lambda t: t[1])
             if len(gp) >= 2:
                 ax.plot([p[1] for p in gp], [p[2] for p in gp], ls, color=COL[grp], alpha=0.65, label=nm, zorder=2)
@@ -83,9 +83,9 @@ dual_scatter(
     [(d[0], d[1], d[5], d[7]) for d in D16],
     [(d[0], d[1], d[4], d[6]) for d in D32],
     {'Exact': (-28, 10), 'V1 F14': (6, 8), 'V1 F16': (6, 8), 'V1 F18': (6, 8),
-     'V1 F20': (6, -12), 'V2C 16/18': (-44, -14), 'V2C 18/20': (-48, 8)},
+     'V1 F20': (6, -12), 'BC-FABM 16/18': (-62, -14), 'BC-FABM 18/20': (-64, 8)},
     {'Exact': (-30, 10), 'V1 F30': (-32, 10), 'V1 F40': (6, 9), 'V1 F50': (6, -10),
-     'V2C 28/30': (-10, -15), 'V2C 38/40': (-50, -14), 'V2C 48/50': (8, -14)},
+     'BC-FABM 28/30': (-10, -15), 'BC-FABM 38/40': (-66, -14), 'BC-FABM 48/50': (8, -14)},
 )
 
 # 2) NMED vs Delay
@@ -96,9 +96,9 @@ dual_scatter(
     [(d[0], d[2], d[6], d[7]) for d in D16],
     [(d[0], d[2], d[5], d[6]) for d in D32],
     {'Exact': (-26, 9), 'V1 F14': (-32, 9), 'V1 F16': (-38, -14), 'V1 F18': (6, 6),
-     'V1 F20': (6, -10), 'V2C 16/18': (8, -12), 'V2C 18/20': (-48, 8)},
+     'V1 F20': (6, -10), 'BC-FABM 16/18': (8, -12), 'BC-FABM 18/20': (-66, 8)},
     {'Exact': (-18, 9), 'V1 F30': (-32, 10), 'V1 F40': (-28, 10), 'V1 F50': (8, -8),
-     'V2C 28/30': (-42, -15), 'V2C 38/40': (6, -13), 'V2C 48/50': (8, 6)},
+     'BC-FABM 28/30': (-62, -15), 'BC-FABM 38/40': (6, -13), 'BC-FABM 48/50': (8, 6)},
 )
 
 # 3) NMED vs Power (16x16 SDF glitch-aware + 32x32 zero-delay 100%-SAIF)
@@ -109,9 +109,9 @@ dual_scatter(
     [(d[0], d[4], d[6], d[7]) for d in D16 if d[4] is not None],
     [(d[0], d[3], d[5], d[6]) for d in D32],
     {'Exact': (-24, 10), 'V1 F18': (8, 4), 'V1 F20': (6, -10),
-     'V2C 16/18': (8, -10), 'V2C 18/20': (-54, -8)},
+     'BC-FABM 16/18': (8, -10), 'BC-FABM 18/20': (-74, -8)},
     {'Exact': (7, 10), 'V1 F30': (-26, 10), 'V1 F40': (-38, 12), 'V1 F50': (8, -8),
-     'V2C 28/30': (-20, -15), 'V2C 38/40': (-48, -13), 'V2C 48/50': (8, 5)},
+     'BC-FABM 28/30': (-20, -15), 'BC-FABM 38/40': (-68, -13), 'BC-FABM 48/50': (8, 5)},
 )
 
 # 4) MRED vs PDP (zero-delay 100%-SAIF for unified 16b & 32b comparison)
@@ -122,9 +122,9 @@ dual_scatter(
     [(d[0], d[2] * d[3], d[5], d[7]) for d in D16],
     [(d[0], d[2] * d[3], d[4], d[6]) for d in D32],
     {'Exact': (7, 5), 'V1 F14': (-18, 10), 'V1 F16': (-38, -13), 'V1 F18': (8, 5),
-     'V1 F20': (6, -10), 'V2C 16/18': (-44, 9), 'V2C 18/20': (-48, 8)},
+     'V1 F20': (6, -10), 'BC-FABM 16/18': (-64, 9), 'BC-FABM 18/20': (-66, 8)},
     {'Exact': (6, 8), 'V1 F30': (-32, 10), 'V1 F40': (-10, 10), 'V1 F50': (8, -8),
-     'V2C 28/30': (-38, -15), 'V2C 38/40': (-48, -13), 'V2C 48/50': (8, 6)},
+     'BC-FABM 28/30': (-58, -15), 'BC-FABM 38/40': (-68, -13), 'BC-FABM 48/50': (8, 6)},
 )
 
 # 5) Delay vs LUT
@@ -135,9 +135,9 @@ dual_scatter(
     [(d[0], d[1], d[2], d[7]) for d in D16],
     [(d[0], d[1], d[2], d[6]) for d in D32],
     {'Exact': (-24, 9), 'V1 F14': (-10, 9), 'V1 F16': (-8, -14), 'V1 F18': (7, 6),
-     'V1 F20': (6, -10), 'V2C 16/18': (-6, 10), 'V2C 18/20': (-46, -13)},
-    {'Exact': (-28, 9), 'V1 F30': (-38, 8), 'V1 F40': (-36, -14), 'V1 F50': (-38, 8),
-     'V2C 28/30': (7, -8), 'V2C 38/40': (8, 6), 'V2C 48/50': (8, -10)},
+     'V1 F20': (6, -10), 'BC-FABM 16/18': (-16, 10), 'BC-FABM 18/20': (-66, -13)},
+    {'Exact': (-28, 9), 'V1 F30': (-38, 8), 'V1 F40': (-42, 8), 'V1 F50': (-38, 8),
+     'BC-FABM 28/30': (7, -10), 'BC-FABM 38/40': (8, 6), 'BC-FABM 48/50': (8, -10)},
 )
 
 # 6) Power vs Delay (16x16 zero-delay & SDF marked separately; here zero-delay 100%-SAIF for apples-to-apples width comparison)
@@ -148,14 +148,14 @@ dual_scatter(
     [(d[0], d[2], d[3], d[7]) for d in D16],
     [(d[0], d[2], d[3], d[6]) for d in D32],
     {'Exact': (-24, -14), 'V1 F14': (-24, 8), 'V1 F16': (-38, 8), 'V1 F18': (7, 6),
-     'V1 F20': (6, -12), 'V2C 16/18': (6, -12), 'V2C 18/20': (6, 8)},
+     'V1 F20': (6, -12), 'BC-FABM 16/18': (6, -12), 'BC-FABM 18/20': (6, 8)},
     {'Exact': (-28, 8), 'V1 F30': (-30, 8), 'V1 F40': (-10, 9), 'V1 F50': (-28, 9),
-     'V2C 28/30': (-10, -14), 'V2C 38/40': (7, -8), 'V2C 48/50': (-30, -14)},
+     'BC-FABM 28/30': (-18, -14), 'BC-FABM 38/40': (7, -8), 'BC-FABM 48/50': (-48, -14)},
 )
 
 # 7) Application Quality Comparison (JPEG 2-D DCT + 41-tap FIR)
 fig, (ax1, ax2, ax3) = plt.subplots(1, 3, figsize=(13.5, 4.5))
-j_lbl = ['Exact', 'V1 F16', 'V1 F18', 'V1 F20', 'V2C 16/18', 'V2C 18/20']
+j_lbl = ['Exact', 'V1 F16', 'V1 F18', 'V1 F20', 'BC-FABM\n16/18', 'BC-FABM\n18/20']
 j_mean = [37.345, 37.333, 37.188, 33.697, 37.332, 37.155]
 j_edge = [40.735, 40.723, 40.606, 34.817, 40.719, 40.495]
 jc = ['#333333', '#1f77b4', '#1f77b4', '#1f77b4', '#d62728', '#d62728']
@@ -167,17 +167,19 @@ for i, (m, e) in enumerate(zip(j_mean, j_edge)):
     ax1.text(i - w/2, m + 0.15, f'{m:.1f}', ha='center', va='bottom', fontsize=6.5)
     ax1.text(i + w/2, e + 0.15, f'{e:.1f}', ha='center', va='bottom', fontsize=6.5)
 ax1.set_xticks(xj); ax1.set_xticklabels(j_lbl, rotation=22, ha='right', fontsize=8)
-ax1.set_ylim(31.5, 43.0); ax1.set_ylabel('PSNR (dB)')
+ax1.set_ylim(31.5, 44.6); ax1.set_ylabel('PSNR (dB)')
 ax1.set_title('JPEG 8×8 2-D DCT (Q50)', fontsize=10, fontweight='bold')
-ax1.grid(axis='y', alpha=0.3); ax1.legend(fontsize=7.5, loc='lower left')
+ax1.grid(axis='y', alpha=0.3); ax1.legend(fontsize=7.3, loc='upper center', ncol=2)
 
-f_lbl = ['Exact', 'V1 F16\n(a=x,b=h)', 'V1 F18\n(a=x,b=h)', 'V1 F20\n(a=x,b=h)', 'V2C 16/18\n(a=h,b=x)', 'V2C 18/20\n(a=h,b=x)']
+f_lbl = ['Exact', 'V1 F16\n(a=x,b=h)', 'V1 F18\n(a=x,b=h)', 'V1 F20\n(a=x,b=h)', 'BC-FABM 16/18\n(a=h,b=x)', 'BC-FABM 18/20\n(a=h,b=x)']
 f_sb = [57.55, 56.63, 49.88, 38.58, 55.42, 46.69]
 f_mse = [0.0, 99.37, 1410.78, 32281.50, 211.34, 3054.37]
 xf = np.arange(len(f_lbl))
 ax2.bar(xf, f_sb, 0.58, color=jc, edgecolor='black', linewidth=0.5)
 for i, v in enumerate(f_sb):
-    ax2.text(i, v + 0.6, f'{v:.1f}', ha='center', va='bottom', fontsize=7.5, fontweight='bold' if i >= 4 else 'normal')
+    import math
+    vr = math.floor(v * 10.0 + 0.5) / 10.0
+    ax2.text(i, v + 0.6, f'{vr:.1f}', ha='center', va='bottom', fontsize=7.5, fontweight='bold' if i >= 4 else 'normal')
 ax2.set_xticks(xf); ax2.set_xticklabels(f_lbl, rotation=20, ha='right', fontsize=7.3)
 ax2.set_ylim(30, 63); ax2.set_ylabel('Min Stopband Atten. (8–16 kHz, dB)')
 ax2.set_title('41-Tap FIR Stopband Attenuation', fontsize=10, fontweight='bold')
@@ -192,7 +194,7 @@ ax3.set_ylim(50, 80000); ax3.set_ylabel('Output MSE vs Exact (log scale)')
 ax3.set_title('41-Tap FIR Output MSE (Lower Is Better)', fontsize=10, fontweight='bold')
 ax3.grid(axis='y', alpha=0.3, which='both')
 
-fig.suptitle('7. Application Quality Comparison: Exact vs. V1 (FABM) vs. V2C', fontsize=12, fontweight='bold', y=1.02)
+fig.suptitle('7. Application Quality Comparison: Exact vs. V1 (FABM) vs. BC-FABM', fontsize=12, fontweight='bold', y=1.02)
 plt.tight_layout()
 plt.savefig(OUT / '7_application_quality_comparison.png', dpi=180, bbox_inches='tight')
 plt.close()
