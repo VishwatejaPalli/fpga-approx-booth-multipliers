@@ -231,7 +231,7 @@ def make_fig11_area_delay_16b(rows):
         if i <= 5 or lbl_i in ('ABM2-C9 [18]', 'ABM1 [18]'):
             ax2_top.text(lv - 14, i, f'{lv}', va='center', ha='right', fontsize=6.1, color='#991B1B')
         elif lbl_i == 'R4-Booth (exact)':
-            ax2_top.text(lv + 6, i + 0.24, f'{lv}', va='bottom', ha='left', fontsize=6.1, color='#991B1B')
+            ax2_top.text(lv + 8, i - 0.24, f'{lv}', va='top', ha='left', fontsize=6.1, color='#991B1B')
         elif lbl_i == 'Acc-Mult [27]':
             ax2_top.text(lv + 8, i - 0.24, f'{lv}', va='top', ha='left', fontsize=6.1, color='#991B1B')
         else:
@@ -350,14 +350,47 @@ def make_fig11_area_delay_32b():
 
 
 def make_dash_a():
+    v1_hw = {r['project']: r for r in csv.DictReader((ROOT / 'v1_baseline/RESULTS/all_configurations_summary.csv').open())}
+    v1_st = {r['project']: r for r in csv.DictReader((ROOT / 'docs/data/v1_full_1M_statistical_metrics.csv').open())}
+    v2_hw = {r['name']: r for r in csv.DictReader((ROOT / 'v2/RESULTS/v2_experiments_summary.csv').open())}
+    v2_1m = {r['design']: r for r in csv.DictReader((ROOT / 'v2/RESULTS/full_1M_validation/head_to_head_1M_V1_vs_V2C.csv').open())}
+    v2_32_hw = {r['design']: r for r in csv.DictReader((ROOT / 'v2/RESULTS/scalability_32x32/v2c_32x32_hw_summary.csv').open())}
+    v2_32_1m = {r['config']: r for r in csv.DictReader((ROOT / 'v2/RESULTS/scalability_32x32/v2c_32x32_1M_accuracy.csv').open())}
+
+    def pct(new, old):
+        return (new / old - 1.0) * 100.0
+
     cats = ['MED', 'MRED', '|Bias|', 'Max |e|', 'Dyn Pwr*', 'PDP*', 'LUT']
-    pairs_data = {
-        '16b: 16/18 vs F18': [-54.2, -45.1, -96.4, -50.4, -2.8, -5.2, +4.1],
-        '16b: 18/20 vs F20': [-56.3, -50.6, -97.1, -55.0,  0.0, +3.3, +4.4],
-        '32b: 28/30 vs F30': [ -0.5,  -6.5, -58.4,  -2.9, -7.1, -8.7, +1.8],
-        '32b: 38/40 vs F40': [-55.1, -55.6, -82.8, -47.1, -5.4, -4.9, +2.3],
-        '32b: 48/50 vs F50': [-56.7, -52.9, -79.4, -54.5, -3.8, -5.2, +1.8],
-    }
+    pairs_data = {}
+    for lbl, n2, n1 in [
+        ('16b: 16/18 vs F18', 'V2C_16x16_Fr8_16_Fp_18_C8', 'ABM_16x16_F18'),
+        ('16b: 18/20 vs F20', 'V2C_16x16_Fr8_18_Fp_20_C8', 'ABM_16x16_F20'),
+    ]:
+        s2, s1 = v2_1m[n2], v1_st[n1]; h2, h1 = v2_hw[n2], v1_hw[n1]
+        dp2, dp1 = float(h2['dyn_hi_res_W']), float(h1['ooc_dyn_hi_res_W'])
+        dl2, dl1 = float(h2['delay_ns']), float(h1['ooc_delay_ns'])
+        pairs_data[lbl] = [
+            pct(float(s2['MED']), float(s1['MED'])),
+            pct(float(s2['MRED_pct']), float(s1['MRED_pct'])),
+            pct(abs(float(s2['mean_signed_error'])), abs(float(s1['mean_signed_error']))),
+            pct(float(s2['max_abs']), float(s1['max_abs'])),
+            pct(dp2, dp1), pct(dp2 * dl2, dp1 * dl1), pct(int(h2['LUT']), int(h1['ooc_LUT'])),
+        ]
+    for lbl, n2, n1 in [
+        ('32b: 28/30 vs F30', 'V2C_32x32_Fr8_28_Fp_30_C8', 'ABM_32x32_F30'),
+        ('32b: 38/40 vs F40', 'V2C_32x32_Fr8_38_Fp_40_C8', 'ABM_32x32_F40'),
+        ('32b: 48/50 vs F50', 'V2C_32x32_Fr8_48_Fp_50_C8', 'ABM_32x32_F50'),
+    ]:
+        s2, s1 = v2_32_1m[n2], v1_st[n1]; h2, h1 = v2_32_hw[n2], v1_hw[n1]
+        dp2, dp1 = float(h2['dyn_mW']) / 1000.0, float(h1['ooc_dyn_hi_res_W'])
+        dl2, dl1 = float(h2['delay_ns']), float(h1['ooc_delay_ns'])
+        pairs_data[lbl] = [
+            pct(float(s2['MED']), float(s1['MED'])),
+            pct(float(s2['MRED_pct']), float(s1['MRED_pct'])),
+            pct(abs(float(s2['mean_bias'])), abs(float(s1['mean_signed_error']))),
+            pct(float(s2['max_abs']), float(s1['max_abs'])),
+            pct(dp2, dp1), pct(dp2 * dl2, dp1 * dl1), pct(int(h2['LUT']), int(h1['ooc_LUT'])),
+        ]
     cols = ['#B91C1C', '#E07A5F', '#0F766E', '#1D4ED8', '#6D28D9']
     htch = ['', '//', '', '..', '\\\\']
     fig, ax = plt.subplots(figsize=(9.4, 4.3))
@@ -410,20 +443,35 @@ def make_dash_b():
 
 
 def make_dash_c_32b_log():
-    """Fig. 12-style 32x32 log-scale MRED — distinct glyphs per config, ZERO text clutter!"""
-    pts = [
-        ('Exact 32×32',      'exact', 15.1, 77.36, 0.0,      '*', '#1D4ED8', 110, 0.5),
-        ('FABM (F=30)',      'v1',    17.0, 99.62, 6.94e-6,  'v', 'none',    72,  1.3),
-        ('BC-FABM (28/30)',  'v2c',   15.8, 90.94, 6.49e-6,  '^', '#EF4444', 86,  0.7),
-        ('FABM (F=40)',      'v1',    14.8, 71.37, 1.315e-3, 'v', '#38BDF8', 72,  0.6),
-        ('BC-FABM (38/40)',  'v2c',   14.0, 67.84, 5.84e-4,  '^', '#DC2626', 86,  0.7),
-        ('FABM (F=50)',      'v1',    13.2, 61.18, 0.7886,   'v', '#1E3A8A', 72,  0.6),
-        ('BC-FABM (48/50)',  'v2c',   12.7, 57.99, 0.3713,   '^', '#7F1D1D', 90,  0.8),
-    ]
+    """Fig. 12-style 32x32 log-scale MRED — loaded directly from CSVs, ZERO text clutter!"""
+    v1_hw = {r['project']: r for r in csv.DictReader((ROOT / 'v1_baseline/RESULTS/all_configurations_summary.csv').open())}
+    v1_st = {r['project']: r for r in csv.DictReader((ROOT / 'docs/data/v1_full_1M_statistical_metrics.csv').open())}
+    v2_hw = {r['design']: r for r in csv.DictReader((ROOT / 'v2/RESULTS/scalability_32x32/v2c_32x32_hw_summary.csv').open())}
+    v2_1m = {r['config']: r for r in csv.DictReader((ROOT / 'v2/RESULTS/scalability_32x32/v2c_32x32_1M_accuracy.csv').open())}
+    ex_dyn = float(v1_hw['Exact_32x32']['ooc_dyn_hi_res_W']) * 1000.0
+    ex_pdp = ex_dyn * float(v1_hw['Exact_32x32']['ooc_delay_ns'])
+    pts = [('Exact 32×32', 'exact', ex_dyn, ex_pdp, 0.0, '*', '#1D4ED8', 110, 0.5)]
+    for lbl, src, k, mk, fc, sz, lw in [
+        ('FABM (F=30)',     'v1',  'ABM_32x32_F30',             'v', 'none',    72, 1.3),
+        ('BC-FABM (28/30)', 'v2c', 'V2C_32x32_Fr8_28_Fp_30_C8', '^', '#EF4444', 86, 0.7),
+        ('FABM (F=40)',     'v1',  'ABM_32x32_F40',             'v', '#38BDF8', 72, 0.6),
+        ('BC-FABM (38/40)', 'v2c', 'V2C_32x32_Fr8_38_Fp_40_C8', '^', '#DC2626', 86, 0.7),
+        ('FABM (F=50)',     'v1',  'ABM_32x32_F50',             'v', '#1E3A8A', 72, 0.6),
+        ('BC-FABM (48/50)', 'v2c', 'V2C_32x32_Fr8_48_Fp_50_C8', '^', '#7F1D1D', 90, 0.8),
+    ]:
+        if src == 'v1':
+            dyn = float(v1_hw[k]['ooc_dyn_hi_res_W']) * 1000.0
+            pdp = dyn * float(v1_hw[k]['ooc_delay_ns'])
+            mred = float(v1_st[k]['MRED_pct'])
+        else:
+            dyn = float(v2_hw[k]['dyn_mW'])
+            pdp = float(v2_hw[k]['PDP_pJ'])
+            mred = float(v2_1m[k]['MRED_pct'])
+        pts.append((lbl, src, dyn, pdp, mred, mk, fc, sz, lw))
     fig, (a1, a2) = plt.subplots(1, 2, figsize=(9.4, 4.1), sharey=True)
     for ax, xi, xl, ex_x in [
-        (a1, 2, 'Zero-Delay Dynamic Power (mW @ 100 MHz)', 15.1),
-        (a2, 3, 'Zero-Delay PDP (pJ)', 77.36),
+        (a1, 2, 'Zero-Delay Dynamic Power (mW @ 100 MHz)', ex_dyn),
+        (a2, 3, 'Zero-Delay PDP (pJ)', ex_pdp),
     ]:
         ax.axvline(ex_x, color='#1D4ED8', ls='--', lw=1.0, zorder=1)
         handles = []
@@ -514,27 +562,48 @@ def main():
     make_fig11_area_delay_16b(rows)
     make_fig11_area_delay_32b()
 
-    # Executive Dashboards A-E in unified IEEE TVLSI style
+    # Executive Dashboards A-E in unified IEEE TVLSI style (loaded live from CSVs)
     make_dash_a()
     make_dash_b()
     make_dash_c_32b_log()
+    v1_hw = {r['project']: r for r in csv.DictReader((ROOT / 'v1_baseline/RESULTS/all_configurations_summary.csv').open())}
+    v2_hw = {r['name']: r for r in csv.DictReader((ROOT / 'v2/RESULTS/v2_experiments_summary.csv').open())}
+    ts16 = {r['design']: r for r in csv.DictReader((ROOT / 'v2/RESULTS/timesim_glitch_power/timesim_glitch_power_summary.csv').open())}
+    ts32 = {r['design']: r for r in csv.DictReader((ROOT / 'v2/RESULTS/timesim_glitch_power_32x32/timesim_glitch_power_32x32_summary.csv').open())}
+    items16 = []
+    for lbl, k, src, grp in [
+        ('Exact\n16×16', 'Exact_16x16', 'v1', 'exact'),
+        ('FABM\nF18', 'ABM_16x16_F18', 'v1', 'v1'),
+        ('BC-FABM\n(16/18)', 'V2C_16x16_Fr8_16_Fp_18_C8', 'v2', 'v2c'),
+        ('BC-FABM\n(18/20)', 'V2C_16x16_Fr8_18_Fp_20_C8', 'v2', 'v2c'),
+        ('FABM\nF20', 'ABM_16x16_F20', 'v1', 'v1'),
+    ]:
+        dly = float(v1_hw[k]['ooc_delay_ns']) if src == 'v1' else float(v2_hw[k]['delay_ns'])
+        fs = float(v1_hw[k]['ooc_dyn_hi_res_W']) * 1000.0 if src == 'v1' else float(v2_hw[k]['dyn_hi_res_W']) * 1000.0
+        items16.append((lbl, dly, fs, float(ts16[k]['ts_dyn_mW']), grp))
+    st16_vals = sorted({float(r['ts_static_W']) for r in ts16.values()})
+    st16_txt = f'{st16_vals[0]:.3f} W' if len(st16_vals) == 1 else f'{st16_vals[0]:.3f}–{st16_vals[-1]:.3f} W'
     make_dash_sdf(
         'dash_D_16x16_sdf_timesim_clean.png',
         '16×16 Post-Route Slow-Corner SDF Power [timesim only]',
-        'Slow-corner SDF (XSIM 43-3452, 0 errors)  |  5,000 uniform pairs @ 100 MHz post-GSR  |  100% SAIF (fb=0)  |  Static = 0.648 W',
-        [('Exact\n16×16', 3.821, 3.4, 6.1, 'exact'), ('FABM\nF18', 3.553, 3.6, 5.6, 'v1'),
-         ('BC-FABM\n(16/18)', 3.465, 3.5, 5.6, 'v2c'), ('BC-FABM\n(18/20)', 3.425, 3.3, 5.1, 'v2c'),
-         ('FABM\nF20', 3.315, 3.3, 4.5, 'v1')],
-        7.9, 29.0,
+        f'Slow-corner SDF (XSIM 43-3452, 0 errors)  |  5,000 uniform pairs @ 100 MHz post-GSR  |  100% SAIF (fb=0)  |  Static = {st16_txt}',
+        items16, 7.9, 29.0,
     )
+    items32 = []
+    for lbl, k, grp in [
+        ('Exact\n32×32\n(82 C8)', 'Exact_32x32', 'exact'),
+        ('BC-FABM\n(48/50)\n(31 C8)', 'V2C_32x32_Fr8_48_Fp_50_C8', 'v2c'),
+        ('FABM\nF50\n(31 C8)', 'ABM_32x32_F50', 'v1'),
+    ]:
+        r = ts32[k]
+        items32.append((lbl, float(r['delay_ns']), float(r['fs_dyn_mW']), float(r['ts_dyn_mW']), grp))
+    st32_vals = sorted({float(r['ts_static_W']) for r in ts32.values()})
+    st32_txt = f'{st32_vals[0]:.3f} W' if len(st32_vals) == 1 else f'{st32_vals[0]:.3f}–{st32_vals[-1]:.3f} W'
     make_dash_sdf(
         'dash_E_32x32_sdf_timesim_clean.png',
         '32×32 Post-Route Slow-Corner SDF Power [timesim only]',
-        'Slow-corner SDF (XSIM 43-3452, 0 errors)  |  5,000 uniform pairs @ 100 MHz post-GSR  |  100% SAIF (fb=0)  |  Static = 0.648 W',
-        [('Exact\n32×32\n(82 C8)', 5.123, 15.1, 30.4, 'exact'),
-         ('BC-FABM\n(48/50)\n(31 C8)', 4.566, 12.7, 22.8, 'v2c'),
-         ('FABM\nF50\n(31 C8)', 4.635, 13.2, 21.3, 'v1')],
-        38.5, 192.0,
+        f'Slow-corner SDF (XSIM 43-3452, 0 errors)  |  5,000 uniform pairs @ 100 MHz post-GSR  |  100% SAIF (fb=0)  |  Static = {st32_txt}',
+        items32, 38.5, 192.0,
     )
     print(f'Generated 14 IEEE TVLSI publication-grade charts in {OUT}')
 

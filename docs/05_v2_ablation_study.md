@@ -41,7 +41,7 @@ Specifically, each winning V2 variant is checked against:
 
 - **vs. `V1_F18`:** `V2C_18_20_C8` uses **3 fewer LUTs**, is **0.128 ns faster**, consumes **0.3 mW less dynamic power**, achieves **−11.6% lower PDP** (`−13.0%` vs `Exact_16x16`), and beats `V1_F18` on JPEG `zoneplate_texture` (`36.15` vs `36.09 dB`).
 - **vs. `V1_F20` (full 1,000,000-pair XSim validation):** Same `3.3 mW` dynamic power for `+8` LUTs while cutting `MED` **−56.3%** (`530,094 → 231,563`), `MRED` **−50.6%** (`1.7027% → 0.8413%`), `bias` **−97.1%** (`−175,398 → −5,006`), `max_abs` **−55.0%** (`3.72M → 1.67M`), `PRED ≤ 2%` **`91.70% → 95.86%`**, rescuing JPEG edges by **+5.68 dB**, and cutting FIR MSE by **10.6×** with zero-cost operand placement.
-- **Note on `V2C_16_18_C8` vs. `V1_F18` (full 1,000,000-pair XSim validation):** `MED` **−54.2%** (`132,851 → 60,864`), `MRED` **−45.1%** (`0.4533% → 0.2488%`), `bias` **−96.4%** (`−43,177 → −1,533`), `max_abs` **−50.4%** (`879.7k → 435.9k`), `PRED ≤ 2%` **`97.66% → 98.73%`**.
+- **Note on `V2C_16_18_C8` vs. `V1_F18` (full 1,000,000-pair XSim validation):** `MED` **−54.2%** (`132,851 → 60,864`), `MRED` **−45.1%** (`0.4533% → 0.2488%`), `bias` **−96.4%** (`−43,177 → −1,533`), `max_abs` **−50.5%** (`879.7k → 435.9k`), `PRED ≤ 2%` **`97.66% → 98.73%`**.
 
 ---
 

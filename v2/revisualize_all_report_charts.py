@@ -61,24 +61,56 @@ def ieee_scatter_ax(ax, pts, xl, yl, sub, loc='best', ncol=1, log_y=False):
 def rebuild_stage7():
     OUT = ROOT / 'docs' / 'figures' / 'stage7'
     OUT.mkdir(parents=True, exist_ok=True)
-    D16 = [
-        ('Exact',           264, 3.821, 3.4, 6.1, 0.0000, 0.0000),
-        ('FABM (F=14)',     218, 3.710, 3.9, None, 0.0474, 0.0930),
-        ('FABM (F=16)',     206, 3.414, 3.6, None, 0.1309, 0.1781),
-        ('FABM (F=18)',     194, 3.553, 3.6, 5.6, 0.4533, 0.6186),
-        ('FABM (F=20)',     183, 3.315, 3.3, 4.5, 1.7027, 2.4684),
-        ('BC-FABM (16/18)', 202, 3.465, 3.5, 5.6, 0.2488, 0.2834),
-        ('BC-FABM (18/20)', 191, 3.425, 3.3, 5.1, 0.8413, 1.0783),
-    ]
-    D32 = [
-        ('Exact',           1032, 5.123, 15.1, 0.000000, 0.0000),
-        ('FABM (F=30)',      818, 5.860, 17.0, 0.000007, 0.00018),
-        ('FABM (F=40)',      698, 4.822, 14.8, 0.001315, 0.00929),
-        ('FABM (F=50)',      604, 4.635, 13.2, 0.788556, 6.7059),
-        ('BC-FABM (28/30)',  833, 5.756, 15.8, 0.000006, 0.00018),
-        ('BC-FABM (38/40)',  714, 4.846, 14.0, 0.000584, 0.00418),
-        ('BC-FABM (48/50)',  615, 4.566, 12.7, 0.371279, 2.9036),
-    ]
+    v1_hw = {r['project']: r for r in csv.DictReader((ROOT / 'v1_baseline/RESULTS/all_configurations_summary.csv').open())}
+    v1_st = {r['project']: r for r in csv.DictReader((ROOT / 'docs/data/v1_full_1M_statistical_metrics.csv').open())}
+    v2_hw = {r['name']: r for r in csv.DictReader((ROOT / 'v2/RESULTS/v2_experiments_summary.csv').open())}
+    v2_1m = {r['design']: r for r in csv.DictReader((ROOT / 'v2/RESULTS/full_1M_validation/head_to_head_1M_V1_vs_V2C.csv').open())}
+    v2_32_hw = {r['design']: r for r in csv.DictReader((ROOT / 'v2/RESULTS/scalability_32x32/v2c_32x32_hw_summary.csv').open())}
+    v2_32_1m = {r['config']: r for r in csv.DictReader((ROOT / 'v2/RESULTS/scalability_32x32/v2c_32x32_1M_accuracy.csv').open())}
+    ts16 = {r['design']: r for r in csv.DictReader((ROOT / 'v2/RESULTS/timesim_glitch_power/timesim_glitch_power_summary.csv').open())}
+
+    D16 = []
+    for lbl, k, src in [
+        ('Exact',           'Exact_16x16',               'v1'),
+        ('FABM (F=14)',     'ABM_16x16_F14',             'v1'),
+        ('FABM (F=16)',     'ABM_16x16_F16',             'v1'),
+        ('FABM (F=18)',     'ABM_16x16_F18',             'v1'),
+        ('FABM (F=20)',     'ABM_16x16_F20',             'v1'),
+        ('BC-FABM (16/18)', 'V2C_16x16_Fr8_16_Fp_18_C8', 'v2'),
+        ('BC-FABM (18/20)', 'V2C_16x16_Fr8_18_Fp_20_C8', 'v2'),
+    ]:
+        if src == 'v1':
+            h = v1_hw[k]
+            lut, dly, fs = int(h['ooc_LUT']), float(h['ooc_delay_ns']), float(h['ooc_dyn_hi_res_W']) * 1000.0
+            mred = 0.0 if k == 'Exact_16x16' else float(v1_st[k]['MRED_pct'])
+            nmed = 0.0 if k == 'Exact_16x16' else float(v1_st[k]['NMED_2_2n_minus_1']) * 1e4
+        else:
+            h, s = v2_hw[k], v2_1m[k]
+            lut, dly, fs = int(h['LUT']), float(h['delay_ns']), float(h['dyn_hi_res_W']) * 1000.0
+            mred, nmed = float(s['MRED_pct']), float(s['NMED_2_31']) * 1e4
+        ts = float(ts16[k]['ts_dyn_mW']) if k in ts16 else None
+        D16.append((lbl, lut, dly, fs, ts, mred, nmed))
+
+    D32 = []
+    for lbl, k, src in [
+        ('Exact',           'Exact_32x32',               'v1'),
+        ('FABM (F=30)',     'ABM_32x32_F30',             'v1'),
+        ('FABM (F=40)',     'ABM_32x32_F40',             'v1'),
+        ('FABM (F=50)',     'ABM_32x32_F50',             'v1'),
+        ('BC-FABM (28/30)', 'V2C_32x32_Fr8_28_Fp_30_C8', 'v2'),
+        ('BC-FABM (38/40)', 'V2C_32x32_Fr8_38_Fp_40_C8', 'v2'),
+        ('BC-FABM (48/50)', 'V2C_32x32_Fr8_48_Fp_50_C8', 'v2'),
+    ]:
+        if src == 'v1':
+            h = v1_hw[k]
+            lut, dly, fs = int(h['ooc_LUT']), float(h['ooc_delay_ns']), float(h['ooc_dyn_hi_res_W']) * 1000.0
+            mred = 0.0 if k == 'Exact_32x32' else float(v1_st[k]['MRED_pct'])
+            nmed = 0.0 if k == 'Exact_32x32' else float(v1_st[k]['NMED_2_2n_minus_1']) * 1e5
+        else:
+            h, s = v2_32_hw[k], v2_32_1m[k]
+            lut, dly, fs = int(h['LUT']), float(h['delay_ns']), float(h['dyn_mW'])
+            mred, nmed = float(s['MRED_pct']), float(s['NMED_2_63']) * 1e5
+        D32.append((lbl, lut, dly, fs, mred, nmed))
     specs = [
         ('1_mred_vs_lut.png', 'MRED vs. LUT Utilization',
          'CLB LUTs', 'MRED (%)', 'CLB LUTs', 'MRED (%)',
@@ -106,11 +138,22 @@ def rebuild_stage7():
         fig.suptitle(title, fontsize=10.5, fontweight='bold', y=1.01)
         plt.savefig(OUT / fn); plt.close()
 
-    # 7) Application Quality Comparison (clean IEEE grouped bars, zero clutter)
+    # 7) Application Quality Comparison (loaded live from CSVs, zero clutter)
     fig, (ax1, ax2, ax3) = plt.subplots(1, 3, figsize=(10.8, 3.7))
-    j_lbl = ['Exact', 'F=16', 'F=18', 'F=20', 'BC\n16/18', 'BC\n18/20']
-    j_mean = [37.345, 37.333, 37.188, 33.697, 37.332, 37.155]
-    j_edge = [40.735, 40.723, 40.606, 34.817, 40.719, 40.495]
+    jrows = list(csv.DictReader((ROOT / 'v2/RESULTS/app_benchmarks/v2_jpeg_dct_results.csv').open()))
+    frip = {r['config']: r for r in csv.DictReader((ROOT / 'v2/RESULTS/app_benchmarks/v2_fir_ripple_and_fr_dev.csv').open())}
+    fori = {(r['config'], r['orientation']): r for r in csv.DictReader((ROOT / 'v2/RESULTS/app_benchmarks/v2_fir_operand_orientation.csv').open())}
+    cfgs_app = [
+        ('Exact',   'Exact_16x16',    'exact'),
+        ('F=16',    'V1_F16',         'a=x,b=h'),
+        ('F=18',    'V1_F18',         'a=x,b=h'),
+        ('F=20',    'V1_F20',         'a=x,b=h'),
+        ('BC\n16/18', 'V2_Fr8=16_Fp=18', 'a=h,b=x'),
+        ('BC\n18/20', 'V2_Fr8=18_Fp=20', 'a=h,b=x'),
+    ]
+    j_lbl = [c[0] for c in cfgs_app]
+    j_mean = [float(np.mean([float(r['PSNR_dB']) for r in jrows if r['config'] == c[1]])) for c in cfgs_app]
+    j_edge = [float([r['PSNR_dB'] for r in jrows if r['config'] == c[1] and r['image'] == 'geometric_edges'][0]) for c in cfgs_app]
     jc = ['#1D4ED8', '#64748B', '#475569', '#334155', '#DC2626', '#991B1B']
     xj = np.arange(len(j_lbl)); w = 0.36
     ax1.bar(xj - w/2, j_mean, w, label='3-Image Mean', color=jc, edgecolor='#1F2937', lw=0.55)
@@ -120,14 +163,16 @@ def rebuild_stage7():
     ax1.set_title('(a) JPEG 8×8 DCT (Q50)', fontsize=9.2)
     ax1.grid(axis='y', alpha=0.45); ax1.grid(axis='x', visible=False); ax1.legend(fontsize=6.7, loc='upper center', ncol=2)
 
-    f_sb = [57.55, 56.63, 49.88, 38.58, 55.42, 46.69]
-    f_mse = [99.37, 1410.78, 32281.50, 211.34, 3054.37]
+    # Half-up rounding so 57.55 displays as 57.6 (matching standard rounding, not banker's rounding)
+    f_sb = [float(frip[c[1]]['stopband_min_atten_dB_8_16kHz']) for c in cfgs_app]
+    f_mse = [float(fori[(c[1], c[2])]['output_MSE_vs_exact']) for c in cfgs_app[1:]]
     ax2.bar(xj, f_sb, 0.56, color=jc, edgecolor='#1F2937', lw=0.55)
     for i, v in enumerate(f_sb):
-        ax2.text(i, v + 0.5, f'{v:.1f}', ha='center', va='bottom', fontsize=6.4, fontweight='bold' if i >= 4 else 'normal')
+        vr = math.floor(v * 10.0 + 0.5) / 10.0
+        ax2.text(i, v + 0.5, f'{vr:.1f}', ha='center', va='bottom', fontsize=6.4, fontweight='bold' if i >= 4 else 'normal')
     ax2.set_xticks(xj); ax2.set_xticklabels(j_lbl, fontsize=7.2)
     ax2.set_ylim(30, 63); ax2.set_ylabel('Min Stopband Atten. (dB)')
-    ax2.set_title('(b) 41-Tap FIR Stopband', fontsize=9.2)
+    ax2.set_title('(b) 41-Tap FIR Stopband (8–16 kHz)', fontsize=8.8)
     ax2.grid(axis='y', alpha=0.45); ax2.grid(axis='x', visible=False)
 
     ax3.bar(range(5), f_mse, 0.56, color=jc[1:], edgecolor='#1F2937', lw=0.55)
@@ -145,13 +190,28 @@ def rebuild_stage7():
 
 def rebuild_stage4():
     FIG = ROOT / 'docs' / 'figures'
-    DATA = [
-        ('Exact',           3.821, 3.4, 6.1, 0.654, 0.0000, 0.0),
-        ('FABM (F=18)',     3.553, 3.6, 5.6, 0.653, 0.4533, 0.6186),
-        ('FABM (F=20)',     3.315, 3.3, 4.5, 0.652, 1.7027, 2.4684),
-        ('BC-FABM (16/18)', 3.465, 3.5, 5.6, 0.653, 0.2488, 0.2834),
-        ('BC-FABM (18/20)', 3.425, 3.3, 5.1, 0.653, 0.8413, 1.0783),
-    ]
+    v1_hw = {r['project']: r for r in csv.DictReader((ROOT / 'v1_baseline/RESULTS/all_configurations_summary.csv').open())}
+    v1_st = {r['project']: r for r in csv.DictReader((ROOT / 'docs/data/v1_full_1M_statistical_metrics.csv').open())}
+    v2_hw = {r['name']: r for r in csv.DictReader((ROOT / 'v2/RESULTS/v2_experiments_summary.csv').open())}
+    v2_1m = {r['design']: r for r in csv.DictReader((ROOT / 'v2/RESULTS/full_1M_validation/head_to_head_1M_V1_vs_V2C.csv').open())}
+    ts16 = {r['design']: r for r in csv.DictReader((ROOT / 'v2/RESULTS/timesim_glitch_power/timesim_glitch_power_summary.csv').open())}
+    DATA = []
+    for lbl, k, src in [
+        ('Exact',           'Exact_16x16',               'v1'),
+        ('FABM (F=18)',     'ABM_16x16_F18',             'v1'),
+        ('FABM (F=20)',     'ABM_16x16_F20',             'v1'),
+        ('BC-FABM (16/18)', 'V2C_16x16_Fr8_16_Fp_18_C8', 'v2'),
+        ('BC-FABM (18/20)', 'V2C_16x16_Fr8_18_Fp_20_C8', 'v2'),
+    ]:
+        if src == 'v1':
+            dly = float(v1_hw[k]['ooc_delay_ns']); fs = float(v1_hw[k]['ooc_dyn_hi_res_W']) * 1000.0
+            mred = 0.0 if k == 'Exact_16x16' else float(v1_st[k]['MRED_pct'])
+            nmed = 0.0 if k == 'Exact_16x16' else float(v1_st[k]['NMED_2_2n_minus_1']) * 1e4
+        else:
+            dly = float(v2_hw[k]['delay_ns']); fs = float(v2_hw[k]['dyn_hi_res_W']) * 1000.0
+            mred = float(v2_1m[k]['MRED_pct']); nmed = float(v2_1m[k]['NMED_2_31']) * 1e4
+        t = ts16[k]
+        DATA.append((lbl, dly, fs, float(t['ts_dyn_mW']), float(t['ts_total_W']), mred, nmed))
     x = np.arange(len(DATA)); w = 0.34
     fig, ax = plt.subplots(figsize=(7.6, 3.9))
     fs_p = [d[2] for d in DATA]; ts_p = [d[3] for d in DATA]
