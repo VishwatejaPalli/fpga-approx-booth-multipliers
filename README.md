@@ -20,6 +20,8 @@ Reproducible RTL, optimization experiments (`V1` → **`BC-FABM`** → `V3`), gl
 
 ![Independent 16x16 FPGA Comparison: MRED vs LUT](COMPARATIVE_MULTIPLIERS/FINAL_COMPARISON/charts/comp_1_mred_vs_lut.png)
 
+![Area and Delay Comparison of 16x16 Multipliers (Fig. 11 Style)](COMPARATIVE_MULTIPLIERS/FINAL_COMPARISON/charts/fig11_area_delay_16b.png)
+
 ---
 
 ## Measured Summary (Headline Configurations)
@@ -52,7 +54,7 @@ Reproducible RTL, optimization experiments (`V1` → **`BC-FABM`** → `V3`), gl
 │                               #   JPEG DCT / 41-tap FIR benchmarks, deep Vivado sign-off & clean CSVs
 ├── v3/                         # V3 ZERO_A hardware gating study (V3A, V3B), 6/6 formal PASS, SDF results
 ├── COMPARATIVE_MULTIPLIERS/    # Independent 16x16 benchmark (R4_BOOTH, R16_BOOTH, ACC_MULT, ABM1,
-│                               #   ABM2_C9, TRUNC_14*/16*) + 12 unified charts + CSVs
+│                               #   ABM2_C9, TRUNC_14*/16*) + 14 unified IEEE-style charts + CSVs
 ├── formal_equiv/               # Standalone YosysHQ OSS CAD Suite proofs (F1–F5, 69 runs)
 ├── IMPROVEMENT_PLAN.md         # Roadmap and completion tracker
 └── .gitignore                  # Ignores Vivado/XSim/Yosys build blobs & raw 1M dumps
@@ -65,8 +67,11 @@ Reproducible RTL, optimization experiments (`V1` → **`BC-FABM`** → `V3`), gl
 ## Quick Reproduction
 
 ```bash
-# Regenerate all 12 unified comparison charts
+# Regenerate all 14 unified IEEE TVLSI-style comparison & Fig. 11 charts
 python COMPARATIVE_MULTIPLIERS/generate_unified_charts.py
+
+# Regenerate the remaining 19 report, Stage 4/7, error, Pareto, and FIR charts
+python v2/revisualize_all_report_charts.py
 
 # Re-parse native Vivado 2026.1 deep sign-off & hierarchical SDF power CSVs
 python v2/parse_deep_fpga_analysis.py
