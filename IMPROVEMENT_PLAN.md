@@ -1,6 +1,6 @@
 # Detailed Implementation Plan: V1 Baseline Audit, Application Benchmarking & V2 Optimization
 
-> **Execution Status (Updated Dec 2026):** **ALL Phases 1–4 + Stages 1–7 + Stage 4B (`32×32` SDF `timesim`) + Phase C (`7/10` independent competitors, incl. `R4_BOOTH`) + Standalone Formal Verification (`69` runs + `6/6` `V3` proofs) + `V3` `ZERO_A` Hardware Gating Study + `33` IEEE TVLSI-style charts are COMPLETE.** The proposed architecture is formally named **`BC-FABM`** (*Bias-Cancelled FABM*; internal CSV/folder IDs remain `V2C_*`). See [docs/README.md](docs/README.md) (`01`–`17`) and the **50-slide presentation** (report/ppt/ALR_Major_Project_Presentation.pdf *(excluded from repo)*).
+> **Execution Status (Updated Dec 2026):** **ALL Phases 1–4 + Stages 1–7 + Stage 4B (`32×32` SDF `timesim`) + Phase C (`7/10` independent competitors, incl. `R4_BOOTH`) + Standalone Formal Verification (`69` runs + `6/6` `V3` proofs) + `V3` `ZERO_A` Hardware Gating Study are COMPLETE.** The proposed architecture is formally named **`BC-FABM`** (*Bias-Cancelled FABM*; internal CSV/folder IDs remain `V2C_*`). See [docs/README.md](docs/README.md) (`01`–`17`) and the **50-slide presentation** (report/ppt/ALR_Major_Project_Presentation.pdf *(excluded from repo)*).
 >
 > | Plan Item | Status | Evidence |
 > |---|---|---|
@@ -11,11 +11,11 @@
 > | Phase 3 — Track D (`D1`/`D2` iso. rejected) + **Stage 4 (`16×16`) & 4B (`32×32`) SDF `timesim`** | **DONE** | `docs/11_v2_power_optimization.md` |
 > | Phase 3 — Stage 5: `32×32` `BC-FABM` (`V2C`) scalability (`3M` RTL + `102,675` corners) | **DONE** | `docs/12_v2_32x32_scalability.md` |
 > | Phase 3 — Track C (`V2-F` dynamic `F` selection) | **DEFERRED** | Optional follow-on |
-> | Phase 4: Final comparison + **33 IEEE TVLSI-style charts** + **Phase C (`R4_BOOTH` + `6` paper designs)** | **DONE** | `docs/14`, `docs/15`, `COMPARATIVE_MULTIPLIERS/` |
+> | Phase 4: Final comparison + unified comparison charts + **Phase C (`R4_BOOTH` + `6` paper designs)** | **DONE** | `docs/14`, `docs/15`, `COMPARATIVE_MULTIPLIERS/` |
 > | Native Vivado `2026.1` Sign-Off (`DRC`, `Meth`, `Carry`, `QoR`, `Hier SDF Power`) | **DONE** | `docs/16_native_vivado_deep_analysis.md` (`13/13` DCPs clean) |
 > | Standalone Formal Verification (`Yosys`/`EQY`/`SBY` + `Bitwuzla`) | **DONE** | `formal_equiv/` (`69` runs: `46 PASS, 16 FAIL, 6 TIMEOUT, 1 ERROR`) |
 > | `V3` `ZERO_A` Hardware Gating Study (`BC-FABM-OG` / `BC-FABM-BG`) | **DONE** | `v3/`, `docs/17_v3_zero_a_gating_study.md` (`6/6` formal PASS; retain `BC-FABM` port-`b` rule) |
-> | Remaining optional items | **OPEN** | `4/10` paywalled PDFs (`[19],[33],[34]`), `F30/F40` `32×32` SDF (`--all`), recompiling PPT with refreshed IEEE-style charts |
+> | Remaining optional items | **OPEN** | `4/10` paywalled PDFs (`[19],[33],[34]`), `F30/F40` `32×32` SDF (`--all`) |
 
 This plan strengthens the four-phase roadmap with fair-comparison rules, corrected application metrics, isolated `v2/` experiment branches, and **real diagnostic findings from inspecting the existing V1 Vivado 2026.1 reports and simulation CSVs**.
 
